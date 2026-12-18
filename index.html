@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#fbe7e3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#241a2c" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<title>하리공주 동화책</title>
+<meta name="description" content="하리 백설공주 · 하리푼젤 · 하리렐라 — 우리 아이가 주인공인 터치 동화책">
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="하리공주 동화책" />
+<meta property="og:title" content="하리공주 동화책" />
+<meta property="og:description" content="하리 백설공주 · 하리푼젤 · 하리렐라 — 우리 아이가 주인공인 터치 동화책" />
+<meta property="og:url" content="https://barokang.github.io/hari-princess/" />
+<meta property="og:image" content="https://barokang.github.io/hari-princess/og.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="장미 정원에서 빨간 사과 바구니를 든 하리공주" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="하리공주 동화책" />
+<meta name="twitter:description" content="하리 백설공주 · 하리푼젤 · 하리렐라 — 우리 아이가 주인공인 터치 동화책" />
+<meta name="twitter:image" content="https://barokang.github.io/hari-princess/og.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%8E%3C/text%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   이 화면이 될 수 있는 세 가지 —
+   1. 장미 리본을 댄 두툼한 보드북 그림책 (종이 · 크림 · 로즈핑크)
+   2. 등불을 건 장미 정원 아치 (정원 · 초록 · 금빛)
+   3. 별가루가 흩날리는 금빛 마법 거울 액자 (유리 · 금 · 라벤더)
+   고른 것: 따뜻한 블러시 담요 위에 펼쳐 놓은 크림색 두툼한 보드북.
+   바탕은 블러시 크림(#fbe7e3) 한 장, 그림은 책장에 한 장씩 붙인 그림판처럼
+   크림 여백 안에 꽉 차게 앉고, 페이지 숫자는 로즈빛 금테 메달에 들어간다.
+   버튼은 두툼한 책갈피 탭처럼 크고 둥글며, 눌리면 푹 들어간다.
+   ========================================================================== */
+:root{
+  color-scheme: light dark;
+  --ground:#fbe7e3;
+  --ground-2:#f9dde6;
+  --paper:#fffbf4;
+  --paper-2:#fdf1e4;
+  --ink:#52333f;
+  --ink-soft:#7a5765;
+  --rose:#d85376;
+  --rose-deep:#b53c5d;
+  --rose-soft:#fde3ea;
+  --rose-line:#f1bfcd;
+  --gold:#e8b95c;
+  --gold-soft:#f9e7ba;
+  --shadow:rgba(160,86,110,.22);
+  --ledge:#d995a6;
+  --glow:
+    radial-gradient(circle at 12% 4%, rgba(255,214,225,.75), transparent 34%),
+    radial-gradient(circle at 92% 8%, rgba(232,214,255,.55), transparent 30%),
+    radial-gradient(circle at 86% 96%, rgba(255,236,199,.65), transparent 36%),
+    radial-gradient(circle at 4% 92%, rgba(255,224,212,.6), transparent 34%);
+  --safe-t:env(safe-area-inset-top, 0px);
+  --safe-b:env(safe-area-inset-bottom, 0px);
+  --safe-l:env(safe-area-inset-left, 0px);
+  --safe-r:env(safe-area-inset-right, 0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#241a2c;
+    --ground-2:#2f2034;
+    --paper:#35273f;
+    --paper-2:#2c2034;
+    --ink:#fbeadf;
+    --ink-soft:#e2c6d0;
+    --rose:#ff9db8;
+    --rose-deep:#ffc0d0;
+    --rose-soft:#4a2d3d;
+    --rose-line:#6d4760;
+    --gold:#f3cd7a;
+    --gold-soft:#4a3a2a;
+    --shadow:rgba(0,0,0,.45);
+    --ledge:#7a4a66;
+    --glow:
+      radial-gradient(circle at 12% 4%, rgba(110,62,104,.55), transparent 36%),
+      radial-gradient(circle at 92% 8%, rgba(78,60,124,.45), transparent 32%),
+      radial-gradient(circle at 86% 96%, rgba(104,72,86,.5), transparent 38%),
+      radial-gradient(circle at 4% 92%, rgba(90,52,82,.5), transparent 36%);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{background:var(--ground)}
+html,body{overflow-x:hidden}
+body{
+  min-height:100vh; min-height:100dvh;
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  background-color:var(--ground);
+  background-image:var(--glow);
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+
+.app{
+  width:100%; min-height:100vh; min-height:100dvh;
+  max-width:640px; margin:0 auto;
+  display:flex; flex-direction:column;
+  padding:calc(8px + var(--safe-t)) calc(12px + var(--safe-r)) calc(10px + var(--safe-b)) calc(12px + var(--safe-l));
+}
+
+/* ---------- 윗줄 ---------- */
+.topbar{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  grid-template-areas:"brand pager sound" "tools tools tools";
+  align-items:center; column-gap:6px; row-gap:6px;
+  padding:2px 2px 6px;
+}
+.top-tools{
+  grid-area:tools;
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  min-width:0;
+}
+.brand{
+  grid-area:brand;
+  display:inline-flex; align-items:center; gap:5px;
+  flex:0 1 auto; min-width:0; overflow:hidden;
+  min-height:44px; padding:4px 8px 4px 4px;
+  border:0; border-radius:16px; background:transparent;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif;
+  font-size:15.5px; letter-spacing:-.01em; color:var(--rose-deep);
+  white-space:nowrap;
+}
+.brand .apple{font-size:18px; line-height:1}
+.brand:active{background:var(--rose-soft)}
+.pager{
+  grid-area:pager; justify-self:end;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif;
+  font-size:16px; color:var(--rose-deep);
+  padding:5px 10px; border-radius:999px;
+  background:var(--paper); border:1.5px solid var(--rose-line);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.sound-btn{
+  grid-area:sound;
+  width:46px; height:46px; flex:0 0 46px;
+  display:grid; place-items:center;
+  border-radius:50%;
+  border:2px solid var(--rose-line);
+  background:var(--paper); color:var(--rose-deep);
+  box-shadow:0 3px 0 var(--ledge);
+  transition:transform .08s;
+}
+.sound-btn:active{transform:translateY(3px); box-shadow:0 0 0 var(--ledge)}
+.sound-btn svg{width:24px; height:24px}
+.sound-btn .ico-off{display:none}
+.sound-btn[aria-pressed="false"] .ico-on{display:none}
+.sound-btn[aria-pressed="false"] .ico-off{display:block}
+.sound-btn[aria-pressed="false"]{color:var(--ink-soft)}
+
+/* ---------- 책 본문 ---------- */
+.stage-wrap{
+  flex:1 1 auto; min-height:0;
+  display:flex; align-items:center; justify-content:center;
+  padding:2px 0;
+}
+.book{
+  position:relative; width:100%;
+  background:var(--paper);
+  border:2px solid var(--rose-line);
+  border-radius:30px;
+  box-shadow:0 16px 34px var(--shadow), 0 2px 0 #fff inset;
+  padding:10px 10px 0;
+  overflow:hidden;
+}
+/* 책등 — 위쪽에 두른 로즈빛 리본 */
+.book::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:9px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.45) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg,#f08fae,#dd5f84);
+}
+.book.is-cover::before{background:linear-gradient(90deg,#f5a5bd,#e2648a 40%,#d4507a 60%,#f5a5bd)}
+
+/* 그림판 */
+.art{
+  position:relative; width:100%;
+  aspect-ratio:3/2;
+  border-radius:22px;
+  overflow:hidden;
+  background:var(--paper-2);
+  box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--rose-line);
+  -webkit-user-select:none; user-select:none;
+  isolation:isolate;
+}
+.art img{
+  position:absolute; inset:0;
+  width:100%; height:100%; object-fit:cover; object-position:center 32%;
+  display:block; pointer-events:none;
+  -webkit-user-drag:none;
+}
+
+.pagenum{
+  position:absolute; left:10px; bottom:10px; z-index:3;
+  width:44px; height:44px; border-radius:50%;
+  display:grid; place-items:center;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:21px; color:#fff;
+  background:radial-gradient(circle at 35% 30%, #f7a3bc, #dd5f84 70%);
+  border:3px solid #fff;
+  box-shadow:0 0 0 2px var(--gold), 0 4px 10px rgba(120,40,70,.28);
+  pointer-events:none;
+}
+.fs-open-btn{
+  position:absolute; right:10px; bottom:10px; z-index:5;
+  width:46px; height:46px; border-radius:50%;
+  display:grid; place-items:center;
+  border:2px solid #f4bccb;
+  background:rgba(255,251,244,.94); color:#b53c5d;
+  box-shadow:0 3px 8px rgba(150,70,100,.22);
+  transition:transform .08s;
+  touch-action:manipulation;
+}
+.fs-open-btn:active{transform:scale(.94)}
+.fs-open-btn svg{width:22px; height:22px}
+@media (prefers-color-scheme: dark){
+  .fs-open-btn{background:rgba(53,39,63,.94); color:#ffd0dd; border-color:#7d4e68}
+}
+/* 글 쪽 */
+.textpanel{
+  padding:12px 8px 14px;
+  text-align:center;
+  min-width:0;
+}
+.dots{
+  display:flex; justify-content:center; align-items:center; gap:5px;
+  margin:0 0 8px; flex-wrap:wrap;
+}
+.dots i{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--rose-line); opacity:.55;
+  transition:all .25s;
+}
+.dots i.done{background:var(--rose); opacity:.55}
+.dots i.on{width:18px; border-radius:999px; background:var(--rose); opacity:1}
+.title{
+  margin:0 0 6px;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif;
+  font-weight:400; font-size:25px; line-height:1.3;
+  color:var(--rose-deep); letter-spacing:-.01em;
+  word-break:keep-all;
+}
+.book.is-cover .title{font-size:32px; margin-bottom:2px}
+.body{
+  margin:0 auto;
+  max-width:32em;
+  font-family:Hahmlet,"Nanum Myeongjo","Apple SD Gothic Neo",serif;
+  font-size:19.5px; font-weight:500; line-height:1.72;
+  color:var(--ink);
+  word-break:keep-all;
+  text-wrap:pretty;
+}
+.cover-meta{
+  margin:10px 0 0;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif;
+  font-size:15px; color:var(--ink-soft);
+}
+.cover-meta:empty{display:none}
+
+/* 동화책 고르기 — 표지에 펄쳐진 두 권의 이야기 */
+.book-picker{
+  display:flex; justify-content:center; gap:8px;
+  margin:12px auto 0; max-width:420px;
+}
+.book-picker[hidden]{display:none}
+.bkbtn{
+  flex:1 1 0; min-width:0; min-height:46px; padding:0 10px;
+  border-radius:999px; border:2px solid var(--rose-line);
+  background:var(--paper-2); color:var(--ink-soft);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:15.5px;
+  white-space:nowrap; transition:transform .08s, background .15s, color .15s;
+}
+.bkbtn[aria-pressed="true"]{
+  background:linear-gradient(180deg,#f286a5,#e05d83);
+  border-color:#cf4b70; color:#fff;
+  box-shadow:0 3px 0 #c24368;
+  text-shadow:0 1px 0 rgba(140,30,60,.3);
+}
+.bkbtn:active{transform:translateY(2px)}
+@media (prefers-color-scheme: dark){
+  .bkbtn[aria-pressed="true"]{color:#2a1220; text-shadow:none; border-color:#ffb3c8}
+}
+
+/* 오름줄 동화책 탭 — 두 권을 나란히 두고 고른다 */
+.book-tabs{
+  display:inline-flex; align-items:center; flex:0 0 auto;
+  border-radius:999px; border:2px solid var(--rose-line);
+  background:var(--paper); box-shadow:0 3px 0 var(--ledge);
+  overflow:hidden;
+}
+.btab{
+  display:inline-flex; align-items:center; gap:3px;
+  min-height:44px; padding:0 11px; border:0;
+  background:transparent; color:var(--ink-soft);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:13.5px;
+  white-space:nowrap; transition:background .15s, color .15s;
+}
+.btab + .btab{border-left:1.5px solid var(--rose-line)}
+.btab[aria-pressed="true"]{
+  background:linear-gradient(180deg,#f286a5,#e05d83);
+  color:#fff; text-shadow:0 1px 0 rgba(140,30,60,.3);
+}
+@media (prefers-color-scheme: dark){
+  .btab[aria-pressed="true"]{color:#2a1220; text-shadow:none}
+}
+/* 처음으로 알약 */
+.first-pill{
+  display:inline-flex; align-items:center; gap:4px; flex:0 0 auto;
+  min-height:44px; padding:0 11px;
+  border-radius:999px; border:2px solid var(--rose-line);
+  background:var(--paper); color:var(--rose-deep);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:14px;
+  white-space:nowrap; box-shadow:0 3px 0 var(--ledge);
+  transition:transform .08s;
+}
+.first-pill:active{transform:translateY(3px); box-shadow:0 0 0 var(--ledge)}
+.first-pill .fp-ico{font-size:15px; line-height:1}
+
+.theend{
+  margin:8px 0 0;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif;
+  font-size:19px; color:var(--rose-deep);
+  letter-spacing:.12em;
+}
+.theend[hidden]{display:none}
+
+.textrow{
+  margin-top:10px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  flex-wrap:wrap;
+}
+.replay{
+  min-height:48px; padding:0 20px;
+  display:inline-flex; align-items:center; gap:8px;
+  border-radius:999px;
+  border:2px solid #f3b5c6;
+  background:linear-gradient(180deg,#fff4f7,#fde1e9);
+  color:#b13c5c;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:17.5px;
+  box-shadow:0 4px 0 #eab9c6;
+  transition:transform .08s;
+}
+.replay:active{transform:translateY(3px); box-shadow:0 1px 0 #eab9c6}
+.replay svg{width:21px; height:21px; flex:0 0 21px}
+.replay .ico-pause{display:none}
+.replay.is-reading{background:linear-gradient(180deg,#fff8e6,#fbe9bd); border-color:#e6c26e; color:#7d5410; box-shadow:0 4px 0 #dcb96b}
+.replay.is-reading .ico-speak{display:none}
+.replay.is-reading .ico-pause{display:block}
+@media (prefers-color-scheme: dark){
+  .replay{background:linear-gradient(180deg,#57394c,#472c3e); border-color:#7d4e68; color:#ffd0dd; box-shadow:0 4px 0 #2c1b28}
+  .replay:active{box-shadow:0 1px 0 #2c1b28}
+  .replay.is-reading{background:linear-gradient(180deg,#57394c,#472c3e); border-color:#7d4e68; color:#ffd0dd; box-shadow:0 4px 0 #2c1b28}
+  .replay.is-reading{background:linear-gradient(180deg,#5a4526,#46351d); border-color:#a8894a; color:#ffe2a6}
+}
+.eq{
+  display:inline-flex; align-items:flex-end; gap:3px; height:20px;
+  opacity:0; transition:opacity .2s;
+}
+.eq.on{opacity:1}
+.eq i{width:4px; height:6px; border-radius:3px; background:var(--rose); animation:none}
+.eq.on i{animation:eq .8s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}
+.eq i:nth-child(3){animation-delay:.3s}
+@keyframes eq{0%,100%{height:5px} 50%{height:19px}}
+
+/* ---------- 아래 탭 버튼 ---------- */
+.navbar{
+  display:flex; gap:10px; margin-top:8px;
+}
+.nav{
+  min-height:62px; border-radius:22px;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:21px; letter-spacing:-.01em;
+  transition:transform .08s;
+  -webkit-user-select:none; user-select:none;
+}
+.nav.prev{
+  flex:0 0 34%;
+  background:var(--paper); color:var(--rose-deep);
+  border:2px solid var(--rose-line);
+  box-shadow:0 5px 0 var(--ledge);
+}
+.nav.next{
+  flex:1 1 auto;
+  color:#fff;
+  border:2px solid #cf4b70;
+  background:linear-gradient(180deg,#f286a5,#e05d83);
+  box-shadow:0 5px 0 #c24368;
+  text-shadow:0 1px 0 rgba(140,30,60,.3);
+}
+.nav:active{transform:translateY(4px); box-shadow:0 1px 0 var(--ledge)}
+.nav.next:active{box-shadow:0 1px 0 #c24368}
+.nav[hidden]{display:none}
+@media (prefers-color-scheme: dark){
+  .nav.next{color:#2a1220; text-shadow:none; border-color:#ffb3c8}
+}
+
+/* ---------- 살짝 떠오르는 쪽지 ---------- */
+.toast{
+  position:fixed; left:50%; bottom:calc(96px + var(--safe-b));
+  transform:translate(-50%, 12px);
+  z-index:20;
+  padding:11px 20px; border-radius:999px;
+  background:#fffaf2; color:#b13c5c;
+  border:2px solid #f3b8c8;
+  box-shadow:0 8px 22px rgba(150,70,100,.24);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:17px;
+  white-space:nowrap;
+  opacity:0; pointer-events:none;
+  transition:opacity .25s, transform .25s;
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+@media (prefers-color-scheme: dark){
+  .toast{background:#3a2a45; color:#ffd0dd; border-color:#7d4e68}
+}
+
+/* ---------- 전체화면 동화 카드 보기 ---------- */
+body.fs-lock{overflow:hidden}
+.fs{
+  position:fixed; inset:0; z-index:100;
+  width:100%; height:100vh; height:100dvh;
+  background-color:var(--ground);
+  background-image:var(--glow);
+  overflow:hidden;
+  touch-action:manipulation;
+  animation:fsIn .2s ease;
+}
+.fs[hidden]{display:none}
+@keyframes fsIn{from{opacity:0} to{opacity:1}}
+.fs-stage{
+  position:absolute; inset:0; width:100%; height:100%;
+  display:flex; flex-direction:column; gap:8px;
+  padding:calc(10px + var(--safe-t)) calc(12px + var(--safe-r)) calc(10px + var(--safe-b)) calc(12px + var(--safe-l));
+  overflow:hidden; transform-origin:50% 50%;
+}
+/* 🔄 가로 보기 — 무대 전체를 시계 방향으로 90° 돌려 넓은 동화 카드로 본다.
+   세로(390×844) 화면 안에서 844×390 짜리 가로 무대가 꽉 차게 놓인다. */
+.fs.is-rot .fs-stage{
+  inset:auto; left:50%; top:50%;
+  width:100vh; height:100vw;
+  width:100dvh; height:100dvw;
+  transform:translate(-50%,-50%) rotate(90deg);
+  /* 90° 돌린 만큼 안전 영역도 함께 돌려 맞춘다 —
+     무대 왼쪽=원래 위(노치), 오른쪽=원래 아래(홈 인디케이터), 위=원래 오른쪽, 아래=원래 왼쪽 */
+  --safe-t:env(safe-area-inset-right, 0px);
+  --safe-r:env(safe-area-inset-bottom, 0px);
+  --safe-b:env(safe-area-inset-left, 0px);
+  --safe-l:env(safe-area-inset-top, 0px);
+  padding:calc(8px + var(--safe-t)) calc(14px + var(--safe-r)) calc(8px + var(--safe-b)) calc(14px + var(--safe-l));
+  gap:6px;
+}
+.fs-top{
+  flex:0 0 auto;
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+  min-height:44px;
+}
+.fs-top-group{display:flex; align-items:center; gap:6px; min-width:0}
+.fs-top-right{display:flex; align-items:center; gap:6px; flex:0 0 auto}
+.fs-pager{
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:16px; color:var(--rose-deep);
+  padding:5px 12px; border-radius:999px;
+  background:var(--paper); border:1.5px solid var(--rose-line);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.fs-btn,.fs-arrow{
+  width:44px; height:44px; border-radius:50%;
+  display:grid; place-items:center;
+  border:2px solid var(--rose-line);
+  background:var(--paper); color:var(--rose-deep);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:19px; line-height:1;
+  box-shadow:0 3px 0 var(--ledge);
+  pointer-events:auto; touch-action:manipulation;
+  transition:transform .08s, background .15s, color .15s, box-shadow .08s;
+}
+.fs-btn:active,.fs-arrow:active{transform:translateY(3px); box-shadow:0 0 0 var(--ledge)}
+.fs-btn:focus-visible,.fs-arrow:focus-visible{outline:3px solid var(--rose); outline-offset:2px}
+.fs-btn.is-reading,
+.fs-btn.fs-rot[aria-pressed="true"]{
+  background:linear-gradient(180deg,#fff8e6,#fbe9bd); border-color:#e6c26e; color:#7d5410;
+  box-shadow:0 3px 0 #dcb96b;
+}
+.fs-btn.is-reading:active,
+.fs-btn.fs-rot[aria-pressed="true"]:active{box-shadow:0 0 0 #dcb96b}
+@media (prefers-color-scheme: dark){
+  .fs-btn.is-reading,
+  .fs-btn.fs-rot[aria-pressed="true"]{
+    background:linear-gradient(180deg,#5a4526,#46351d); border-color:#a8894a; color:#ffe2a6;
+    box-shadow:0 3px 0 #2c1b28;
+  }
+  .fs-btn.is-reading:active,
+  .fs-btn.fs-rot[aria-pressed="true"]:active{box-shadow:0 0 0 #2c1b28}
+}
+/* 🔄 가로 보기 토글 — 글자까지 보이는 알약 버튼 */
+.fs-btn.fs-rot{
+  width:auto; min-width:44px; height:44px; padding:0 14px 0 10px;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  border-radius:999px; font-size:15px; white-space:nowrap;
+}
+.fs-rot .fs-rot-ico{display:inline-block; font-size:18px; line-height:1; transition:transform .25s}
+.fs-rot[aria-pressed="true"] .fs-rot-ico{transform:rotate(180deg)}
+/* 화면이 실제로 가로로 누운 기기(태블릿·컴퓨터)에서는 이미 넓게 보이므로 토글을 숨긴다 */
+@media (orientation:landscape){ .fs-btn.fs-rot{display:none} }
+
+/* 전체화면에서도 기본 앱과 똑같은 하나의 두툼한 동화책 카드 —
+   같은 종이색·리본·그림판·쪽수 메달·점·글씨체 그대로, 화면 비율에 맞춰 크기만 바꾼다.
+   그림과 이야기를 따로 떨어진 상자로 나누지 않는다. */
+.fs-view{
+  flex:1 1 auto; min-height:0; min-width:0;
+  display:flex; align-items:stretch; justify-content:center;
+  width:100%; max-width:1160px; margin:0 auto;
+}
+.fs-book{
+  position:relative; flex:1 1 auto; min-width:0; min-height:0;
+  display:flex; flex-direction:column; width:100%;
+  background:var(--paper);
+  border:2px solid var(--rose-line);
+  border-radius:30px;
+  box-shadow:0 16px 34px var(--shadow), 0 2px 0 #fff inset;
+  padding:10px 10px 0;
+  overflow:hidden;
+}
+.fs-book::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:9px; z-index:4;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.45) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg,#f08fae,#dd5f84);
+}
+.fs-book.is-cover::before{background:linear-gradient(90deg,#f5a5bd,#e2648a 40%,#d4507a 60%,#f5a5bd)}
+.fs-art{
+  position:relative; flex:0 0 auto; width:100%;
+  aspect-ratio:3/2; border-radius:22px; overflow:hidden;
+  background:var(--paper-2);
+  box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--rose-line);
+  isolation:isolate;
+}
+.fs-img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:center 32%;
+  display:block; pointer-events:none; -webkit-user-drag:none; user-select:none;
+}
+.fs-pagenum{
+  position:absolute; left:10px; bottom:10px; z-index:3;
+  width:44px; height:44px; border-radius:50%;
+  display:grid; place-items:center;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:21px; color:#fff;
+  background:radial-gradient(circle at 35% 30%, #f7a3bc, #dd5f84 70%);
+  border:3px solid #fff;
+  box-shadow:0 0 0 2px var(--gold), 0 4px 10px rgba(120,40,70,.28);
+  pointer-events:none;
+}
+.fs-arrow{position:absolute; top:50%; margin-top:-22px; z-index:5}
+.fs-prev{left:8px}
+.fs-next{right:8px}
+.fs-arrow[hidden]{display:none}
+.fs-textpanel{
+  flex:1 1 auto; min-height:0; min-width:0;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:12px 8px 14px; text-align:center;
+}
+.fs-textpanel::-webkit-scrollbar{display:none}
+.fs-dots{
+  display:flex; justify-content:center; align-items:center; gap:5px;
+  margin:0 0 8px; flex-wrap:wrap;
+}
+.fs-dots i{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--rose-line); opacity:.55;
+  transition:all .25s;
+}
+.fs-dots i.done{background:var(--rose); opacity:.55}
+.fs-dots i.on{width:18px; border-radius:999px; background:var(--rose); opacity:1}
+.fs-title{
+  margin:0 0 6px;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-weight:400;
+  font-size:25px; line-height:1.3; color:var(--rose-deep); letter-spacing:-.01em;
+  word-break:keep-all;
+}
+.fs-book.is-cover .fs-title{font-size:32px; margin-bottom:2px}
+.fs-title[hidden]{display:none}
+.fs-cap{
+  margin:0 auto; max-width:32em;
+  font-family:Hahmlet,"Nanum Myeongjo","Apple SD Gothic Neo",serif;
+  font-size:19.5px; font-weight:500; line-height:1.72;
+  color:var(--ink); letter-spacing:-.003em;
+  word-break:keep-all; text-wrap:pretty;
+}
+/* 넓은 전체화면(가로 기기 · 🔄 가로 보기 · 컴퓨터): 기본 앱의 넓은 화면과 똑같이
+   한 카드 안에서 그림 왼쪽 · 이야기 오른쪽 */
+.fs.fs-wide .fs-book{
+  display:grid;
+  grid-template-columns:minmax(0,1.28fr) minmax(0,.92fr);
+  align-items:center;
+  padding:12px;
+  border-radius:34px;
+}
+.fs.fs-wide .fs-art{
+  aspect-ratio:auto; align-self:stretch; height:100%; width:100%; min-height:0;
+  border-radius:24px;
+}
+.fs.fs-wide .fs-img{object-fit:contain; object-position:center}
+.fs.fs-wide .fs-pagenum{left:14px; bottom:14px; width:46px; height:46px; font-size:22px}
+.fs.fs-wide .fs-textpanel{
+  display:flex; flex-direction:column; justify-content:center;
+  padding:10px 10px 10px 24px; text-align:left;
+}
+.fs.fs-wide .fs-dots{justify-content:flex-start; margin-bottom:12px}
+.fs.fs-wide .fs-dots i{width:8px; height:8px}
+.fs.fs-wide .fs-title{font-size:clamp(28px,2.8vw,38px); margin-bottom:10px}
+.fs.fs-wide .fs-book.is-cover .fs-title{font-size:clamp(32px,3.2vw,42px); margin-bottom:4px}
+.fs.fs-wide .fs-cap{margin:0; max-width:30em; font-size:clamp(17px, 1.15vw + .75vh, 22px); line-height:1.8}
+/* 🔄 가로 보기(세로 폰을 90° 돌린 무대)·짧은 가로 화면에서는 기본 앱처럼 글자를 조금 줄인다 */
+.fs.is-rot .fs-cap{font-size:clamp(14px, 4.2vmin, 18px); line-height:1.55}
+.fs.is-rot .fs-title{font-size:clamp(20px, 7vmin, 30px)}
+@media (max-height:560px) and (orientation:landscape) and (min-width:560px), (max-height:560px) and (min-width:820px){
+  .fs.fs-wide .fs-cap{font-size:clamp(14px, 4.2vh, 18px); line-height:1.55}
+  .fs.fs-wide .fs-title{font-size:clamp(20px, 6vh, 30px)}
+}
+
+/* ---------- 작은 화면 ---------- */
+@media (max-width:400px){
+  .topbar{gap:5px}
+  .fs-btn.fs-rot{padding:0 13px 0 10px; font-size:15px}
+  .brand{font-size:14.5px; padding:4px 6px 4px 2px; gap:3px}
+  .brand .apple{font-size:17px}
+  .pager{font-size:14.5px; padding:4px 8px}
+  .sound-btn{width:44px; height:44px; flex-basis:44px}
+  .first-pill{font-size:13px; padding:0 9px; gap:3px}
+  .first-pill .fp-ico{font-size:13.5px}
+  .btab{font-size:12.5px; padding:0 8px; gap:2px}
+  .bkbtn{font-size:14.5px; min-height:44px; padding:0 8px}
+  .fs-pager{font-size:14.5px; padding:4px 9px}
+}
+@media (max-width:360px){
+  .title{font-size:22.5px}
+  .body{font-size:18px}
+  .nav{min-height:58px; font-size:19px}
+  .first-pill{font-size:12.5px; padding:0 8px}
+  .btab{font-size:12px; padding:0 6px}
+  .fs-btn.fs-rot{padding:0 10px}
+  .fs-rot-txt{display:none}
+}
+@media (max-height:760px) and (max-width:819px){
+  .app{padding-top:calc(4px + var(--safe-t)); padding-bottom:calc(6px + var(--safe-b))}
+  .topbar{row-gap:4px; padding:0 2px 2px}
+  .book{padding:8px 8px 0; border-radius:26px}
+  .art{aspect-ratio:16/9}
+  .textpanel{padding:9px 6px 10px}
+  .dots{margin-bottom:5px}
+  .title{font-size:22px; margin-bottom:4px}
+  .book.is-cover .title{font-size:27px}
+  .body{font-size:17.5px; line-height:1.62}
+  .replay{min-height:44px; font-size:16px}
+  .textrow{margin-top:7px}
+  .navbar{margin-top:4px}
+  .nav{min-height:54px; font-size:19px}
+}
+
+/* ---------- 넓은 화면 (아이패드 · 가로 · 컴퓨터) ---------- */
+@media (min-width:820px), (orientation:landscape) and (min-width:560px){
+  .app{
+    max-width:1160px;
+    padding:calc(14px + var(--safe-t)) calc(22px + var(--safe-r)) calc(14px + var(--safe-b)) calc(22px + var(--safe-l));
+  }
+  .topbar{display:flex; align-items:center; gap:8px; min-height:48px; padding:0 4px 6px}
+  .top-tools{flex:0 0 auto; margin-left:auto; gap:8px; justify-content:flex-start; min-width:0}
+  .brand{font-size:18px}
+  .pager{font-size:18px; padding:5px 14px; justify-self:auto; flex:0 0 auto}
+  .sound-btn{width:46px; height:46px; flex-basis:46px}
+  .btab{min-height:44px; padding:0 12px; font-size:14px}
+  .first-pill{min-height:44px; padding:0 12px; font-size:14.5px; gap:4px}
+  .first-pill .fp-ico{font-size:15px}
+  .book-picker{justify-content:center; margin:10px 0 0; max-width:100%; flex-wrap:wrap; gap:6px}
+  .bkbtn{flex:0 0 auto; min-height:44px; padding:0 12px; font-size:14.5px}
+  .book{
+    display:grid;
+    grid-template-columns:minmax(0,1.28fr) minmax(0,.92fr);
+    align-items:center;
+    padding:12px;
+    border-radius:34px;
+  }
+  .art{
+    aspect-ratio:3/2; align-self:center; width:100%; min-height:0;
+    border-radius:24px; background:var(--paper-2);
+  }
+  .art img{object-fit:contain; object-position:center}
+  .pagenum{left:14px; bottom:14px; width:46px; height:46px; font-size:22px}
+  .fs-open-btn{right:12px; bottom:12px; width:44px; height:44px}
+  .textpanel{
+    display:flex; flex-direction:column; justify-content:center;
+    padding:10px 10px 10px 24px;
+    text-align:left;
+  }
+  .dots{justify-content:flex-start; margin-bottom:12px}
+  .dots i{width:8px; height:8px}
+  .title{font-size:clamp(28px,2.8vw,38px); margin-bottom:10px}
+  .book.is-cover .title{font-size:clamp(32px,3.2vw,42px); margin-bottom:4px}
+  .body{font-size:clamp(17px, 1.15vw + .75vh, 22px); line-height:1.8; margin:0; max-width:30em}
+  .cover-meta{font-size:clamp(13.5px, .9vw + .4vh, 16.5px); margin-top:10px}
+  .theend{font-size:20px; margin-top:10px}
+  .textrow{justify-content:flex-start; margin-top:16px}
+  .replay{min-height:48px; font-size:17.5px; padding:0 20px}
+  .navbar{max-width:100%; gap:10px; margin-top:10px}
+  .nav{min-height:56px; font-size:20px; border-radius:20px}
+  .nav.prev{flex:0 0 180px}
+  .nav.next{flex:0 1 320px}
+  .toast{bottom:calc(100px + var(--safe-b)); font-size:17px}
+}
+
+/* ---------- 가로로 짧은 화면 (핸드폰 가로): 한 화면에 그림+이야기를 꽉 맞춘다 ---------- */
+@media (max-height:560px) and (orientation:landscape) and (min-width:560px), (max-height:560px) and (min-width:820px){
+  html,body{height:100%}
+  .app{
+    height:100vh; height:100dvh; min-height:0;
+    max-width:1160px;
+    padding:calc(4px + var(--safe-t)) calc(10px + var(--safe-r)) calc(4px + var(--safe-b)) calc(10px + var(--safe-l));
+    display:flex; flex-direction:column;
+  }
+  .topbar{flex:0 0 auto; min-height:0; padding:0 2px 4px; gap:6px}
+  .brand{font-size:14.5px; min-height:44px; padding:2px 4px; gap:4px}
+  .brand .apple{font-size:16px}
+  .pager{font-size:15px; padding:3px 10px}
+  .sound-btn{width:44px; height:44px; flex-basis:44px; box-shadow:0 2px 0 var(--ledge)}
+  .sound-btn:active{transform:translateY(2px)}
+  .sound-btn svg{width:21px; height:21px}
+  .first-pill{min-height:44px; padding:0 10px; font-size:13px; gap:3px; box-shadow:0 2px 0 var(--ledge)}
+  .first-pill:active{transform:translateY(2px)}
+  .first-pill .fp-ico{font-size:14px}
+  .book-tabs{box-shadow:0 2px 0 var(--ledge)}
+  .btab{min-height:44px; padding:0 9px; font-size:12.5px; gap:2px}
+  .stage-wrap{flex:1 1 auto; min-height:0; padding:0; align-items:stretch}
+  .book{
+    height:100%; min-height:0;
+    grid-template-columns:minmax(0, min(48%, calc((100dvh - 118px) * 1.5))) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);
+    align-items:stretch;
+    padding:7px;
+    border-radius:24px;
+  }
+  .art{
+    aspect-ratio:auto; align-self:stretch;
+    height:100%; width:100%; min-height:0;
+    border-radius:18px;
+  }
+  .art img{object-fit:contain; object-position:center}
+  .pagenum{left:10px; bottom:10px; width:40px; height:40px; font-size:19px; border-width:2.5px}
+  .fs-open-btn{right:10px; bottom:10px; width:44px; height:44px}
+  .fs-open-btn svg{width:20px; height:20px}
+  .textpanel{
+    padding:2px 4px 2px 14px;
+    justify-content:center;
+    min-height:0;
+    overflow-y:auto;
+    scrollbar-width:none;
+  }
+  .textpanel::-webkit-scrollbar{display:none}
+  .dots{margin:0 0 6px; gap:4px}
+  .dots i{width:6px; height:6px}
+  .dots i.on{width:15px}
+  .title{margin:0 0 2px}
+  .book.is-cover .title{font-size:clamp(20px, 6vh, 30px); margin-bottom:2px}
+  .body{font-size:clamp(13.5px, 4.2vh, 18px); line-height:1.5; margin:0}
+  .cover-meta{font-size:clamp(11.5px, 3.2vh, 14px); margin-top:5px}
+  .book-picker{justify-content:flex-start; margin:6px 0 0; gap:5px}
+  .bkbtn{min-height:44px; padding:0 9px; font-size:12.5px}
+  .theend{font-size:15px; margin-top:4px}
+  .textrow{margin-top:6px; gap:8px}
+  .replay{min-height:44px; font-size:14px; padding:0 13px; gap:5px; box-shadow:0 3px 0 #eab9c6}
+  .replay svg{width:17px; height:17px; flex-basis:17px}
+  .eq{height:16px}
+  .navbar{flex:0 0 auto; justify-content:center; margin-top:4px; gap:8px}
+  .nav{min-height:44px; font-size:16px; border-radius:14px}
+  .nav.prev{flex:0 0 24%; min-width:110px; box-shadow:0 3px 0 var(--ledge)}
+  .nav.next{flex:0 1 40%; box-shadow:0 3px 0 #c24368}
+  .nav:active{transform:translateY(2px)}
+  .toast{bottom:calc(56px + var(--safe-b)); font-size:14.5px; padding:8px 16px}
+}
+
+/* 높이가 아주 낮은 가로 화면(보기 전용 링크 안 등): 표지의 한 줄 안내를 덜어 낸다 */
+@media (max-height:340px) and (min-width:560px){
+  .cover-meta{display:none}
+  .book-picker{margin-top:4px}
+  .textrow{margin-top:4px}
+}
+
+/* 아주 좁은 가로 화면: 윗줄은 📖 아이콘만 남긴다 */
+@media (max-width:640px) and (orientation:landscape) and (max-height:560px){
+  .brand-txt{display:none}
+  .brand{padding:2px 6px}
+  .btab{padding:0 7px}
+  .first-pill{padding:0 8px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button type="button" class="brand" id="btnHome" aria-label="표지로 가기"><span class="apple" aria-hidden="true">📖</span><span class="brand-txt">하리공주 동화책</span></button>
+    <div class="top-tools">
+      <button type="button" class="first-pill" id="btnFirst" aria-label="첫 페이지로 가기"><span class="fp-ico" aria-hidden="true">🏠</span>처음으로</button>
+      <div class="book-tabs" id="bookTabs" role="group" aria-label="동화책 고르기">
+        <button type="button" class="btab" data-book="snow" aria-pressed="true">🍎 백설공주</button>
+        <button type="button" class="btab" data-book="rapunzel" aria-pressed="false">🏮 라푼젤</button>
+        <button type="button" class="btab" data-book="cinderella" aria-pressed="false">👠 신데렐라</button>
+      </div>
+    </div>
+    <div class="pager" id="pager" aria-live="polite">1 / 12</div>
+    <button type="button" class="sound-btn" id="btnSound" aria-label="소리 끄기" aria-pressed="true">
+      <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6.2a8.3 8.3 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <main class="stage-wrap">
+    <article class="book" id="book">
+      <div class="art" id="art">
+        <img id="artImg" src="img/p01.jpg" alt="" draggable="false">
+        <button type="button" class="fs-open-btn" id="btnFs" aria-label="전체화면으로 보기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="pagenum" id="pageNum" aria-hidden="true">1</div>
+      </div>
+      <div class="textpanel">
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <h1 class="title" id="title"></h1>
+        <p class="body" id="body"></p>
+        <div class="book-picker" id="bookPicker" role="group" aria-label="동화책 선택">
+          <button type="button" class="bkbtn" data-book="snow" aria-pressed="true">🍎 백설공주</button>
+          <button type="button" class="bkbtn" data-book="rapunzel" aria-pressed="false">🏮 라푼젤</button>
+          <button type="button" class="bkbtn" data-book="cinderella" aria-pressed="false">👠 신데렐라</button>
+        </div>
+        <p class="cover-meta" id="coverMeta"></p>
+        <p class="theend" id="theend" hidden>— 끝 —</p>
+        <div class="textrow">
+          <button type="button" class="replay" id="btnReplay" aria-pressed="false">
+            <svg class="ico-speak" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6.2a8.3 8.3 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.6" fill="currentColor"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6" fill="currentColor"/></svg>
+            <span id="replayLabel">자동읽기</span>
+          </button>
+          <span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <nav class="navbar" aria-label="쪽 넘기기">
+    <button type="button" class="nav prev" id="btnPrev">◀ 이전</button>
+    <button type="button" class="nav next" id="btnNext">다음 ▶</button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="fs" id="fs" hidden role="dialog" aria-modal="true" aria-label="전체화면 동화 보기">
+  <div class="fs-stage" id="fsStage">
+    <div class="fs-top">
+      <div class="fs-top-group">
+        <button type="button" class="fs-btn" id="fsReplay" aria-pressed="false" aria-label="자동읽기 시작">🔊</button>
+        <button type="button" class="fs-btn" id="fsFirst" aria-label="첫 페이지로 가기">🏠</button>
+        <button type="button" class="fs-btn fs-rot" id="fsRot" aria-pressed="false" aria-label="가로 보기로 돌리기">
+          <span class="fs-rot-ico" aria-hidden="true">🔄</span><span class="fs-rot-txt" id="fsRotTxt">가로 보기</span>
+        </button>
+      </div>
+      <div class="fs-top-right">
+        <span class="fs-pager" id="fsPager">1 / 12</span>
+        <button type="button" class="fs-btn" id="fsClose" aria-label="전체화면 닫기">✕</button>
+      </div>
+    </div>
+    <div class="fs-view">
+      <article class="fs-book" id="fsBook">
+        <div class="fs-art">
+          <img class="fs-img" id="fsImg" src="img/p01.jpg" alt="" draggable="false">
+          <div class="fs-pagenum" id="fsPageNum" aria-hidden="true">1</div>
+          <button type="button" class="fs-arrow fs-prev" id="fsPrev" aria-label="이전 쪽">◀</button>
+          <button type="button" class="fs-arrow fs-next" id="fsNext" aria-label="다음 쪽">▶</button>
+        </div>
+        <div class="fs-textpanel">
+          <div class="fs-dots" id="fsDots" aria-hidden="true"></div>
+          <h2 class="fs-title" id="fsTitle" hidden></h2>
+          <p class="fs-cap" id="fsCap"></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   저장소 — 바뀐 것마다 키를 따로 쓴다. 켜질 때는 아무것도 덮어쓰지 않는다.
+   hari_princess_book / hari_princess_page / hari_princess_reads / hari_princess_sound
+   ============================================================ */
+var store = {
+  get: function(k, d){ try{ var v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } },
+  set: function(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
+};
+
+/* ============================================================
+   동화책 1 — 백설공주 (원작 이야기) 12쪽
+   ============================================================ */
+var SNOW_PAGES = [
+  {
+    img:'img/p01.jpg', alt:'장미 아치 아래에 서서 환하게 웃는 하리공주',
+    title:'하리 백설공주',
+    body:'옛날 옛적, 눈처럼 하얀 공주님 하리공주의 이야기가 시작된답니다.',
+    voice:'audio/orig_p01.mp3'
+  },
+  {
+    img:'img/p02.jpg', alt:'장미 아치 길을 신나게 걷는 하리공주',
+    body:'옛날 옛적, 장미 정원이 있는 성에 하리공주가 살았어요. 눈처럼 하얀 피부, 장미처럼 발그레한 볼, 흑단처럼 까만 머리카락을 가진 하리공주는 날이 갈수록 더 예뻐졌답니다.',
+    voice:'audio/orig_p02.mp3'
+  },
+  {
+    img:'img/p03.jpg', alt:'바구니를 들고 반짝이는 빨간 사과를 줍는 하리공주와 토끼 친구',
+    body:'하리공주는 날마다 장미 정원에서 빨간 사과를 따고, 토끼와 새에게 나누어 주며 환하게 웃었어요. 그 웃음소리가 점점 성 안 가득 퍼졌답니다.',
+    voice:'audio/orig_p03.mp3'
+  },
+  {
+    img:'img/p04.jpg', alt:'사과 바구니를 가운데 두고 앉아 있는 하리공주와 파랑새 친구들',
+    body:'엄마 마녀는 사냥꾼에게 하리공주를 깊은 숲으로 데려가 버리라고 시켰어요. 하지만 마음 착한 사냥꾼은 하리공주를 놓아주며 속삭였어요. “하리공주, 빨리 숲으로 숨어요!” 파랑새들도 톡톡 날아와 함께 숲으로 안내했지요.',
+    voice:'audio/orig_p04.mp3'
+  },
+  {
+    img:'img/p05.jpg', alt:'아기사슴, 다람쥐, 토끼 친구들과 즐거운 티파티를 하는 하리공주',
+    body:'깊은 숲속 작은 오두막에 숲속 친구들이 하리공주를 반갑게 맞아 주었어요. 하리공주는 아기사슴, 다람쥐, 토끼와 맛있는 간식을 나누고, 집안일도 함께 하며 사이좋게 지냈답니다.',
+    voice:'audio/orig_p05.mp3'
+  },
+  {
+    img:'img/p06.jpg', alt:'보랏빛 마녀 모자를 쓰고 반짝이는 마법 거울 옆에 선 엄마 마녀',
+    body:'한편, 성에서는 엄마 마녀가 반짝이는 거울에게 물었어요. “거울아, 거울아, 누가 이 나라에서 가장 예쁘니?” “하리공주가 가장 예뻐요. 아직 숲속에서 살아 있답니다.” 하리공주가 살아 있다는 말에 엄마 마녀는 몹시 화가 났어요.',
+    voice:'audio/orig_p06.mp3'
+  },
+  {
+    img:'img/p07.jpg', alt:'마법 부엌에서 반짝이는 빨간 사과를 만든 엄마 마녀',
+    body:'엄마 마녀는 마법 솥에 별가루와 독을 넣고, 반짝이는 빨간 사과를 만들었어요. 그리고 하리공주가 알아보지 못하게 낡은 망토와 모자를 쓰고 변장한 뒤, 숲으로 향했지요.',
+    voice:'audio/orig_p07.mp3'
+  },
+  {
+    img:'img/p08.jpg', alt:'반짝이는 빨간 사과를 두 손에 들고 환하게 웃는 하리공주',
+    body:'숲속 오두막 앞에 변장한 엄마 마녀가 나타나 빨간 사과를 내밀었어요. “아가씨, 맛있는 사과 한번 먹어 보실라우? 이 사과가 세상에서 제일 맛있답니다!” 하리공주는 달콤해 보이는 사과를 참지 못하고 덥석 받아 들었어요.',
+    voice:'audio/orig_p08.mp3'
+  },
+  {
+    img:'img/p09.jpg', alt:'꽃잎 베개를 베고 곤히 잠든 하리공주와 지켜보는 숲속 친구들',
+    body:'하리공주는 빨간 사과를 한 입 베어 물었어요. 그러자 스르르, 깊은 잠에 빠져 꼼짝도 하지 않았지요. 슬퍼진 숲속 친구들은 하리공주를 꽃잎 사이에 조심조심 눕혀 주었답니다.',
+    voice:'audio/orig_p09.mp3'
+  },
+  {
+    img:'img/p10.jpg', alt:'왕관 같은 훈장과 빨간 망토를 두르고 웃는 아빠 왕자님과 성',
+    body:'어느 날, 이웃 나라의 아빠 왕자님이 말을 타고 숲길을 지나다가 꽃잎 사이에 잠든 하리공주를 발견했어요. “이렇게 예쁜 공주님이 왜 이렇게 깊이 잠들어 있지?” 아빠 왕자님은 하리공주 곁으로 다가갔어요.',
+    voice:'audio/orig_p10.mp3'
+  },
+  {
+    img:'img/p11.jpg', alt:'장미꽃 사이에서 손을 흔들며 활짝 웃는 하리공주',
+    body:'아빠 왕자님이 하리공주를 따뜻하게 안아 주었어요. 그때 “콜록!” 목에 걸렸던 사과 조각이 톡 튀어나오고, 하리공주가 반짝 눈을 떴어요. “어? 아빠 왕자님!” 숲속 친구들도 기뻐서 폴짝폴짝 뛰었답니다.',
+    voice:'audio/orig_p11.mp3'
+  },
+  {
+    img:'img/p12.jpg', alt:'장미 정원에서 엄마 마녀, 하리공주, 아빠 왕자님이 다 같이 꼭 안고 웃는 모습',
+    body:'엄마 마녀는 자기 잘못을 뉘우치고 하리공주에게 용서를 빌었어요. 착한 하리공주는 활짝 웃으며 안아 주었지요. 하리공주와 아빠 왕자님, 엄마 마녀는 장미 정원에서 오래오래 행복하게 살았답니다.',
+    voice:'audio/orig_p12.mp3'
+  }
+];
+
+/* ============================================================
+   동화책 2 — 라푼젤 (원작 이야기) 12쪽
+   ============================================================ */
+var RAP_PAGES = [
+  {
+    img:'img/rap01.jpg', alt:'꽃밭에서 탑 앞에 서서 환하게 웃는 긴 머리 하리푼젤과 하늘로 뜨는 등불',
+    title:'하리푼젤',
+    body:'깊은 숲속 높은 탑에 사는 하리푼젤의 신나는 라푼젤 이야기',
+    voice:'audio/rap_p01.mp3'
+  },
+  {
+    img:'img/rap02.jpg', alt:'깊은 숲속 탑 문 앞에서 갓난아기 하리푼젤을 안고 있는 엄마 마녀',
+    body:'옛날 옛적, 엄마 마녀가 갓난아기 하리푼젤을 안고 깊은 숲속 높은 탑에 살았어요. 엄마 마녀는 하리푼젤을 누구보다 소중히 키웠답니다.',
+    voice:'audio/rap_p02.mp3'
+  },
+  {
+    img:'img/rap03.jpg', alt:'탑 창가에 앉아 파랑새와 함께 노래를 부르는 긴 머리 하리푼젤',
+    body:'하리푼젤은 날이 갈수록 예쁘게 자랐어요. 머리카락은 탑 아래까지 닿을 만큼 길고 곱게 자랐고, 하리푼젤이 노래를 부르면 새들도 귀를 기울였지요.',
+    voice:'audio/rap_p03.mp3'
+  },
+  {
+    img:'img/rap04.jpg', alt:'탑 창문에 기대어 하늘로 떠오르는 등불을 바라보는 하리푼젤',
+    body:'해가 질 무렵이면 하리푼젤은 탑 창문에 기대어 하늘로 떠오르는 등불들을 바라보았어요. “저 불빛 너머엔 어떤 세상이 있으려나?”',
+    voice:'audio/rap_p04.mp3'
+  },
+  {
+    img:'img/rap05.jpg', alt:'탑 창문에서 긴 땋은 머리를 내려 주고, 그 머리를 붙잡고 올라가는 엄마 마녀',
+    body:'엄마 마녀가 탑 아래에서 불렀어요. “하리푼젤, 하리푼젤, 네 긴 머리를 내려 주렴!” 그러면 하리푼젤은 길고 긴 땋은 머리를 창문 아래로 늘어뜨렸고, 엄마 마녀는 그 머리를 붙잡고 탑 위로 올라왔답니다.',
+    voice:'audio/rap_p05.mp3'
+  },
+  {
+    img:'img/rap06.jpg', alt:'숲길에서 하얀 말을 타고 탑 위 노랫소리를 듣는 아빠 왕자님',
+    body:'어느 날 숲길을 말을 타고 지나던 아빠 왕자님이 멀리 탑 위에서 흘러나오는 하리푼젤의 고운 노랫소리를 들었어요. “저 노래는 누가 부르는 걸까?” 아빠 왕자님은 노래를 따라 탑으로 발걸음을 옮겼지요.',
+    voice:'audio/rap_p06.mp3'
+  },
+  {
+    img:'img/rap07.jpg', alt:'탑 방에서 긴 머리를 들고 나타난 아빠 왕자님과 깜짝 놀라 환하게 웃는 하리푼젤',
+    body:'아빠 왕자님은 긴 머리를 타고 탑 위로 올라왔어요. “어머, 누구세요?” “나는 너의 노래에 반한 왕자란다!” 하리푼젤과 아빠 왕자님은 서로를 보고 깜짝 놀라 환하게 웃었답니다.',
+    voice:'audio/rap_p07.mp3'
+  },
+  {
+    img:'img/rap08.jpg', alt:'탑 창가에 나란히 앉아 등불이 뜬 바깥 세상을 바라보는 하리푼젤과 아빠 왕자님',
+    body:'하리푼젤과 아빠 왕자님은 창가에 나란히 앉아 밤이 늦도록 이야기를 나누었어요. “저 강 건너에는 반짝이는 성이 있단다.” 하리푼젤은 처음 들어 보는 바깥 세상 이야기에 가슴이 콩닥콩닥 뛰었지요.',
+    voice:'audio/rap_p08.mp3'
+  },
+  {
+    img:'img/rap09.jpg', alt:'가위로 하리푼젤의 긴 머리를 자르고 우는 하리푼젤과 화가 난 엄마 마녀',
+    body:'그러던 어느 날, 엄마 마녀가 둘의 비밀을 알고 말았어요. 화가 난 엄마 마녀는 긴 머리카락을 싹둑 가위로 잘라 버리고, 하리푼젤을 아주 먼 풀밭으로 보내 버렸답니다.',
+    voice:'audio/rap_p09.mp3'
+  },
+  {
+    img:'img/rap10.jpg', alt:'탑 위 엄마 마녀를 보고 가시덤불 속으로 넘어지는 아빠 왕자님',
+    body:'아빠 왕자님은 아무것도 모른 채 머리를 타고 탑 위로 올라갔다가 엄마 마녀를 보고 깜짝 놀라 아래로 떨어졌어요. 가시덤불에 부딪힌 아빠 왕자님은 눈을 잃고, 하리푼젤을 찾아 숲속을 헤매게 되었지요.',
+    voice:'audio/rap_p10.mp3'
+  },
+  {
+    img:'img/rap11.jpg', alt:'풀밭에서 눈물을 흘리며 아빠 왕자님의 얼굴을 감싸는 하리푼젤',
+    body:'한참을 헤매다 풀밭에 앉아 있던 아빠 왕자님은 다시 하리푼젤의 노랫소리를 들었어요. 달려온 하리푼젤의 따뜻한 눈물이 아빠 왕자님의 눈에 떨어지자, 세상이 환하게 다시 보였답니다!',
+    voice:'audio/rap_p11.mp3'
+  },
+  {
+    img:'img/rap12.jpg', alt:'꽃핀 성 정원에서 엄마 마녀, 하리푼젤, 아빠 왕자님이 함께 활짝 웃는 모습',
+    body:'하리푼젤과 아빠 왕자님은 손을 잡고 성으로 돌아왔고, 엄마 마녀도 자기 잘못을 뉘우치며 활짝 웃어 주었어요. 세 사람은 꽃이 만발한 성 정원에서 오래오래 행복하게 살았답니다.',
+    voice:'audio/rap_p12.mp3'
+  }
+];
+
+/* ============================================================
+   동화책 3 — 신데렐라 (원작 이야기) 12쪽
+   ============================================================ */
+var CIN_PAGES = [
+  {
+    img:'img/cin01.jpg', alt:'성과 시계탑 앞에서 반짝이는 하늘빛 드레스와 유리구두를 든 하리렐라',
+    title:'하리렐라',
+    body:'유리구두에 반짝이는 마법! 하리렐라와 아빠 왕자님의 신나는 신데렐라 이야기',
+    voice:'audio/cin_p01.mp3'
+  },
+  {
+    img:'img/cin02.jpg', alt:'다락방에서 작은 쥐와 파랑새와 함께 즐겁게 청소하는 하리렐라',
+    body:'옛날 옛적, 다락방의 작은 방에서 착한 하리렐라가 살았어요. 하리렐라는 날마다 작은 쥐와 파랑새 친구들과 함께 노래하며 즐겁게 집안일을 했답니다.',
+    voice:'audio/cin_p02.mp3'
+  },
+  {
+    img:'img/cin03.jpg', alt:'무도회 초대장을 들고 마차를 타고 떠나는 언니들을 바라보는 하리렐라',
+    body:'어느 날, 궁전에서 반짝이는 무도회 초대장이 날아왔어요. “왕자님이 신부를 고르는 무도회래!” 새어머니와 언니들은 예쁜 드레스를 입고 궁전으로 떠났고, 하리렐라는 문 앞에 남아 시무룩해졌어요.',
+    voice:'audio/cin_p03.mp3'
+  },
+  {
+    img:'img/cin04.jpg', alt:'정원에서 반짝이는 별 지팡이를 들고 환하게 웃는 엄마 요정',
+    body:'그때, 황금빛 분홍 반짝이가 소용돌이치며 엄마 요정이 나타났어요. “울지 마라, 하리렐라야! 착한 네가 무도회에 못 가다니 말이 되니?”',
+    voice:'audio/cin_p04.mp3'
+  },
+  {
+    img:'img/cin05.jpg', alt:'지팡이를 흔드는 엄마 요정과 호박 마차로 변하는 마법 속의 하리렐라',
+    body:'엄마 요정이 지팡이를 살랑 흔들자, 커다란 호박은 황금 마차로, 작은 쥐들은 나풀거리는 말로 변했어요. 하리렐라의 드레스도 하늘처럼 파란 반짝이 드레스로, 발에는 유리구두가 번쩍 하고 나타났답니다!',
+    voice:'audio/cin_p05.mp3'
+  },
+  {
+    img:'img/cin06.jpg', alt:'샹들리에가 반짝이는 궁전 계단 위에 선 하늘빛 드레스의 하리렐라',
+    body:'황금 마차를 타고 도착한 궁전은 샹들리에 불빛으로 눈이 부실 만큼 아름다웠어요. 하늘빛 드레스를 입은 하리렐라가 계단 위에 모습을 드러내자, 사람들이 모두 “와아!” 하고 감탄했답니다.',
+    voice:'audio/cin_p06.mp3'
+  },
+  {
+    img:'img/cin07.jpg', alt:'무도회장에서 아빠 왕자님과 손을 잡고 신나게 춤추는 하리렐라',
+    body:'아빠 왕자님이 반짝이는 하리렐라를 보고 환하게 웃으며 손을 내밀었어요. “저와 함께 춤춰 주시겠어요?” 두 사람은 무도회장 한가운데서 빙글빙글 행복하게 춤을 추었어요.',
+    voice:'audio/cin_p07.mp3'
+  },
+  {
+    img:'img/cin08.jpg', alt:'열두 시를 가리킨 궁전 시계 아래, 계단을 내려가며 유리구두를 떨어뜨린 하리렐라',
+    body:'그런데 뎅동 뎅동! 궁전 시계가 열두 시를 알렸어요. 깜짝 놀란 하리렐라가 계단을 부리나케 내려가다가, 유리구두 한 짝을 떨어뜨리고 말았어요.',
+    voice:'audio/cin_p08.mp3'
+  },
+  {
+    img:'img/cin09.jpg', alt:'계단에 남은 반짝이는 유리구두를 두 손으로 집어 드는 아빠 왕자님',
+    body:'계단에 남은 유리구두 한 짝을 집어 든 아빠 왕자님은 반짝이는 구두를 바라보며 다짐했어요. “이 구두가 맞는 사람을 꼭 찾아내고 말 거야!”',
+    voice:'audio/cin_p09.mp3'
+  },
+  {
+    img:'img/cin10.jpg', alt:'정원에서 유리구두를 올린 진홍빛 쿠션을 들고 환하게 웃는 아빠 왕자님',
+    body:'아빠 왕자님은 유리구두를 들고 나라 곳곳의 집을 하나하나 찾아갔어요. “유리구두가 맞는 분은 없으신가요?” 하지만 어떤 발에도 맞지 않아 모두 고개를 저었지요.',
+    voice:'audio/cin_p10.mp3'
+  },
+  {
+    img:'img/cin11.jpg', alt:'유리구두를 신겨 주는 아빠 왕자님과 기뻐하는 하리렐라와 엄마 요정',
+    body:'드디어 다락방의 하리렐라를 만난 아빠 왕자님! 하리렐라가 조심조심 유리구두를 신자, 마법처럼 딱 맞았어요! 엄마 요정과 파랑새 친구들도 기뻐서 폴짝폴짝 춤을 추었답니다.',
+    voice:'audio/cin_p11.mp3'
+  },
+  {
+    img:'img/cin12.jpg', alt:'햇살 가득한 성 정원에서 함께 환하게 웃는 하리렐라, 아빠 왕자님, 엄마 요정',
+    body:'하리렐라와 아빠 왕자님은 궁전으로 돌아가 화려한 결혼식을 올렸고, 엄마 요정은 환하게 웃으며 두 사람을 축복해 주었어요. 세 사람은 햇살 가득한 성 정원에서 오래오래 행복하게 살았답니다.',
+    voice:'audio/cin_p12.mp3'
+  }
+];
+
+var BOOKS = {
+  snow:       { label:'백설공주', icon:'🍎', pages:SNOW_PAGES },
+  rapunzel:   { label:'라푼젤',   icon:'🏮', pages:RAP_PAGES },
+  cinderella: { label:'신데렐라', icon:'👠', pages:CIN_PAGES }
+};
+var LAST = SNOW_PAGES.length - 1;
+function curPages(){ return BOOKS[bookId].pages; }
+function curPage(){ return curPages()[page]; }
+
+/* ============================================================
+   소리 — 낭송 mp3 를 <audio> 로 재생한다 (아이폰은 AudioContext 가 없다)
+   낭송은 '소리' 버튼으로만 꺼지고 끈다. 효과음은 없다.
+   ============================================================ */
+var voiceEl = new Audio();
+voiceEl.preload = 'auto';
+var voiceKey = null; // 어떤 책의 몇 쪽 소리인지 — 책을 바꾸면 새 낭송을 불러온다
+var preloaded = {};
+function preloadBook(id){
+  if(preloaded[id] || !BOOKS[id]) return;
+  preloaded[id] = true;
+  BOOKS[id].pages.forEach(function(p){
+    var a = new Audio(); a.preload = 'auto'; a.src = p.voice;
+  });
+}
+
+var AUTO_DELAY = 1000;   // 한 쪽 낭송이 끝나고 다음 쪽으로 넘어가기까지 쉬는 시간(1초)
+var autoReading = false; // '자동읽기'가 끝쪽까지 이어지는 중인지
+var autoTimer = null;    // 1초 뒤 자동으로 넘어가는 예약
+
+function clearAutoTimer(){
+  if(autoTimer){ clearTimeout(autoTimer); autoTimer = null; }
+}
+function setEq(on){
+  var eq = document.getElementById('eq');
+  if(eq) eq.classList.toggle('on', !!on);
+}
+function stopVoice(){
+  try{
+    voiceEl.onended = null; voiceEl.onerror = null; voiceEl.onloadedmetadata = null;
+    voiceEl.pause();
+    voiceEl.currentTime = 0;   // 멈춘 자리에 남지 않게 맨 앞으로 되돌린다
+  }catch(e){}
+  setEq(false);
+}
+function onVoiceEnded(){
+  setEq(false);
+  if(!autoReading) return;
+  if(page >= LAST){ finishAutoReading(); return; }
+  clearAutoTimer();
+  autoTimer = setTimeout(function(){
+    autoTimer = null;
+    if(!autoReading) return;
+    if(page >= LAST){ finishAutoReading(); return; }
+    go(page + 1, { auto:true });
+  }, AUTO_DELAY);
+}
+function onVoiceError(){
+  setEq(false);
+  try{ if(voiceEl.error && voiceEl.error.code === 1) return; }catch(e){} // 중간에 끊은 로딩은 오류가 아니다
+  if(autoReading){
+    autoReading = false;
+    clearAutoTimer();
+    updateReadUi();
+  }
+}
+function playVoice(){
+  if(!soundOn) return;
+  var p = curPage();
+  if(!p || !p.voice) return;
+  try{
+    var key = bookId + ':' + page;
+    if(voiceKey !== key){
+      voiceEl.src = p.voice;
+      voiceKey = key;
+    }
+    // 어느 쪽으로 오든 그 쪽 낭송은 언제나 0초(맨 앞)부터 다시 시작한다
+    try{ voiceEl.currentTime = 0; }catch(e){}
+    voiceEl.onended = onVoiceEnded;
+    voiceEl.onerror = onVoiceError;
+    // 아이폰은 파일을 불러오는 동안 건 currentTime=0 을 건너뛸 때가 있어,
+    // 준비가 끝나는 순간 한 번 더 맨 앞으로 되돌린다.
+    voiceEl.onloadedmetadata = function(){
+      voiceEl.onloadedmetadata = null;
+      try{ if(voiceEl.currentTime > 0) voiceEl.currentTime = 0; }catch(e){}
+    };
+    var r = voiceEl.play();
+    if(r && r.then){
+      r.then(function(){ setEq(true); }).catch(function(err){
+        setEq(false);
+        if(err && err.name === 'AbortError') return;
+        if(autoReading){ autoReading = false; clearAutoTimer(); updateReadUi(); }
+      });
+    } else {
+      setEq(true);
+    }
+  }catch(e){ setEq(false); }
+}
+function finishAutoReading(){
+  clearAutoTimer();
+  autoReading = false;
+  // 마지막 쪽을 끝까지 들었을 때, 아직 이번 읽기를 세지 않았다면 한 번 센다
+  if(page >= LAST && !countedAtLast){
+    countedAtLast = true;
+    reads += 1;
+    store.set('hari_princess_reads', reads);
+    showToast('끝까지 읽었어요! ⭐');
+  }
+  updateReadUi();
+}
+
+/* ============================================================
+   상태
+   ============================================================ */
+function toInt(v, d){ var n = parseInt(v, 10); return isNaN(n) ? d : n; }
+var page = Math.min(LAST, Math.max(0, toInt(store.get('hari_princess_page', '0'), 0)));
+var reads = Math.max(0, toInt(store.get('hari_princess_reads', '0'), 0));
+var soundOn = store.get('hari_princess_sound', 'on') !== 'off';
+var bookId = store.get('hari_princess_book', 'snow');
+if(!BOOKS[bookId]) bookId = 'snow';
+var fsOpen = false;
+var fsRotated = false;
+var countedAtLast = (page === LAST); // 이번에 마지막 쪽에 닿을 때 이미 읽음을 세었는지
+
+/* ============================================================
+   화면 요소
+   ============================================================ */
+var $ = function(id){ return document.getElementById(id); };
+var book = $('book'), art = $('art'), artImg = $('artImg'), pageNum = $('pageNum'),
+    dots = $('dots'), titleEl = $('title'),
+    bodyEl = $('body'), coverMeta = $('coverMeta'),
+    theend = $('theend'), pager = $('pager'), btnPrev = $('btnPrev'),
+    btnNext = $('btnNext'), btnReplay = $('btnReplay'), btnSound = $('btnSound'),
+    btnHome = $('btnHome'), toast = $('toast'),
+    btnFirst = $('btnFirst'),
+    bookPicker = $('bookPicker'),
+    bkbtns = Array.prototype.slice.call(document.querySelectorAll('.bkbtn')),
+    btabs = Array.prototype.slice.call(document.querySelectorAll('.btab')),
+    btnFs = $('btnFs'), fs = $('fs'), fsStage = $('fsStage'), fsImg = $('fsImg'),
+    fsBook = $('fsBook'), fsDots = $('fsDots'), fsPageNum = $('fsPageNum'),
+    fsCap = $('fsCap'), fsTitle = $('fsTitle'), fsPager = $('fsPager'),
+    fsClose = $('fsClose'), fsReplay = $('fsReplay'),
+    fsFirst = $('fsFirst'),
+    fsPrev = $('fsPrev'), fsNext = $('fsNext'), fsRot = $('fsRot'), fsRotTxt = $('fsRotTxt');
+var replayLabel = $('replayLabel');
+
+// 쪽 점 만들기
+(function(){
+  for(var i=0;i<=LAST;i++){ dots.appendChild(document.createElement('i')); fsDots.appendChild(document.createElement('i')); }
+})();
+
+var toastTimer = null;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 2000);
+}
+
+/* ============================================================
+   그리기
+   ============================================================ */
+function render(){
+  var p = curPage();
+  artImg.src = p.img;
+  artImg.alt = p.alt;
+  pageNum.textContent = String(page + 1);
+  pager.textContent = (page + 1) + ' / ' + curPages().length;
+
+  book.classList.toggle('is-cover', page === 0);
+
+  /* 소제목은 표지(1쪽)의 책 제목만 남기고 2~12쪽에는 두지 않는다 */
+  if(page === 0){
+    titleEl.textContent = p.title || '하리공주 동화책';
+    titleEl.hidden = false;
+  } else {
+    titleEl.textContent = '';
+    titleEl.hidden = true;
+  }
+  bodyEl.textContent = p.body;
+
+  if(page === 0){
+    coverMeta.textContent = reads > 0
+      ? '지금까지 ' + reads + '번 함께 읽었어요 ' + BOOKS[bookId].icon
+      : '오늘 첫 이야기를 시작해 볼까요?';
+  } else {
+    coverMeta.textContent = '';
+  }
+  theend.hidden = page !== LAST;
+
+  var ds = dots.children;
+  for(var i=0;i<ds.length;i++){
+    ds[i].className = i === page ? 'on' : (i < page ? 'done' : '');
+  }
+
+  btnPrev.hidden = page === 0;
+  if(page === 0){
+    btnNext.textContent = '이야기 시작! 📖';
+  } else if(page === LAST){
+    btnNext.textContent = '처음으로 ↺';
+  } else {
+    btnNext.textContent = '다음 ▶';
+  }
+
+  updateReadUi();
+  updateSoundBtn();
+  updateBookUi();
+  renderFs();
+}
+
+function updateReadUi(){
+  var reading = autoReading;
+  btnReplay.classList.toggle('is-reading', reading);
+  btnReplay.setAttribute('aria-pressed', reading ? 'true' : 'false');
+  replayLabel.textContent = reading ? '멈추기' : '자동읽기';
+  btnReplay.setAttribute('aria-label', reading ? '자동읽기 멈추기' : '자동읽기 시작');
+  fsReplay.textContent = reading ? '⏸' : '🔊';
+  fsReplay.classList.toggle('is-reading', reading);
+  fsReplay.setAttribute('aria-pressed', reading ? 'true' : 'false');
+  fsReplay.setAttribute('aria-label', reading ? '자동읽기 멈추기' : '이 쪽 자동읽기 시작');
+}
+
+/* 동화책 고르기 — 표지와 윗줄 탭에 지금 책을 표시한다 */
+function updateBookUi(){
+  bookPicker.hidden = page !== 0;
+  for(var i=0;i<bkbtns.length;i++){
+    bkbtns[i].setAttribute('aria-pressed', bkbtns[i].getAttribute('data-book') === bookId ? 'true' : 'false');
+  }
+  for(var j=0;j<btabs.length;j++){
+    btabs[j].setAttribute('aria-pressed', btabs[j].getAttribute('data-book') === bookId ? 'true' : 'false');
+  }
+}
+
+/* ============================================================
+   동화책 바꾸기 — 누를 때만 저장한다
+   ============================================================ */
+function setBook(id, opts){
+  opts = opts || {};
+  if(!BOOKS[id] || id === bookId) return;
+  clearAutoTimer();
+  stopVoice();
+  autoReading = false;
+  bookId = id;
+  store.set('hari_princess_book', bookId);
+  voiceKey = null;
+  page = 0;
+  store.set('hari_princess_page', page);
+  countedAtLast = false;
+  render();
+  preloadBook(bookId);
+  if(opts.silent) return;
+  if(soundOn) playVoice();
+  showToast(BOOKS[bookId].icon + ' ' + BOOKS[bookId].label + '로 바꿨어요');
+}
+
+/* ============================================================
+   전체화면 그림 보기
+   ============================================================ */
+function renderFs(){
+  if(!fsOpen) return;
+  var p = curPage();
+  fsImg.src = p.img;
+  fsImg.alt = p.alt;
+  if(page === 0){
+    fsTitle.textContent = p.title || '하리공주 동화책';
+    fsTitle.hidden = false;
+  } else {
+    fsTitle.textContent = '';
+    fsTitle.hidden = true;
+  }
+  fsCap.textContent = p.body;
+  fsPager.textContent = (page + 1) + ' / ' + curPages().length;
+  fsPageNum.textContent = String(page + 1);
+  fsBook.classList.toggle('is-cover', page === 0);
+  var fds = fsDots.children;
+  for(var k=0;k<fds.length;k++){
+    fds[k].className = k === page ? 'on' : (k < page ? 'done' : '');
+  }
+  fsPrev.hidden = page === 0;
+  fsNext.hidden = page === LAST;
+  updateFsLayout();
+}
+/* 전체화면 무대의 실제 모양(세로/가로)에 따라 그림+이야기 카드의 배치를 바꾼다.
+   🔄 가로 보기로 90° 돌린 무대도 가로(width>height)로 계산된다. */
+function updateFsLayout(){
+  if(!fsOpen) return;
+  var w = fsStage.clientWidth, h = fsStage.clientHeight;
+  fs.classList.toggle('fs-wide', w > h && w >= 560);
+}
+/* 브라우저 전체화면 API — 주소창·브라우저 UI까지 숨긴다.
+   iOS WebKit·제한된 iframe 등에서 거부되면 조용히 넘어가고 .fs 무대만 그대로 연다. */
+function requestBrowserFullscreen(){
+  try{
+    var el = document.documentElement || fs;
+    var ret;
+    if(el.requestFullscreen) ret = el.requestFullscreen({ navigationUI: 'hide' });
+    else if(el.webkitRequestFullscreen) ret = el.webkitRequestFullscreen();
+    else return;
+    if(ret && typeof ret.catch === 'function') ret.catch(function(){});
+  }catch(e){}
+}
+function exitBrowserFullscreen(){
+  try{
+    if(!(document.fullscreenElement || document.webkitFullscreenElement)) return;
+    var ret;
+    if(document.exitFullscreen) ret = document.exitFullscreen();
+    else if(document.webkitExitFullscreen) ret = document.webkitExitFullscreen();
+    if(ret && typeof ret.catch === 'function') ret.catch(function(){});
+  }catch(e){}
+}
+function openFs(){
+  if(fsOpen) return;
+  fsOpen = true;
+  setFsRot(false);
+  fs.hidden = false;
+  document.body.classList.add('fs-lock');
+  renderFs();
+  try{ fsClose.focus(); }catch(e){}
+}
+function closeFs(){
+  if(!fsOpen) return;
+  setFsRot(false); // 닫을 때는 항상 세로(기본)로 되돌려 놓는다
+  fsOpen = false;
+  fs.hidden = true;
+  document.body.classList.remove('fs-lock');
+  try{ btnFs.focus(); }catch(e){}
+  exitBrowserFullscreen(); // 브라우저 전체화면 중이면 함께 빠져나온다
+}
+/* 브라우저 전체화면이 Esc·브라우저 UI로 먼저 풀리면 .fs 무대도 맞춰 닫는다.
+   이때 fullscreenElement는 이미 비어 있어 exitFullscreen을 다시 부르지 않으므로
+   closeFs ↔ fullscreenchange 사이에 되부름 고리가 생기지 않는다. */
+function onBrowserFullscreenChange(){
+  if(fsOpen && !(document.fullscreenElement || document.webkitFullscreenElement)){
+    closeFs();
+  }
+}
+document.addEventListener('fullscreenchange', onBrowserFullscreenChange);
+document.addEventListener('webkitfullscreenchange', onBrowserFullscreenChange);
+
+/* 🔄 가로 보기 — 전체화면 무대를 90° 돌려 놓는다 */
+function updateFsRotUi(){
+  fsRot.setAttribute('aria-pressed', fsRotated ? 'true' : 'false');
+  fsRot.setAttribute('aria-label', fsRotated ? '세로 보기로 되돌리기' : '가로 보기로 돌리기');
+  fsRotTxt.textContent = fsRotated ? '세로 보기' : '가로 보기';
+}
+function setFsRot(on){
+  on = !!on;
+  if(fsRotated === on) return;
+  fsRotated = on;
+  fs.classList.toggle('is-rot', on);
+  updateFsRotUi();
+  updateFsLayout();
+}
+
+function updateSoundBtn(){
+  btnSound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  btnSound.setAttribute('aria-label', soundOn ? '소리 끄기' : '소리 켜기');
+}
+
+/* ============================================================
+   쪽 넘기기 — 사용자가 누를 때만 저장한다
+   ============================================================ */
+function go(target, opts){
+  opts = opts || {};
+  target = Math.min(LAST, Math.max(0, target));
+  var from = page;
+  if(target === from && !opts.force) return;
+
+  clearAutoTimer();   // 손으로 쪽을 넘기든 자동이든, 예약된 1초 넘김은 취소하고 새로 시작한다
+  stopVoice();
+  page = target;
+  store.set('hari_princess_page', page);
+  if(page !== LAST) countedAtLast = false;
+
+  render();
+
+  // 마지막 쪽에 처음 도달하면 '다 읽은 횟수'를 하나 올린다
+  if(page === LAST && from < LAST && opts.countRead !== false){
+    reads += 1;
+    countedAtLast = true;
+    store.set('hari_princess_reads', reads);
+    showToast('끝까지 읽었어요! ⭐');
+  }
+
+  if(opts.silent) return;
+
+  // 쪽 넘기면 이어서 바로 낭송 (아이폰은 손가락 탭 안에서 바로 재생해야 소리가 난다)
+  if(soundOn) playVoice();
+}
+
+function nextPage(){
+  if(page === LAST){
+    go(0);
+    return;
+  }
+  go(page + 1);
+}
+function prevPage(){
+  if(page === 0) return;
+  go(page - 1);
+}
+
+/* 전체화면 버튼 */
+btnFs.addEventListener('click', function(){ openFs(); requestBrowserFullscreen(); });
+
+fsClose.addEventListener('click', function(){ closeFs(); });
+fsPrev.addEventListener('click', function(){ go(page - 1); });
+fsNext.addEventListener('click', function(){ go(page + 1); });
+fsReplay.addEventListener('click', function(){ toggleReading(); });
+fsRot.addEventListener('click', function(){ setFsRot(!fsRotated); });
+
+// 실제로 화면이 가로로 돌아가면(가로 보기가 사라지는 화면) 저절로 세로 보기로 되돌린다
+window.addEventListener('resize', function(){
+  if(fsOpen && fsRotated && window.innerWidth > window.innerHeight) setFsRot(false);
+  if(fsOpen) updateFsLayout();
+});
+updateFsRotUi();
+
+// 동화책 고르기 버튼들 (표지 · 윗줄 탭)
+for(var bi=0; bi<bkbtns.length; bi++){
+  bkbtns[bi].addEventListener('click', function(){
+    setBook(this.getAttribute('data-book'));
+  });
+}
+for(var ti=0; ti<btabs.length; ti++){
+  btabs[ti].addEventListener('click', function(){
+    setBook(this.getAttribute('data-book'));
+  });
+}
+
+/* ============================================================
+   버튼들
+   ============================================================ */
+btnNext.addEventListener('click', nextPage);
+btnPrev.addEventListener('click', prevPage);
+
+btnHome.addEventListener('click', goFirst);
+btnFirst.addEventListener('click', goFirst);
+fsFirst.addEventListener('click', goFirst);
+
+function goFirst(){
+  if(page === 0) return;
+  go(0);
+}
+
+/* 자동읽기 — 한 번 누르면 한 쪽이 끝날 때마다 1초 뒤 다음 쪽으로 넘어가
+   마지막 쪽까지 이어 읽는다. 읽는 중에 다시 누르면 멈춘다. */
+function toggleReading(){
+  if(autoReading){
+    autoReading = false;
+    clearAutoTimer();
+    stopVoice();
+    updateReadUi();
+    showToast('자동읽기를 멈췄어요 ⏸');
+    return;
+  }
+  if(!soundOn){
+    soundOn = true;
+    store.set('hari_princess_sound', 'on');
+    updateSoundBtn();
+  }
+  autoReading = true;
+  clearAutoTimer();
+  stopVoice();
+  updateReadUi();
+  playVoice();
+}
+btnReplay.addEventListener('click', toggleReading);
+
+btnSound.addEventListener('click', function(){
+  soundOn = !soundOn;
+  store.set('hari_princess_sound', soundOn ? 'on' : 'off');
+  updateSoundBtn();
+  if(!soundOn){
+    clearAutoTimer();
+    if(autoReading){ autoReading = false; updateReadUi(); }
+    stopVoice();
+  }
+});
+
+/* 키보드 좌우 화살표 */
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && fsOpen){ closeFs(); return; }
+  if(e.key === 'ArrowRight'){ nextPage(); }
+  else if(e.key === 'ArrowLeft'){ prevPage(); }
+});
+
+/* ============================================================
+   시작
+   ============================================================ */
+render();
+
+// 다음 쪽 그림과 소리를 미리 데워 둔다 (화면 그리기는 끝난 뒤에)
+setTimeout(function(){
+  Object.keys(BOOKS).forEach(function(id){
+    BOOKS[id].pages.forEach(function(p){
+      var im = new Image(); im.src = p.img;
+    });
+  });
+  preloadBook(bookId);
+}, 400);
+
+})();
+</script>
+</body>
+</html>
