@@ -196,14 +196,19 @@ button{font:inherit;color:inherit;cursor:pointer}
   -webkit-user-drag:none;
 }
 
+/* 쪽수 메달 — 그림 위에 얹지 않고 이야기 글 바로 위 머리줄에 놓는다 */
+.texthead{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  margin:0 0 8px; flex-wrap:wrap;
+}
 .pagenum{
-  position:absolute; left:10px; bottom:10px; z-index:3;
-  width:44px; height:44px; border-radius:50%;
+  flex:0 0 auto;
+  width:36px; height:36px; border-radius:50%;
   display:grid; place-items:center;
-  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:21px; color:#fff;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:17px; line-height:1; color:#fff;
   background:radial-gradient(circle at 35% 30%, #f7a3bc, #dd5f84 70%);
-  border:3px solid #fff;
-  box-shadow:0 0 0 2px var(--gold), 0 4px 10px rgba(120,40,70,.28);
+  border:2.5px solid #fff;
+  box-shadow:0 0 0 2px var(--gold), 0 3px 7px rgba(120,40,70,.24);
   pointer-events:none;
 }
 .fs-open-btn{
@@ -226,7 +231,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .dots{
   display:flex; justify-content:center; align-items:center; gap:5px;
-  margin:0 0 8px; flex-wrap:wrap;
+  margin:0; flex-wrap:wrap;
 }
 .dots i{
   width:7px; height:7px; border-radius:50%;
@@ -497,17 +502,30 @@ body.fs-lock{overflow:hidden}
   object-fit:cover; object-position:center 32%;
   display:block; pointer-events:none; -webkit-user-drag:none; user-select:none;
 }
+.fs-texthead{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  margin:0 0 8px; flex-wrap:wrap;
+}
 .fs-pagenum{
-  position:absolute; left:10px; bottom:10px; z-index:3;
-  width:44px; height:44px; border-radius:50%;
+  flex:0 0 auto;
+  width:36px; height:36px; border-radius:50%;
   display:grid; place-items:center;
-  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:21px; color:#fff;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:17px; line-height:1; color:#fff;
   background:radial-gradient(circle at 35% 30%, #f7a3bc, #dd5f84 70%);
-  border:3px solid #fff;
-  box-shadow:0 0 0 2px var(--gold), 0 4px 10px rgba(120,40,70,.28);
+  border:2.5px solid #fff;
+  box-shadow:0 0 0 2px var(--gold), 0 3px 7px rgba(120,40,70,.24);
   pointer-events:none;
 }
-.fs-arrow{position:absolute; top:50%; margin-top:-22px; z-index:5}
+/* 전체화면 좌우 화살표 — 흰 원·테두리·그림자 없이 그림 위에 또렷한 화살표만 */
+.fs-arrow{
+  position:absolute; top:50%; margin-top:-22px; z-index:5;
+  background:transparent; border:0; box-shadow:none;
+  color:#fff; font-size:25px;
+  filter:drop-shadow(0 1px 3px rgba(40,20,30,.7));
+  transition:transform .08s, opacity .12s;
+}
+.fs-arrow:active{transform:scale(.94); box-shadow:none; opacity:.7}
+.fs-arrow:focus-visible{outline:3px solid var(--rose); outline-offset:2px}
 .fs-prev{left:8px}
 .fs-next{right:8px}
 .fs-arrow[hidden]{display:none}
@@ -558,12 +576,13 @@ body.fs-lock{overflow:hidden}
   border-radius:24px;
 }
 .fs.fs-wide .fs-img{object-fit:contain; object-position:center}
-.fs.fs-wide .fs-pagenum{left:14px; bottom:14px; width:46px; height:46px; font-size:22px}
+.fs.fs-wide .fs-texthead{justify-content:flex-start; margin-bottom:12px}
+.fs.fs-wide .fs-pagenum{width:40px; height:40px; font-size:19px}
 .fs.fs-wide .fs-textpanel{
   display:flex; flex-direction:column; justify-content:center;
   padding:10px 10px 10px 24px; text-align:left;
 }
-.fs.fs-wide .fs-dots{justify-content:flex-start; margin-bottom:12px}
+.fs.fs-wide .fs-dots{justify-content:flex-start}
 .fs.fs-wide .fs-dots i{width:8px; height:8px}
 .fs.fs-wide .fs-title{font-size:clamp(28px,2.8vw,38px); margin-bottom:10px}
 .fs.fs-wide .fs-book.is-cover .fs-title{font-size:clamp(32px,3.2vw,42px); margin-bottom:4px}
@@ -605,7 +624,7 @@ body.fs-lock{overflow:hidden}
   .book{padding:8px 8px 0; border-radius:26px}
   .art{aspect-ratio:16/9}
   .textpanel{padding:9px 6px 10px}
-  .dots{margin-bottom:5px}
+  .texthead{margin-bottom:5px}
   .title{font-size:22px; margin-bottom:4px}
   .book.is-cover .title{font-size:27px}
   .body{font-size:17.5px; line-height:1.62}
@@ -641,14 +660,15 @@ body.fs-lock{overflow:hidden}
     border-radius:24px; background:var(--paper-2);
   }
   .art img{object-fit:contain; object-position:center}
-  .pagenum{left:14px; bottom:14px; width:46px; height:46px; font-size:22px}
+  .texthead{justify-content:flex-start; margin-bottom:12px}
+  .pagenum{width:40px; height:40px; font-size:19px}
   .fs-open-btn{right:12px; bottom:12px; width:44px; height:44px}
   .textpanel{
     display:flex; flex-direction:column; justify-content:center;
     padding:10px 10px 10px 24px;
     text-align:left;
   }
-  .dots{justify-content:flex-start; margin-bottom:12px}
+  .dots{justify-content:flex-start}
   .dots i{width:8px; height:8px}
   .title{font-size:clamp(28px,2.8vw,38px); margin-bottom:10px}
   .book.is-cover .title{font-size:clamp(32px,3.2vw,42px); margin-bottom:4px}
@@ -698,7 +718,8 @@ body.fs-lock{overflow:hidden}
     border-radius:18px;
   }
   .art img{object-fit:contain; object-position:center}
-  .pagenum{left:10px; bottom:10px; width:40px; height:40px; font-size:19px; border-width:2.5px}
+  .texthead{margin:0 0 6px; gap:7px}
+  .pagenum{width:34px; height:34px; font-size:16px; border-width:2px}
   .fs-open-btn{right:10px; bottom:10px; width:44px; height:44px}
   .fs-open-btn svg{width:20px; height:20px}
   .textpanel{
@@ -709,7 +730,7 @@ body.fs-lock{overflow:hidden}
     scrollbar-width:none;
   }
   .textpanel::-webkit-scrollbar{display:none}
-  .dots{margin:0 0 6px; gap:4px}
+  .dots{gap:4px}
   .dots i{width:6px; height:6px}
   .dots i.on{width:15px}
   .title{margin:0 0 2px}
@@ -772,10 +793,12 @@ body.fs-lock{overflow:hidden}
         <button type="button" class="fs-open-btn" id="btnFs" aria-label="전체화면으로 보기">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <div class="pagenum" id="pageNum" aria-hidden="true">1</div>
       </div>
       <div class="textpanel">
-        <div class="dots" id="dots" aria-hidden="true"></div>
+        <div class="texthead">
+          <div class="pagenum" id="pageNum" aria-hidden="true">1</div>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+        </div>
         <h1 class="title" id="title"></h1>
         <p class="body" id="body"></p>
         <div class="book-picker" id="bookPicker" role="group" aria-label="동화책 선택">
@@ -814,12 +837,14 @@ body.fs-lock{overflow:hidden}
       <article class="fs-book" id="fsBook">
         <div class="fs-art">
           <img class="fs-img" id="fsImg" src="img/p01.jpg" alt="" draggable="false">
-          <div class="fs-pagenum" id="fsPageNum" aria-hidden="true">1</div>
           <button type="button" class="fs-arrow fs-prev" id="fsPrev" aria-label="이전 쪽">◀</button>
           <button type="button" class="fs-arrow fs-next" id="fsNext" aria-label="다음 쪽">▶</button>
         </div>
         <div class="fs-textpanel">
-          <div class="fs-dots" id="fsDots" aria-hidden="true"></div>
+          <div class="fs-texthead">
+            <div class="fs-pagenum" id="fsPageNum" aria-hidden="true">1</div>
+            <div class="fs-dots" id="fsDots" aria-hidden="true"></div>
+          </div>
           <h2 class="fs-title" id="fsTitle" hidden></h2>
           <p class="fs-cap" id="fsCap"></p>
         </div>
@@ -1414,6 +1439,16 @@ function nextPage(){
   }
   go(page + 1);
 }
+/* 표지에서 '이야기 시작'을 누르면 2쪽으로 건너뛰지 않고 1쪽(표지) 낭송부터 듣는다.
+   낭송이 끝나면 onVoiceEnded 가 1초 뒤 2쪽으로 넘겨 이어 읽는다. */
+function startStory(){
+  if(page !== 0){ nextPage(); return; }
+  clearAutoTimer();
+  stopVoice();
+  if(!soundOn){ nextPage(); return; }   // 소리가 꺼져 있으면 들을 낭송이 없으니 바로 다음 쪽으로
+  autoReading = true;
+  playVoice();
+}
 function prevPage(){
   if(page === 0) return;
   go(page - 1);
@@ -1449,7 +1484,7 @@ for(var ti=0; ti<btabs.length; ti++){
 /* ============================================================
    버튼들
    ============================================================ */
-btnNext.addEventListener('click', nextPage);
+btnNext.addEventListener('click', startStory);
 btnPrev.addEventListener('click', prevPage);
 
 btnHome.addEventListener('click', goFirst);
