@@ -288,13 +288,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   .bkbtn[aria-pressed="true"]{color:#2a1220; text-shadow:none; border-color:#ffb3c8}
 }
 
-/* 오름줄 동화책 탭 — 두 권을 나란히 두고 고른다 */
+/* 오름줄 동화책 탭 — 두 권을 나란히 두고 고른다 (표지에서는 카드 안 버튼만 보이도록 숨긴다) */
 .book-tabs{
   display:inline-flex; align-items:center; flex:0 0 auto;
   border-radius:999px; border:2px solid var(--rose-line);
   background:var(--paper); box-shadow:0 3px 0 var(--ledge);
   overflow:hidden;
 }
+.book-tabs[hidden]{display:none}
 .btab{
   display:inline-flex; align-items:center; gap:3px;
   min-height:44px; padding:0 11px; border:0;
@@ -775,7 +776,7 @@ body.fs-lock{overflow:hidden}
       <button type="button" class="first-pill" id="btnFirst" aria-label="첫 페이지로 가기"><span class="fp-ico" aria-hidden="true">🏠</span>처음으로</button>
       <div class="book-tabs" id="bookTabs" role="group" aria-label="동화책 고르기">
         <button type="button" class="btab" data-book="snow" aria-pressed="true">🍎 백설공주</button>
-        <button type="button" class="btab" data-book="rapunzel" aria-pressed="false">🏮 라푼젤</button>
+        <button type="button" class="btab" data-book="rapunzel" aria-pressed="false">🏰 라푼젤</button>
         <button type="button" class="btab" data-book="cinderella" aria-pressed="false">👠 신데렐라</button>
       </div>
     </div>
@@ -803,7 +804,7 @@ body.fs-lock{overflow:hidden}
         <p class="body" id="body"></p>
         <div class="book-picker" id="bookPicker" role="group" aria-label="동화책 선택">
           <button type="button" class="bkbtn" data-book="snow" aria-pressed="true">🍎 백설공주</button>
-          <button type="button" class="bkbtn" data-book="rapunzel" aria-pressed="false">🏮 라푼젤</button>
+          <button type="button" class="bkbtn" data-book="rapunzel" aria-pressed="false">🏰 라푼젤</button>
           <button type="button" class="bkbtn" data-book="cinderella" aria-pressed="false">👠 신데렐라</button>
         </div>
         <p class="cover-meta" id="coverMeta"></p>
@@ -1070,7 +1071,7 @@ var CIN_PAGES = [
 
 var BOOKS = {
   snow:       { label:'백설공주', icon:'🍎', pages:SNOW_PAGES },
-  rapunzel:   { label:'라푼젤',   icon:'🏮', pages:RAP_PAGES },
+  rapunzel:   { label:'라푼젤',   icon:'🏰', pages:RAP_PAGES },
   cinderella: { label:'신데렐라', icon:'👠', pages:CIN_PAGES }
 };
 var LAST = SNOW_PAGES.length - 1;
@@ -1191,6 +1192,7 @@ var book = $('book'), art = $('art'), artImg = $('artImg'), pageNum = $('pageNum
     btnNext = $('btnNext'), btnSound = $('btnSound'),
     btnHome = $('btnHome'), toast = $('toast'),
     btnFirst = $('btnFirst'),
+    bookTabs = $('bookTabs'),
     bookPicker = $('bookPicker'),
     bkbtns = Array.prototype.slice.call(document.querySelectorAll('.bkbtn')),
     btabs = Array.prototype.slice.call(document.querySelectorAll('.btab')),
@@ -1269,6 +1271,8 @@ function render(){
 /* 동화책 고르기 — 표지와 윗줄 탭에 지금 책을 표시한다 */
 function updateBookUi(){
   bookPicker.hidden = page !== 0;
+  /* 표지(1쪽)에서는 카드 안 버튼만 보이게 윗줄 탭은 숨긴다 */
+  bookTabs.hidden = page === 0;
   for(var i=0;i<bkbtns.length;i++){
     bkbtns[i].setAttribute('aria-pressed', bkbtns[i].getAttribute('data-book') === bookId ? 'true' : 'false');
   }
