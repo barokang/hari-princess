@@ -107,8 +107,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- 윗줄 ---------- */
 .topbar{
   display:grid;
-  grid-template-columns:auto 1fr auto;
-  grid-template-areas:"brand pager sound" "tools tools tools";
+  grid-template-columns:auto 1fr auto auto;
+  grid-template-areas:"brand pager sleep sound" "tools tools tools tools";
   align-items:center; column-gap:6px; row-gap:6px;
   padding:2px 2px 6px;
 }
@@ -153,6 +153,31 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sound-btn[aria-pressed="false"] .ico-on{display:none}
 .sound-btn[aria-pressed="false"] .ico-off{display:block}
 .sound-btn[aria-pressed="false"]{color:var(--ink-soft)}
+
+/* 🌙 취침 타이머 버튼 — 켜져 있으면 남은 시간(19:45)이나 '이번 편 끝'을 보여 준다 */
+.sleep-btn{
+  grid-area:sleep;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  min-width:46px; height:46px; padding:0 11px;
+  border-radius:999px; border:2px solid var(--rose-line);
+  background:var(--paper); color:var(--rose-deep);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:14px; line-height:1;
+  white-space:nowrap; box-shadow:0 3px 0 var(--ledge);
+  font-variant-numeric:tabular-nums;
+  transition:transform .08s, background .15s, color .15s, box-shadow .08s;
+}
+.sleep-btn:active{transform:translateY(3px); box-shadow:0 0 0 var(--ledge)}
+.sleep-btn .sl-ico{font-size:17px; line-height:1}
+.sleep-btn .sl-txt{display:inline-block; min-width:2em; text-align:center}
+.sleep-btn.is-on{
+  background:linear-gradient(180deg,#fff8e6,#fbe9bd); border-color:#e6c26e; color:#7d5410;
+  box-shadow:0 3px 0 #dcb96b;
+}
+.sleep-btn.is-on:active{box-shadow:0 0 0 #dcb96b}
+@media (prefers-color-scheme: dark){
+  .sleep-btn.is-on{background:linear-gradient(180deg,#5a4526,#46351d); border-color:#a8894a; color:#ffe2a6; box-shadow:0 3px 0 #2c1b28}
+  .sleep-btn.is-on:active{box-shadow:0 0 0 #2c1b28}
+}
 
 /* ---------- 책 본문 ---------- */
 .stage-wrap{
@@ -384,6 +409,62 @@ button{font:inherit;color:inherit;cursor:pointer}
   .toast{background:#3a2a45; color:#ffd0dd; border-color:#7d4e68}
 }
 
+/* ---------- 🌙 취침 타이머 고르기 ---------- */
+.sleep-back{
+  position:fixed; inset:0; z-index:300;
+  background:rgba(74,36,54,.42);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  animation:sleepFadeIn .18s ease;
+}
+.sleep-back[hidden]{display:none}
+.sleep-sheet{
+  position:fixed; left:50%; top:50%; z-index:301;
+  transform:translate(-50%,-50%);
+  width:min(340px, calc(100vw - 32px));
+  max-height:calc(100dvh - 32px); overflow-y:auto;
+  padding:18px 16px 14px;
+  border-radius:28px;
+  background:var(--paper);
+  border:2px solid var(--rose-line);
+  box-shadow:0 20px 44px rgba(90,40,70,.34), 0 2px 0 #fff inset;
+  animation:sleepPop .22s cubic-bezier(.2,1.2,.4,1);
+}
+.sleep-sheet[hidden]{display:none}
+@keyframes sleepFadeIn{from{opacity:0} to{opacity:1}}
+@keyframes sleepPop{from{opacity:0; transform:translate(-50%,-46%) scale(.94)} to{opacity:1; transform:translate(-50%,-50%) scale(1)}}
+.sleep-head{display:flex; align-items:center; gap:10px; margin-bottom:12px; text-align:left}
+.sleep-head .sleep-moon{font-size:30px; line-height:1; flex:0 0 auto}
+.sleep-head h2{margin:0; font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-weight:400; font-size:22px; color:var(--rose-deep)}
+.sleep-head p{margin:3px 0 0; font-size:12.5px; line-height:1.4; color:var(--ink-soft); word-break:keep-all}
+.sleep-opts{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px}
+.sleep-opt{
+  min-height:48px; padding:0 6px; border-radius:16px;
+  border:2px solid var(--rose-line); background:var(--paper-2); color:var(--ink);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:16px;
+  white-space:nowrap; transition:transform .08s, background .15s, color .15s;
+}
+.sleep-opt:active{transform:translateY(2px)}
+.sleep-opt:focus-visible,.sleep-close:focus-visible{outline:3px solid var(--rose); outline-offset:2px}
+.sleep-opt[aria-pressed="true"]{
+  background:linear-gradient(180deg,#f286a5,#e05d83); border-color:#cf4b70; color:#fff;
+  box-shadow:0 3px 0 #c24368; text-shadow:0 1px 0 rgba(140,30,60,.3);
+}
+.sleep-opt.sleep-opt-wide{grid-column:1 / -1}
+@media (prefers-color-scheme: dark){
+  .sleep-opt[aria-pressed="true"]{color:#2a1220; text-shadow:none; border-color:#ffb3c8}
+}
+.sleep-status{min-height:18px; margin:10px 2px 0; font-size:13px; line-height:1.4; color:var(--ink-soft); text-align:center}
+.sleep-status:empty{display:none}
+.sleep-close{
+  display:block; width:100%; margin-top:12px; min-height:46px;
+  border-radius:16px; border:2px solid var(--rose-line);
+  background:var(--paper); color:var(--rose-deep);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:16px;
+  box-shadow:0 3px 0 var(--ledge);
+  transition:transform .08s, box-shadow .08s;
+}
+.sleep-close:active{transform:translateY(3px); box-shadow:0 0 0 var(--ledge)}
+
 /* ---------- 전체화면 동화 카드 보기 ---------- */
 body.fs-lock{overflow:hidden}
 .fs{
@@ -466,6 +547,23 @@ body.fs-lock{overflow:hidden}
 .fs-rot[aria-pressed="true"] .fs-rot-ico{transform:rotate(180deg)}
 /* 화면이 실제로 가로로 누운 기기(태블릿·컴퓨터)에서는 이미 넓게 보이므로 토글을 숨긴다 */
 @media (orientation:landscape){ .fs-btn.fs-rot{display:none} }
+/* 🌙 전체화면 윗줄의 취침 타이머 버튼 — 기본 앱의 알약 버튼과 같은 모양 */
+.fs-btn.fs-sleep{
+  width:auto; min-width:44px; height:44px; padding:0 12px 0 10px;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  border-radius:999px; font-size:14.5px; white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.fs-btn.fs-sleep .sl-ico{font-size:17px; line-height:1}
+.fs-btn.fs-sleep .sl-txt{display:inline-block; min-width:2em; text-align:center}
+.fs-btn.fs-sleep.is-on{
+  background:linear-gradient(180deg,#fff8e6,#fbe9bd); border-color:#e6c26e; color:#7d5410;
+  box-shadow:0 3px 0 #dcb96b;
+}
+.fs-btn.fs-sleep.is-on:active{box-shadow:0 0 0 #dcb96b}
+@media (prefers-color-scheme: dark){
+  .fs-btn.fs-sleep.is-on{background:linear-gradient(180deg,#5a4526,#46351d); border-color:#a8894a; color:#ffe2a6; box-shadow:0 3px 0 #2c1b28}
+  .fs-btn.fs-sleep.is-on:active{box-shadow:0 0 0 #2c1b28}
+}
 
 /* 전체화면에서도 기본 앱과 똑같은 하나의 두툼한 동화책 카드 —
    같은 종이색·리본·그림판·쪽수 메달·점·글씨체 그대로, 화면 비율에 맞춰 크기만 바꾼다.
@@ -608,6 +706,13 @@ body.fs-lock{overflow:hidden}
 @media (max-width:400px){
   .topbar{gap:5px}
   .fs-btn.fs-rot{padding:0 13px 0 10px; font-size:15px}
+  .sleep-btn{height:44px; min-width:44px; padding:0 9px; font-size:13px; box-shadow:0 2px 0 var(--ledge)}
+  .sleep-btn:active{transform:translateY(2px); box-shadow:0 0 0 var(--ledge)}
+  .sleep-btn .sl-ico,.fs-btn.fs-sleep .sl-ico{font-size:15.5px}
+  .fs-btn.fs-sleep{padding:0 10px 0 8px; font-size:13.5px}
+  .sleep-sheet{padding:16px 14px 12px}
+  .sleep-head h2{font-size:20px}
+  .sleep-opt{min-height:46px; font-size:15px}
   .brand{font-size:14.5px; padding:4px 6px 4px 2px; gap:3px}
   .brand .apple{font-size:17px}
   .pager{font-size:14.5px; padding:4px 8px}
@@ -707,6 +812,8 @@ body.fs-lock{overflow:hidden}
   .pager{font-size:15px; padding:3px 10px}
   .sound-btn{width:44px; height:44px; flex-basis:44px; box-shadow:0 2px 0 var(--ledge)}
   .sound-btn:active{transform:translateY(2px)}
+  .sleep-btn{height:44px; padding:0 10px; font-size:13px; box-shadow:0 2px 0 var(--ledge)}
+  .sleep-btn:active{transform:translateY(2px); box-shadow:0 0 0 var(--ledge)}
   .sound-btn svg{width:21px; height:21px}
   .first-pill{min-height:44px; padding:0 10px; font-size:13px; gap:3px; box-shadow:0 2px 0 var(--ledge)}
   .first-pill:active{transform:translateY(2px)}
@@ -780,6 +887,11 @@ body.fs-lock{overflow:hidden}
   .book-tabs{margin:0 auto;}
 }
 
+@media (max-width:420px){
+  /* 취침 타이머가 켜져 글자가 길어진 전체화면 윗줄에서는 '가로 보기' 글자를 줄여 자리를 만든다 */
+  html.sleep-on .fs-rot-txt{display:none}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
 }
@@ -799,6 +911,9 @@ body.fs-lock{overflow:hidden}
       </div>
     </div>
     <div class="pager" id="pager" aria-live="polite">1 / 12</div>
+    <button type="button" class="sleep-btn" id="btnSleep" aria-label="취침 타이머" aria-haspopup="dialog" aria-expanded="false" aria-controls="sleepSheet">
+      <span class="sl-ico" aria-hidden="true">🌙</span><span class="sl-txt" id="sleepBtnTxt">취침</span>
+    </button>
     <button type="button" class="sound-btn" id="btnSound" aria-label="소리 끄기" aria-pressed="true">
       <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6.2a8.3 8.3 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -850,6 +965,9 @@ body.fs-lock{overflow:hidden}
         </button>
       </div>
       <div class="fs-top-right">
+        <button type="button" class="fs-btn fs-sleep" id="fsSleep" aria-label="취침 타이머" aria-haspopup="dialog" aria-expanded="false" aria-controls="sleepSheet">
+          <span class="sl-ico" aria-hidden="true">🌙</span><span class="sl-txt" id="fsSleepTxt">취침</span>
+        </button>
         <span class="fs-pager" id="fsPager">1 / 12</span>
         <button type="button" class="fs-btn" id="fsClose" aria-label="전체화면 닫기">✕</button>
       </div>
@@ -872,6 +990,28 @@ body.fs-lock{overflow:hidden}
       </article>
     </div>
   </div>
+</div>
+
+<div class="sleep-back" id="sleepBack" hidden></div>
+<div class="sleep-sheet" id="sleepSheet" role="dialog" aria-modal="true" aria-labelledby="sleepTitle" hidden>
+  <div class="sleep-head">
+    <span class="sleep-moon" aria-hidden="true">🌙</span>
+    <div>
+      <h2 id="sleepTitle">취침 타이머</h2>
+      <p>정한 시간이 되면 소리가 잔잔히 잦아들며 멈춰요</p>
+    </div>
+  </div>
+  <div class="sleep-opts" id="sleepOpts" role="group" aria-label="취침 시간 고르기">
+    <button type="button" class="sleep-opt" data-sleep="off" aria-pressed="true">꺼짐</button>
+    <button type="button" class="sleep-opt" data-sleep="10" aria-pressed="false">10분</button>
+    <button type="button" class="sleep-opt" data-sleep="20" aria-pressed="false">20분</button>
+    <button type="button" class="sleep-opt" data-sleep="30" aria-pressed="false">30분</button>
+    <button type="button" class="sleep-opt" data-sleep="45" aria-pressed="false">45분</button>
+    <button type="button" class="sleep-opt" data-sleep="60" aria-pressed="false">60분</button>
+    <button type="button" class="sleep-opt sleep-opt-wide" data-sleep="story" aria-pressed="false">📖 이번 동화 끝까지</button>
+  </div>
+  <p class="sleep-status" id="sleepStatus" aria-live="polite"></p>
+  <button type="button" class="sleep-close" id="sleepClose">닫기</button>
 </div>
 
 <script>
@@ -1181,9 +1321,11 @@ function preloadBook(id){
   });
 }
 
-var AUTO_DELAY = 1000;   // 한 쪽 낭송이 끝나고 다음 쪽으로 넘어가기까지 쉬는 시간(1초)
+var AUTO_DELAY = 1000;       // 한 쪽 낭송이 끝나고 다음 쪽으로 넘어가기까지 쉬는 시간(1초)
+var NEXT_BOOK_DELAY = 3000;  // 12쪽(마지막 쪽) 낭송이 끝나고 다음 동화 표지로 넘어가기까지(3초)
+var BOOK_ORDER = ['snow','rapunzel','cinderella','sleeping'];  // 다음 동화 순서 — 마지막 다음은 다시 백설공주
 var autoReading = false; // 이야기 쪽을 넘기면 이어 읽기가 끝쪽까지 이어지는 중인지
-var autoTimer = null;    // 1초 뒤 자동으로 넘어가는 예약
+var autoTimer = null;    // 1초 뒤 다음 쪽(또는 3초 뒤 다음 동화)으로 넘어가는 예약
 
 function clearAutoTimer(){
   if(autoTimer){ clearTimeout(autoTimer); autoTimer = null; }
@@ -1192,19 +1334,56 @@ function stopVoice(){
   try{
     voiceEl.onended = null; voiceEl.onerror = null; voiceEl.onloadedmetadata = null;
     voiceEl.pause();
+    voiceEl.volume = 1;        // 취침 페이드아웃 중이었다면 다음 재생을 위해 원래 볼륨(1.0)으로 돌려놓는다
     voiceEl.currentTime = 0;   // 멈춘 자리에 남지 않게 맨 앞으로 되돌린다
   }catch(e){}
+  sleepFading = false;
 }
 function onVoiceEnded(){
+  /* '이번 동화 끝까지' — 마지막 쪽 낭송이 끝나면 다음 동화로 넘기지 않고 취침 모드로 멈춘다 */
+  if(sleepMode === 'story' && page >= LAST){ sleepFinish('story'); return; }
   if(!autoReading) return;
-  if(page >= LAST){ finishAutoReading(); return; }
+  if(page >= LAST){
+    countLastRead();
+    scheduleAuto(NEXT_BOOK_DELAY);   // 3초 뒤 다음 동화의 1페이지(표지)부터 이어서 낭송
+    return;
+  }
+  scheduleAuto(AUTO_DELAY);
+}
+function scheduleAuto(delay){
   clearAutoTimer();
   autoTimer = setTimeout(function(){
     autoTimer = null;
     if(!autoReading) return;
-    if(page >= LAST){ finishAutoReading(); return; }
+    if(page >= LAST){
+      if(sleepMode === 'story'){ sleepFinish('story'); return; }
+      advanceToNextBook();
+      return;
+    }
     go(page + 1, { auto:true });
-  }, AUTO_DELAY);
+  }, delay);
+}
+function nextBookId(){
+  var i = BOOK_ORDER.indexOf(bookId);
+  return BOOK_ORDER[(i + 1) % BOOK_ORDER.length];
+}
+/* 12쪽 낭송이 끝난 뒤 — 다음 동화의 1페이지(표지)로 건너가 그 낭송을 바로 이어서 들려준다.
+   낭송 소리는 늘 하나의 voiceEl(Audio)만 쓴다: bookId·page 만 바꾸고 voiceEl.src 로 새 파일을 얹는다. */
+function advanceToNextBook(){
+  clearAutoTimer();
+  var nextId = nextBookId();
+  stopVoice();
+  bookId = nextId;
+  store.set('hari_princess_book', bookId);
+  voiceKey = null;
+  page = 0;
+  store.set('hari_princess_page', page);
+  countedAtLast = false;
+  preloadBook(bookId);
+  autoReading = soundOn;
+  render();
+  showToast(BOOKS[bookId].icon + ' ' + BOOKS[bookId].label + ' 이어서 들려줄게요');
+  if(autoReading) playVoice();
 }
 function onVoiceError(){
   try{ if(voiceEl.error && voiceEl.error.code === 1) return; }catch(e){} // 중간에 끊은 로딩은 오류가 아니다
@@ -1224,7 +1403,7 @@ function playVoice(){
       voiceKey = key;
     }
     // 어느 쪽으로 오든 그 쪽 낭송은 언제나 0초(맨 앞)부터 다시 시작한다
-    try{ voiceEl.currentTime = 0; }catch(e){}
+    try{ voiceEl.currentTime = 0; voiceEl.volume = 1; }catch(e){}
     voiceEl.onended = onVoiceEnded;
     voiceEl.onerror = onVoiceError;
     // 아이폰은 파일을 불러오는 동안 건 currentTime=0 을 건너뛸 때가 있어,
@@ -1242,9 +1421,7 @@ function playVoice(){
     }
   }catch(e){}
 }
-function finishAutoReading(){
-  clearAutoTimer();
-  autoReading = false;
+function countLastRead(){
   // 마지막 쪽을 끝까지 들었을 때, 아직 이번 읽기를 세지 않았다면 한 번 센다
   if(page >= LAST && !countedAtLast){
     countedAtLast = true;
@@ -1267,6 +1444,14 @@ var fsOpen = false;
 var fsRotated = false;
 var countedAtLast = (page === LAST); // 이번에 마지막 쪽에 닿을 때 이미 읽음을 세었는지
 
+/* 🌙 취침 타이머 — 'off' / 분 단위('10'·'20'·'30'·'45'·'60') / 'story'(이번 동화 끝까지) */
+var SLEEP_FADE_MS = 2000;   // 종료 직전 볼륨을 부드럽게 줄이는 시간(2초)
+var sleepMode = 'off';
+var sleepEndAt = 0;         // 분 단위 타이머가 끝나는 시각(Date.now 기준)
+var sleepWatch = null;      // 남은 시간·페이드아웃·종료를 살피는 타이머
+var sleepFading = false;
+var sleepSheetOpen = false;
+
 /* ============================================================
    화면 요소
    ============================================================ */
@@ -1277,6 +1462,10 @@ var book = $('book'), art = $('art'), artImg = $('artImg'), pageNum = $('pageNum
     theend = $('theend'), pager = $('pager'), btnPrev = $('btnPrev'),
     btnSkip = $('btnSkip'),
     btnNext = $('btnNext'), btnSound = $('btnSound'),
+    btnSleep = $('btnSleep'), sleepBtnTxt = $('sleepBtnTxt'),
+    fsSleep = $('fsSleep'), fsSleepTxt = $('fsSleepTxt'),
+    sleepSheet = $('sleepSheet'), sleepBack = $('sleepBack'),
+    sleepStatus = $('sleepStatus'), sleepClose = $('sleepClose'),
     btnHome = $('btnHome'), toast = $('toast'),
     btnFirst = $('btnFirst'),
     bookTabs = $('bookTabs'),
@@ -1289,6 +1478,7 @@ var book = $('book'), art = $('art'), artImg = $('artImg'), pageNum = $('pageNum
     fsClose = $('fsClose'),
     fsFirst = $('fsFirst'),
     fsPrev = $('fsPrev'), fsNext = $('fsNext'), fsRot = $('fsRot'), fsRotTxt = $('fsRotTxt');
+var sleepOptBtns = Array.prototype.slice.call(document.querySelectorAll('.sleep-opt'));
 
 // 쪽 점 만들기
 (function(){
@@ -1504,6 +1694,132 @@ function updateSoundBtn(){
 }
 
 /* ============================================================
+   🌙 취침 타이머
+   분 단위(10·20·30·45·60분)는 그 시각이 되면, '이번 동화 끝까지'는
+   지금 동화의 12쪽 낭송이 끝나면 소리를 약 2초 동안 부드럽게 줄이다가
+   낭송과 자동 넘김을 멈춘다. 멈춘 뒤 볼륨은 다음 재생을 위해 1.0으로 돌려놓는다.
+   ============================================================ */
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function updateSleepUi(){
+  var isOn = sleepMode !== 'off';
+  var mainTxt = '취침', label = '취침 타이머', status = '취침 타이머가 꺼져 있어요';
+  if(sleepMode === 'story'){
+    mainTxt = '이번 편 끝';
+    label = '취침 타이머 이번 동화 끝까지';
+    status = '이번 동화의 마지막 쪽이 끝나면 잔잔히 잦아들며 멈춰요';
+  } else if(isOn){
+    var rem = Math.max(0, sleepEndAt - Date.now());
+    var sec = Math.ceil(rem / 1000);
+    var mm = Math.floor(sec / 60), ss = sec % 60;
+    mainTxt = pad2(mm) + ':' + pad2(ss);
+    var endD = new Date(sleepEndAt);
+    var clock = pad2(endD.getHours()) + ':' + pad2(endD.getMinutes());
+    label = '취침 타이머 ' + mm + '분 ' + ss + '초 남음, ' + clock + '에 멈춰요';
+    status = mm + '분 ' + ss + '초 남았어요 · ' + clock + '에 잦아들며 멈춰요';
+  }
+  sleepBtnTxt.textContent = mainTxt;
+  fsSleepTxt.textContent = mainTxt;
+  btnSleep.setAttribute('aria-label', label);
+  fsSleep.setAttribute('aria-label', label);
+  btnSleep.classList.toggle('is-on', isOn);
+  fsSleep.classList.toggle('is-on', isOn);
+  document.documentElement.classList.toggle('sleep-on', isOn);
+  sleepStatus.textContent = status;
+  for(var i = 0; i < sleepOptBtns.length; i++){
+    var v = sleepOptBtns[i].getAttribute('data-sleep');
+    sleepOptBtns[i].setAttribute('aria-pressed', v === sleepMode ? 'true' : 'false');
+  }
+}
+function stopSleepWatch(){
+  if(sleepWatch){ clearInterval(sleepWatch); sleepWatch = null; }
+}
+function startSleepWatch(){
+  stopSleepWatch();
+  sleepWatch = setInterval(sleepWatchTick, 80);
+  sleepWatchTick();
+}
+function sleepWatchTick(){
+  if(sleepMode === 'off'){ stopSleepWatch(); return; }
+  if(sleepMode === 'story'){
+    /* 이번 동화 12쪽 낭송의 마지막 2초 동안 볼륨을 1 → 0 으로 잦아들인다 */
+    if(page >= LAST){
+      var d = 0, t = 0;
+      try{ d = voiceEl.duration; t = voiceEl.currentTime; }catch(e){}
+      if(d && isFinite(d) && !isNaN(d)){
+        var remS = d - t;
+        if(remS <= SLEEP_FADE_MS / 1000){
+          try{ voiceEl.volume = Math.max(0, Math.min(1, remS / (SLEEP_FADE_MS / 1000))); }catch(e){}
+        }
+      }
+    }
+    updateSleepUi();
+    return;
+  }
+  var rem = sleepEndAt - Date.now();
+  if(rem <= SLEEP_FADE_MS){
+    sleepFading = true;
+    try{ voiceEl.volume = Math.max(0, Math.min(1, rem / SLEEP_FADE_MS)); }catch(e){}
+  }
+  if(rem <= 0){ sleepFinish('time'); return; }
+  updateSleepUi();
+}
+function sleepFinish(reason){
+  clearAutoTimer();          // 예약된 1초/3초 자동 넘김 예약도 즉시 취소
+  autoReading = false;
+  try{ voiceEl.volume = 0; }catch(e){}
+  stopVoice();               // 낭송을 멈추고 볼륨을 원래(1.0)로 돌려놓는다
+  sleepMode = 'off'; sleepEndAt = 0; sleepFading = false;
+  stopSleepWatch();
+  updateSleepUi();
+  showToast(reason === 'story' ? '이번 동화를 다 들었어요. 안녕히 주무세요 🌙' : '취침 시간이에요. 소리를 잔잔히 멈췄어요 🌙');
+}
+function setSleep(mode){
+  var valid = (mode === 'off' || mode === 'story' || mode === '10' || mode === '20' || mode === '30' || mode === '45' || mode === '60');
+  if(!valid) return;
+  if(mode === 'off'){
+    sleepMode = 'off'; sleepEndAt = 0; sleepFading = false;
+    stopSleepWatch();
+    try{ voiceEl.volume = 1; }catch(e){}
+  } else if(mode === 'story'){
+    sleepMode = 'story'; sleepEndAt = 0; sleepFading = false;
+    try{ voiceEl.volume = 1; }catch(e){}
+    startSleepWatch();
+  } else {
+    sleepMode = mode;
+    sleepEndAt = Date.now() + parseInt(mode, 10) * 60000;
+    sleepFading = false;
+    try{ voiceEl.volume = 1; }catch(e){}
+    startSleepWatch();
+  }
+  updateSleepUi();
+  closeSleepSheet();
+  if(mode === 'off') showToast('취침 타이머를 껐어요');
+  else if(mode === 'story') showToast('이번 동화가 끝나면 멈춰요 🌙');
+  else showToast('취침 타이머 ' + mode + '분 설정 🌙');
+  /* 이미 마지막 쪽 낭송이 끝나 멈춰 있다면 더 기다릴 것이 없으니 바로 마무리 */
+  if(mode === 'story' && page >= LAST && !autoTimer && (!autoReading || voiceEl.paused || voiceEl.ended)){
+    sleepFinish('story');
+  }
+}
+function openSleepSheet(){
+  sleepSheetOpen = true;
+  sleepSheet.hidden = false;
+  sleepBack.hidden = false;
+  btnSleep.setAttribute('aria-expanded', 'true');
+  fsSleep.setAttribute('aria-expanded', 'true');
+  updateSleepUi();
+  try{ sleepClose.focus(); }catch(e){}
+}
+function closeSleepSheet(){
+  if(!sleepSheetOpen) return;
+  sleepSheetOpen = false;
+  sleepSheet.hidden = true;
+  sleepBack.hidden = true;
+  btnSleep.setAttribute('aria-expanded', 'false');
+  fsSleep.setAttribute('aria-expanded', 'false');
+}
+
+/* ============================================================
    쪽 넘기기 — 사용자가 누를 때만 저장한다
    ============================================================ */
 function go(target, opts){
@@ -1512,11 +1828,12 @@ function go(target, opts){
   var from = page;
   if(target === from && !opts.force) return;
 
-  clearAutoTimer();   // 손으로 쪽을 넘기든 자동이든, 예약된 1초 넘김은 취소하고 새로 시작한다
+  clearAutoTimer();   // 손으로 쪽을 넘기든 자동이든, 예약된 1초/3초 넘김은 취소하고 새로 시작한다
   stopVoice();
   page = target;
   store.set('hari_princess_page', page);
   if(page !== LAST) countedAtLast = false;
+  if(page >= LAST) preloadBook(nextBookId());   // 12쪽을 듣는 동안 다음 동화 낭송을 미리 데워 둔다
 
   // 표지(1쪽)로 돌아오면 이야기를 멈추고, 이야기 쪽으로 넘어가면 바로 이어 읽기를 시작한다
   autoReading = page > 0 && soundOn;
@@ -1619,8 +1936,23 @@ btnSound.addEventListener('click', function(){
   }
 });
 
+/* 🌙 취침 타이머 버튼과 고르기 팝업 */
+btnSleep.addEventListener('click', function(){ sleepSheetOpen ? closeSleepSheet() : openSleepSheet(); });
+fsSleep.addEventListener('click', function(){ sleepSheetOpen ? closeSleepSheet() : openSleepSheet(); });
+sleepBack.addEventListener('click', closeSleepSheet);
+sleepClose.addEventListener('click', closeSleepSheet);
+for(var si = 0; si < sleepOptBtns.length; si++){
+  sleepOptBtns[si].addEventListener('click', function(){
+    setSleep(this.getAttribute('data-sleep'));
+  });
+}
+
 /* 키보드 좌우 화살표 */
 document.addEventListener('keydown', function(e){
+  if(sleepSheetOpen){
+    if(e.key === 'Escape') closeSleepSheet();
+    return;
+  }
   if(e.key === 'Escape' && fsOpen){ closeFs(); return; }
   if(e.key === 'ArrowRight'){ nextPage(); }
   else if(e.key === 'ArrowLeft'){ prevPage(); }
@@ -1629,6 +1961,7 @@ document.addEventListener('keydown', function(e){
 /* ============================================================
    시작
    ============================================================ */
+updateSleepUi();
 render();
 
 // 다음 쪽 그림과 소리를 미리 데워 둔다 (화면 그리기는 끝난 뒤에)
