@@ -342,7 +342,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   transition:transform .08s;
   -webkit-user-select:none; user-select:none;
 }
-.nav.prev{
+.nav.prev,.nav.skip{
   flex:0 0 34%;
   background:var(--paper); color:var(--rose-deep);
   border:2px solid var(--rose-line);
@@ -677,7 +677,7 @@ body.fs-lock{overflow:hidden}
   .theend{font-size:20px; margin-top:10px}
   .navbar{max-width:100%; gap:10px; margin-top:10px}
   .nav{min-height:56px; font-size:20px; border-radius:20px}
-  .nav.prev{flex:0 0 180px}
+  .nav.prev,.nav.skip{flex:0 0 180px}
   .nav.next{flex:0 1 320px}
   .toast{bottom:calc(100px + var(--safe-b)); font-size:17px}
 }
@@ -742,7 +742,7 @@ body.fs-lock{overflow:hidden}
   .theend{font-size:15px; margin-top:4px}
   .navbar{flex:0 0 auto; justify-content:center; margin-top:4px; gap:8px}
   .nav{min-height:44px; font-size:16px; border-radius:14px}
-  .nav.prev{flex:0 0 24%; min-width:110px; box-shadow:0 3px 0 var(--ledge)}
+  .nav.prev,.nav.skip{flex:0 0 24%; min-width:110px; box-shadow:0 3px 0 var(--ledge)}
   .nav.next{flex:0 1 40%; box-shadow:0 3px 0 #c24368}
   .nav:active{transform:translateY(2px)}
   .toast{bottom:calc(56px + var(--safe-b)); font-size:14.5px; padding:8px 16px}
@@ -814,6 +814,7 @@ body.fs-lock{overflow:hidden}
 
   <nav class="navbar" aria-label="쪽 넘기기">
     <button type="button" class="nav prev" id="btnPrev">◀ 이전</button>
+    <button type="button" class="nav skip" id="btnSkip" aria-label="이야기를 듣지 않고 다음 쪽으로 넘어가기" hidden>다음 ▶</button>
     <button type="button" class="nav next" id="btnNext">다음 ▶</button>
   </nav>
 </div>
@@ -1186,6 +1187,7 @@ var book = $('book'), art = $('art'), artImg = $('artImg'), pageNum = $('pageNum
     dots = $('dots'), titleEl = $('title'),
     bodyEl = $('body'), coverMeta = $('coverMeta'),
     theend = $('theend'), pager = $('pager'), btnPrev = $('btnPrev'),
+    btnSkip = $('btnSkip'),
     btnNext = $('btnNext'), btnSound = $('btnSound'),
     btnHome = $('btnHome'), toast = $('toast'),
     btnFirst = $('btnFirst'),
@@ -1249,6 +1251,8 @@ function render(){
   }
 
   btnPrev.hidden = page === 0;
+  // 표지(1쪽)에서는 이야기를 듣지 않고 바로 2쪽으로 넘어가는 '다음 ▶' 버튼을 함께 보여 준다
+  btnSkip.hidden = page !== 0;
   if(page === 0){
     btnNext.textContent = '이야기 시작! 📖';
   } else if(page === LAST){
@@ -1485,6 +1489,7 @@ for(var ti=0; ti<btabs.length; ti++){
    버튼들
    ============================================================ */
 btnNext.addEventListener('click', startStory);
+btnSkip.addEventListener('click', nextPage);   // 표지의 '다음 ▶' — 1쪽 낭송을 건너뛰고 2쪽부터 바로 읽는다
 btnPrev.addEventListener('click', prevPage);
 
 btnHome.addEventListener('click', goFirst);
