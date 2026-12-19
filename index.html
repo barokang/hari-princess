@@ -264,18 +264,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .cover-meta:empty{display:none}
 
-/* 동화책 고르기 — 표지에 펄쳐진 두 권의 이야기 */
+/* 동화책 고르기 — 표지에 펄쳐진 네 권의 이야기 (2×2) */
 .book-picker{
-  display:flex; justify-content:center; gap:8px;
-  margin:12px auto 0; max-width:420px;
+  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;
+  margin:12px auto 0; max-width:360px; width:100%;
 }
 .book-picker[hidden]{display:none}
 .bkbtn{
-  flex:1 1 0; min-width:0; min-height:46px; padding:0 10px;
+  width:100%; min-width:0; min-height:46px; padding:0 10px;
   border-radius:999px; border:2px solid var(--rose-line);
   background:var(--paper-2); color:var(--ink-soft);
   font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:15.5px;
   white-space:nowrap; transition:transform .08s, background .15s, color .15s;
+  overflow:hidden; text-overflow:ellipsis;
 }
 .bkbtn[aria-pressed="true"]{
   background:linear-gradient(180deg,#f286a5,#e05d83);
@@ -647,8 +648,8 @@ body.fs-lock{overflow:hidden}
   .btab{min-height:44px; padding:0 12px; font-size:14px}
   .first-pill{min-height:44px; padding:0 12px; font-size:14.5px; gap:4px}
   .first-pill .fp-ico{font-size:15px}
-  .book-picker{justify-content:center; margin:10px 0 0; max-width:100%; flex-wrap:wrap; gap:6px}
-  .bkbtn{flex:0 0 auto; min-height:44px; padding:0 12px; font-size:14.5px}
+  .book-picker{margin:10px auto 0; max-width:360px; gap:8px}
+  .bkbtn{min-height:44px; padding:0 12px; font-size:14.5px}
   .book{
     display:grid;
     grid-template-columns:minmax(0,1.28fr) minmax(0,.92fr);
@@ -738,7 +739,7 @@ body.fs-lock{overflow:hidden}
   .book.is-cover .title{font-size:clamp(20px, 6vh, 30px); margin-bottom:2px}
   .body{font-size:clamp(13.5px, 4.2vh, 18px); line-height:1.5; margin:0}
   .cover-meta{font-size:clamp(11.5px, 3.2vh, 14px); margin-top:5px}
-  .book-picker{justify-content:flex-start; margin:6px 0 0; gap:5px}
+  .book-picker{margin:6px auto 0; max-width:330px; gap:5px}
   .bkbtn{min-height:44px; padding:0 9px; font-size:12.5px}
   .theend{font-size:15px; margin-top:4px}
   .navbar{flex:0 0 auto; justify-content:center; margin-top:4px; gap:8px}
@@ -763,6 +764,13 @@ body.fs-lock{overflow:hidden}
   .first-pill{padding:0 8px}
 }
 
+/* ---------- 동화책 4권: 좁은 화면에서 탭 한 줄 정리 ---------- */
+@media (max-width:760px){
+  /* 윗줄에 네 개 탭과 '처음으로'가 한 줄에 다 들어가지 않으면 탭이 다음 줄에 가지런히 놓이게 한다 */
+  .top-tools{flex-wrap:wrap; row-gap:5px;}
+  .book-tabs{margin:0 auto;}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
 }
@@ -778,6 +786,7 @@ body.fs-lock{overflow:hidden}
         <button type="button" class="btab" data-book="snow" aria-pressed="true">🍎 백설공주</button>
         <button type="button" class="btab" data-book="rapunzel" aria-pressed="false">🏰 라푼젤</button>
         <button type="button" class="btab" data-book="cinderella" aria-pressed="false">👠 신데렐라</button>
+        <button type="button" class="btab" data-book="sleeping" aria-pressed="false">🌹 잠자는 공주</button>
       </div>
     </div>
     <div class="pager" id="pager" aria-live="polite">1 / 12</div>
@@ -806,6 +815,7 @@ body.fs-lock{overflow:hidden}
           <button type="button" class="bkbtn" data-book="snow" aria-pressed="true">🍎 백설공주</button>
           <button type="button" class="bkbtn" data-book="rapunzel" aria-pressed="false">🏰 라푼젤</button>
           <button type="button" class="bkbtn" data-book="cinderella" aria-pressed="false">👠 신데렐라</button>
+          <button type="button" class="bkbtn" data-book="sleeping" aria-pressed="false">🌹 잠자는 하리 공주</button>
         </div>
         <p class="cover-meta" id="coverMeta"></p>
         <p class="theend" id="theend" hidden>— 끝 —</p>
@@ -1069,10 +1079,78 @@ var CIN_PAGES = [
   }
 ];
 
+/* ============================================================
+   동화책 4 — 잠자는 하리 공주 (원작 이야기) 12쪽
+   ============================================================ */
+var SB_PAGES = [
+  {
+    img:'img/sb01.jpg', alt:'장미 핀 성 정원에서 분홍 드레스와 왕관을 하고 환하게 웃는 하리 공주',
+    title:'잠자는 하리 공주',
+    body:'장미 향기 솔솔, 백 년의 잠을 깨우는 마법! 하리 공주와 아빠왕자님의 신나는 잠자는 숲 속의 공주 이야기',
+    voice:'audio/sb_p01.mp3'
+  },
+  {
+    img:'img/sb02.jpg', alt:'궁전에서 하리 공주와 즐겁게 웃는 아빠왕자님과 엄마요정',
+    body:'옛날 옛적, 장미가 가득 핀 성에 예쁜 공주님 하리 공주가 태어났어요. 아빠왕자님과 엄마요정은 하늘처럼 기뻐하며 커다란 축하 잔치를 열었답니다.',
+    voice:'audio/sb_p02.mp3'
+  },
+  {
+    img:'img/sb03.jpg', alt:'성 발코니에서 반짝이는 별 지팡이를 들고 축복하는 엄마요정',
+    body:'잔치에 모인 착한 요정들은 하리 공주에게 예쁜 선물을 하나씩 주었어요. 엄마요정은 반짝이는 별 지팡이를 흔들며 축복했어요. “하리 공주는 언제나 환하게 웃는 착한 공주님으로 곱게 자랄 거야!”',
+    voice:'audio/sb_p03.mp3'
+  },
+  {
+    img:'img/sb04.jpg', alt:'연회장에서 검은 망토를 두르고 화를 내는 초대받지 못한 못된 요정',
+    body:'그때, 초대받지 못한 못된 요정이 불쑥 나타나 몹시 화를 냈어요. “열여섯 살 생일이 되면 물레 가락에 손가락이 찔려 깊은 잠에 빠지고 말 거야!”',
+    voice:'audio/sb_p04.mp3'
+  },
+  {
+    img:'img/sb05.jpg', alt:'궁전 연회장에서 반짝이는 날개와 별 지팡이로 마법을 부리는 엄마요정',
+    body:'깜짝 놀란 엄마요정이 얼른 별 지팡이를 흔들었어요. “걱정 마세요. 하리 공주는 백 년 동안 잠들었다가, 착한 왕자님의 사랑으로 다시 깨어날 거예요.”',
+    voice:'audio/sb_p05.mp3'
+  },
+  {
+    img:'img/sb06.jpg', alt:'궁전 복도에서 황금 검을 들고 물레를 치우게 하는 아빠왕자님',
+    body:'아빠왕자님은 하리 공주를 꼭 지켜 내기로 마음먹었어요. 성 안의 물레를 모두 치우게 하고, 굳게 빗장을 걸어 두었답니다. “내 딸 하리 공주를 누구도 해치지 못할 거야!”',
+    voice:'audio/sb_p06.mp3'
+  },
+  {
+    img:'img/sb07.jpg', alt:'장미가 핀 성 탑 계단 위 나무 문 앞에 선 하리 공주',
+    body:'하리 공주는 날이 갈수록 더 예쁘고 착하게 자랐어요. 어느 날, 성에서 가장 높은 탑 꼭대기에서 낯선 나무 문을 발견했답니다.',
+    voice:'audio/sb_p07.mp3'
+  },
+  {
+    img:'img/sb08.jpg', alt:'탑 방의 물레 옆에서 놀라 손가락을 쳐다보는 하리 공주',
+    body:'문을 살그머니 열자, 작은 방 안에서 낯선 물레가 사란사란 돌아가고 있었어요. “어머, 신기하다!” 하리 공주가 가락을 살짝 만졌더니, 앗! 손가락이 바늘처럼 따끔하고 말았지요.',
+    voice:'audio/sb_p08.mp3'
+  },
+  {
+    img:'img/sb09.jpg', alt:'장미 꽃잎 베개를 베고 곤히 잠든 하리 공주',
+    body:'그러자 하리 공주는 스르르 깊은 잠에 빠졌어요. 성 안의 아빠왕자님과 엄마요정도 함께 잠들고, 성을 둘러싼 장미 덩굴에는 커다란 가시가 돋아났답니다.',
+    voice:'audio/sb_p09.mp3'
+  },
+  {
+    img:'img/sb10.jpg', alt:'가시 장미 덩굴을 황금 검으로 헤치며 성으로 걸어가는 아빠왕자님',
+    body:'그렇게 백 년이 흘렀어요. 어느 날, 장미 덩굴을 헤치고 성에 다다른 아빠왕자님! 가시가 아빠왕자님 앞에서 살랑살랑 길을 비켜 주었답니다.',
+    voice:'audio/sb_p10.mp3'
+  },
+  {
+    img:'img/sb11.jpg', alt:'탑 방에서 활짝 웃으며 눈을 뜬 하리 공주와 무릎을 굽힌 아빠왕자님',
+    body:'아빠왕자님은 높은 탑에서 잠든 하리 공주를 찾아냈어요. “하리 공주, 이제 일어나요!” 따뜻한 장미 향기와 함께, 하리 공주가 반짝 눈을 떴답니다.',
+    voice:'audio/sb_p11.mp3'
+  },
+  {
+    img:'img/sb12.jpg', alt:'장미 가득한 궁전에서 하리 공주, 아빠왕자님, 엄마요정이 함께 활짝 웃는 모습',
+    body:'하리 공주가 깨어나자 성 안의 모두도 활짝 잠에서 깨어났어요. 하리 공주와 아빠왕자님, 엄마요정은 장미가 가득 핀 궁전에서 오래오래 행복하게 살았답니다.',
+    voice:'audio/sb_p12.mp3'
+  }
+];
+
 var BOOKS = {
   snow:       { label:'백설공주', icon:'🍎', pages:SNOW_PAGES },
   rapunzel:   { label:'라푼젤',   icon:'🏰', pages:RAP_PAGES },
-  cinderella: { label:'신데렐라', icon:'👠', pages:CIN_PAGES }
+  cinderella: { label:'신데렐라', icon:'👠', pages:CIN_PAGES },
+  sleeping:   { label:'잠자는 하리 공주', icon:'🌹', pages:SB_PAGES }
 };
 var LAST = SNOW_PAGES.length - 1;
 function curPages(){ return BOOKS[bookId].pages; }
