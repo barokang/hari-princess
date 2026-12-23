@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#241a2c" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <title>하리공주 동화책</title>
-<meta name="description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 — 우리 아이가 주인공인 터치 동화책">
+<meta name="description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 · 하리 인어공주 — 우리 아이가 주인공인 터치 동화책">
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="하리공주 동화책" />
 <meta property="og:title" content="하리공주 동화책" />
-<meta property="og:description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 — 우리 아이가 주인공인 터치 동화책" />
+<meta property="og:description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 · 하리 인어공주 — 우리 아이가 주인공인 터치 동화책" />
 <meta property="og:url" content="https://barokang.github.io/hari-princess/" />
 <meta property="og:image" content="https://barokang.github.io/hari-princess/og.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="장미 정원에서 빨간 사과 바구니를 든 하리공주" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="하리공주 동화책" />
-<meta name="twitter:description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 — 우리 아이가 주인공인 터치 동화책" />
+<meta name="twitter:description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 · 하리 인어공주 — 우리 아이가 주인공인 터치 동화책" />
 <meta name="twitter:image" content="https://barokang.github.io/hari-princess/og.jpg" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%8E%3C/text%3E%3C/svg%3E">
 <style>
@@ -758,8 +758,8 @@ body.fs-lock{overflow:hidden}
   .brand{font-size:18px}
   .pager{font-size:18px; padding:5px 14px; justify-self:auto; flex:0 0 auto}
   .sound-btn{width:46px; height:46px; flex-basis:46px}
-  .btab{min-height:44px; padding:0 12px; font-size:14px}
-  .first-pill{min-height:44px; padding:0 12px; font-size:14.5px; gap:4px}
+  .btab{min-height:44px; padding:0 9px; font-size:13.5px}
+  .first-pill{min-height:44px; padding:0 10px; font-size:14px; gap:4px}
   .first-pill .fp-ico{font-size:15px}
   .book-picker{margin:10px auto 0; max-width:360px; gap:8px}
   .bkbtn{min-height:44px; padding:0 12px; font-size:14.5px}
@@ -820,7 +820,7 @@ body.fs-lock{overflow:hidden}
   .first-pill:active{transform:translateY(2px)}
   .first-pill .fp-ico{font-size:14px}
   .book-tabs{box-shadow:0 2px 0 var(--ledge)}
-  .btab{min-height:44px; padding:0 9px; font-size:12.5px; gap:2px}
+  .btab{min-height:44px; padding:0 7px; font-size:12px; gap:1px}
   .stage-wrap{flex:1 1 auto; min-height:0; padding:0; align-items:stretch}
   .book{
     height:100%; min-height:0;
@@ -893,13 +893,17 @@ body.fs-lock{overflow:hidden}
   html.sleep-on .fs-rot-txt{display:none}
 }
 
-/* ---------- 동화책 5권: 좁은 화면에서는 탭을 알약 칩으로 바꿔 자연스럽게 두 줄까지 천천히 접히게 한다 ---------- */
+/* ---------- 동화책 6권: 좁은 화면에서는 탭을 알약 칩으로 바꿔 3+3 두 줄로 반듯하게 놓는다 ---------- */
 @media (max-width:760px){
-  .book-tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; width:100%; max-width:100%; border:0; background:transparent; box-shadow:none; border-radius:0; overflow:visible}
-  .btab{flex:0 0 auto; justify-content:center; min-height:40px; padding:0 10px; border:2px solid var(--rose-line); border-radius:999px; background:var(--paper); box-shadow:0 2px 0 var(--ledge); font-size:13px}
+  .book-tabs{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); justify-items:stretch; gap:6px; width:100%; max-width:100%; border:0; background:transparent; box-shadow:none; border-radius:0; overflow:visible}
+  .btab{min-width:0; justify-content:center; min-height:40px; padding:0 6px; border:2px solid var(--rose-line); border-radius:999px; background:var(--paper); box-shadow:0 2px 0 var(--ledge); font-size:13px; gap:2px; overflow:hidden; text-overflow:ellipsis}
   .btab + .btab{border-left:2px solid var(--rose-line)}
   .btab[aria-pressed="true"]{border-color:transparent}
   .btab:active{transform:translateY(2px); box-shadow:0 0 0 var(--ledge)}
+}
+@media (max-width:370px){
+  .btab{font-size:12px; padding:0 3px; gap:1px}
+  .bkbtn{font-size:13px; padding:0 4px}   /* 360px대에서 '🌹 잠자는 하리 공주' 가 잘리지 않게 */
 }
 /* 핸드폰 가로에서 탭이 다섯이라 윗줄이 빠듯하면 책 이름 글자를 감추고 아이콘만 남긴다 */
 @media (orientation:landscape) and (max-height:560px) and (max-width:900px){
@@ -924,6 +928,7 @@ body.fs-lock{overflow:hidden}
         <button type="button" class="btab" data-book="cinderella" aria-pressed="false">👠 신데렐라</button>
         <button type="button" class="btab" data-book="sleeping" aria-pressed="false">🌹 잠자는 공주</button>
         <button type="button" class="btab" data-book="fart" aria-pressed="false">💨 방귀 대결</button>
+        <button type="button" class="btab" data-book="mermaid" aria-pressed="false">🧜‍♀️ 인어공주</button>
       </div>
     </div>
     <div class="pager" id="pager" aria-live="polite">1 / 12</div>
@@ -957,6 +962,7 @@ body.fs-lock{overflow:hidden}
           <button type="button" class="bkbtn" data-book="cinderella" aria-pressed="false">👠 신데렐라</button>
           <button type="button" class="bkbtn" data-book="sleeping" aria-pressed="false">🌹 잠자는 하리 공주</button>
           <button type="button" class="bkbtn" data-book="fart" aria-pressed="false">💨 하리 방귀 대결</button>
+          <button type="button" class="bkbtn" data-book="mermaid" aria-pressed="false">🧜‍♀️ 하리 인어공주</button>
         </div>
         <p class="cover-meta" id="coverMeta"></p>
         <p class="theend" id="theend" hidden>— 끝 —</p>
@@ -1379,12 +1385,80 @@ var FART_PAGES = [
   }
 ];
 
+/* ============================================================
+   동화책 6 — 하리 인어공주 (인어공주 각색) 12쪽
+   ============================================================ */
+var MERMAID_PAGES = [
+  {
+    img:'img/pair_mm1.jpg', half:0, alt:'반짝이는 산호 궁전 바닷속에서 진주 머리띠와 에메랄드빛 인어 옷을 입고 미소 짓는 하리 인어공주',
+    title:'하리 인어공주',
+    body:'반짝이는 바닷속 산호 궁전에 노래를 좋아하는 하리 인어공주가 살았어요.',
+    voice:'audio/mm_all.mp3', vs:0.00, ve:6.33
+  },
+  {
+    img:'img/pair_mm1.jpg', half:1, alt:'산호 궁전에서 황금 왕관과 바다 망토를 한 아빠 바다 임금님이 하리 인어공주에게 조개 왕관을 씌워 주는 모습',
+    body:'아빠 바다 임금님은 하리에게 반짝이는 조개 왕관을 씌워 주며 “우리 하리, 바다 밖은 아직 조심하렴!” 하고 다정하게 말해 주었어요.',
+    voice:'audio/mm_all.mp3', vs:7.06, ve:18.35
+  },
+  {
+    img:'img/pair_mm2.jpg', half:0, alt:'바닷속에서 노란 물고기와 분홍 물고기, 아기 거북이와 비눗방울 놀이를 하며 까르르 웃는 하리 인어공주',
+    body:'어느 맑은 날, 하리 인어공주는 바닷속 친구 물고기와 거북이와 함께 뽀글뽀글 비눗방울 놀이를 하며 까르르 웃었어요.',
+    voice:'audio/mm_all.mp3', vs:19.13, ve:29.57
+  },
+  {
+    img:'img/pair_mm2.jpg', half:1, alt:'반짝이는 수면 햇살을 올려다보며 궁금한 표정으로 미소 짓는 하리 인어공주',
+    body:'반짝이는 수면 위로 햇살이 내려오자, 하리는 알록달록한 조개와 해변 꽃이 궁금해져 조심스럽게 고개를 내밀어 보았어요.',
+    voice:'audio/mm_all.mp3', vs:30.34, ve:41.75
+  },
+  {
+    img:'img/pair_mm3.jpg', half:0, alt:'보랏빛 동굴에서 보랏빛 거품을 보글보글 만들며 장난스럽게 웃는 장난꾸러기 바다 마녀 엄마',
+    body:'그때, 바닷속 동굴에서 장난꾸러기 바다 마녀 엄마가 보랏빛 거품을 보글보글 만들며 “호호호, 바다 위가 궁금하니?” 하고 나타났어요.',
+    voice:'audio/mm_all.mp3', vs:42.49, ve:54.49
+  },
+  {
+    img:'img/pair_mm3.jpg', half:1, alt:'반짝이는 진주 물약을 내미는 바다 마녀 엄마와 호기심 가득 바라보는 하리 인어공주',
+    body:'바다 마녀 엄마는 반짝이는 진주 물약을 꺼내며 “하룻밤만 예쁜 다리를 빌려줄게! 대신 돌아와서 꼭 나랑 같이 노래 불러야 해!” 하고 약속했어요.',
+    voice:'audio/mm_all.mp3', vs:55.23, ve:65.99
+  },
+  {
+    img:'img/pair_mm4.jpg', half:0, alt:'햇살 가득한 해변 모래사장에서 파스텔 하늘색 드레스를 입고 앉아 있는 하리',
+    body:'뿅! 반짝이는 별빛 거품이 퍼지더니, 하리는 예쁜 파스텔 하늘색 드레스를 입은 사랑스러운 아이가 되어 모래사장에 앉았어요.',
+    voice:'audio/mm_all.mp3', vs:66.76, ve:77.75
+  },
+  {
+    img:'img/pair_mm4.jpg', half:1, alt:'꽃이 핀 해변에서 노란 꽃을 들고 환하게 웃는 하리',
+    body:'하리는 따뜻한 햇살 아래 꽃잎을 만지고 바다 바람을 맞으며 “우와, 육지도 정말 예쁘다!” 하고 폴짝 기뻐했어요.',
+    voice:'audio/mm_all.mp3', vs:78.53, ve:89.09
+  },
+  {
+    img:'img/pair_mm5.jpg', half:0, alt:'노을 진 바다에서 손을 흔드는 아빠 바다 임금님과 모래사장에서 웃는 하리',
+    body:'해가 뉘엿뉘엿 지자, 하리가 보고 싶어 바다 위로 올라온 아빠 바다 임금님이 환하게 손을 흔들어 주었어요.',
+    voice:'audio/mm_all.mp3', vs:89.84, ve:98.73
+  },
+  {
+    img:'img/pair_mm5.jpg', half:1, alt:'바닷속에서 바다 마녀 엄마를 향해 신나게 노래하는 하리 인어공주',
+    body:'바다로 돌아온 하리는 약속을 잊지 않고 바다 마녀 엄마에게 달려가 “엄마, 같이 노래 불러요!” 하고 예쁜 목소리로 노래해 주었어요.',
+    voice:'audio/mm_all.mp3', vs:99.52, ve:109.30
+  },
+  {
+    img:'img/pair_mm6.jpg', half:0, alt:'반짝이는 마법 조개를 내미는 바다 요정 엄마와 두 손을 모으고 기뻐하는 하리 인어공주',
+    body:'장난꾸러기 바다 마녀 엄마는 하리의 노래에 감동해 빙그레 웃으며, 보랏빛 망토에서 반짝이는 마법 조개를 꺼내 “이제 언제든 바다와 해변을 오갈 수 있단다!” 하고 선물해 주었어요.',
+    voice:'audio/mm_all.mp3', vs:110.04, ve:125.39
+  },
+  {
+    img:'img/pair_mm6.jpg', half:1, alt:'해 질 녘 해변 벤치에 나란히 앉아 활짝 웃는 아빠 바다 임금님, 하리 인어공주, 바다 요정 엄마',
+    body:'그날부터 하리 인어공주는 아빠 바다 임금님, 이제는 착한 바다 요정이 된 엄마와 함께 반짝이는 바다와 따뜻한 해변을 오가며 오래오래 행복하게 살았답니다.',
+    voice:'audio/mm_all.mp3', vs:126.17, ve:139.73
+  }
+];
+
 var BOOKS = {
   snow:       { label:'백설공주', icon:'🍎', pages:SNOW_PAGES },
   rapunzel:   { label:'라푼젤',   icon:'🏰', pages:RAP_PAGES },
   cinderella: { label:'신데렐라', icon:'👠', pages:CIN_PAGES },
   sleeping:   { label:'잠자는 하리 공주', icon:'🌹', pages:SB_PAGES },
-  fart:       { label:'하리 방귀 대결', icon:'💨', pages:FART_PAGES }
+  fart:       { label:'하리 방귀 대결', icon:'💨', pages:FART_PAGES },
+  mermaid:    { label:'하리 인어공주', icon:'🧜‍♀️', pages:MERMAID_PAGES }
 };
 var LAST = SNOW_PAGES.length - 1;
 function curPages(){ return BOOKS[bookId].pages; }
@@ -1424,7 +1498,7 @@ function preloadBook(id){
 
 var AUTO_DELAY = 1000;       // 한 쪽 낭송이 끝나고 다음 쪽으로 넘어가기까지 쉬는 시간(1초)
 var NEXT_BOOK_DELAY = 3000;  // 12쪽(마지막 쪽) 낭송이 끝나고 다음 동화 표지로 넘어가기까지(3초)
-var BOOK_ORDER = ['snow','rapunzel','cinderella','sleeping','fart'];  // 다음 동화 순서 — 마지막 다음은 다시 백설공주
+var BOOK_ORDER = ['snow','rapunzel','cinderella','sleeping','fart','mermaid'];  // 다음 동화 순서 — 마지막 다음은 다시 백설공주
 var autoReading = false; // 이야기 쪽을 넘기면 이어 읽기가 끝쪽까지 이어지는 중인지
 var autoTimer = null;    // 1초 뒤 다음 쪽(또는 3초 뒤 다음 동화)으로 넘어가는 예약
 
