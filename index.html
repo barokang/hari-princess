@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#241a2c" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <title>하리공주 동화책</title>
-<meta name="description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 · 하리 인어공주 · 아기돼지 삼형제 — 우리 아이가 주인공인 터치 동화책">
+<meta name="description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 · 하리 인어공주 · 아기돼지 삼형제 · 아기염소 — 우리 아이가 주인공인 터치 동화책">
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="하리공주 동화책" />
 <meta property="og:title" content="하리공주 동화책" />
-<meta property="og:description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 · 하리 인어공주 · 아기돼지 삼형제 — 우리 아이가 주인공인 터치 동화책" />
+<meta property="og:description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 · 하리 인어공주 · 아기돼지 삼형제 · 아기염소 — 우리 아이가 주인공인 터치 동화책" />
 <meta property="og:url" content="https://barokang.github.io/hari-princess/" />
 <meta property="og:image" content="https://barokang.github.io/hari-princess/og.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="장미 정원에서 빨간 사과 바구니를 든 하리공주" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="하리공주 동화책" />
-<meta name="twitter:description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 · 하리 인어공주 · 아기돼지 삼형제 — 우리 아이가 주인공인 터치 동화책" />
+<meta name="twitter:description" content="하리 백설공주 · 하리푼젤 · 하리렐라 · 잠자는 하리 공주 · 하리 방귀 대결 · 하리 인어공주 · 아기돼지 삼형제 · 아기염소 — 우리 아이가 주인공인 터치 동화책" />
 <meta name="twitter:image" content="https://barokang.github.io/hari-princess/og.jpg" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%8E%3C/text%3E%3C/svg%3E">
 <style>
@@ -893,17 +893,15 @@ body.fs-lock{overflow:hidden}
   html.sleep-on .fs-rot-txt{display:none}
 }
 
-/* ---------- 동화책 7권: 좁은 화면에서는 탭을 알약 칩으로 바꿔 3+3+1 세 줄, 마지막 탭은 가운데 칸으로 모아 반듯하게 놓는다 ---------- */
+/* ---------- 동화책 8권: 좁은 화면에서는 탭을 알약 칩으로 바꿔 4+4 두 줄 균형 그리드로 반듯하게 놓는다 ---------- */
 @media (max-width:819px){
-  .book-tabs{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); justify-items:stretch; gap:6px; width:100%; max-width:100%; border:0; background:transparent; box-shadow:none; border-radius:0; overflow:visible}
-  .btab{min-width:0; justify-content:center; min-height:40px; padding:0 4px; border:2px solid var(--rose-line); border-radius:999px; background:var(--paper); box-shadow:0 2px 0 var(--ledge); font-size:12px; gap:1px; overflow:hidden; text-overflow:ellipsis}
-  .btab + .btab{border-left:2px solid var(--rose-line)}
-  .btab:last-child:nth-child(3n+1){grid-column:2}
+  .book-tabs{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); justify-items:stretch; gap:4px; width:100%; max-width:100%; border:0; background:transparent; box-shadow:none; border-radius:0; overflow:visible}
+  .btab{min-width:0; justify-content:center; min-height:40px; padding:0 1px; border:1.5px solid var(--rose-line); border-radius:999px; background:var(--paper); box-shadow:0 2px 0 var(--ledge); font-size:clamp(9px, 2.5vw, 11.5px); letter-spacing:-.3px; gap:0; overflow:hidden; text-overflow:ellipsis}
+  .btab + .btab{border-left:1.5px solid var(--rose-line)}
   .btab[aria-pressed="true"]{border-color:transparent}
   .btab:active{transform:translateY(2px); box-shadow:0 0 0 var(--ledge)}
 }
 @media (max-width:370px){
-  .btab{font-size:12px; padding:0 3px; gap:1px}
   .bkbtn{font-size:13px; padding:0 4px}   /* 360px대에서 '🌹 잠자는 하리 공주' 가 잘리지 않게 */
 }
 /* 핸드폰 가로에서 탭이 다섯이라 윗줄이 빠듯하면 책 이름 글자를 감추고 아이콘만 남긴다 */
@@ -912,19 +910,35 @@ body.fs-lock{overflow:hidden}
   .brand{padding:2px 6px}
 }
 
-/* ---------- 동화책 7권: 넓은 화면 중간 너비(820~1120px)에서 일곱 탭 한 줄 유지 ---------- */
-@media (min-width:820px) and (max-width:1120px){
-  .topbar{gap:6px}
+/* ---------- 동화책 8권: 중간 너비(820~1023px)는 윗줄을 두 줄로 나눠 여덟 탭 한 줄 유지 ---------- */
+@media (min-width:820px) and (max-width:1023px){
+  .topbar{gap:6px; flex-wrap:wrap; row-gap:6px}
   .brand-txt{display:none}
+  .top-tools{flex:1 1 100%; margin-left:0; justify-content:space-between; gap:6px}
+  .btab{padding:0 3px; font-size:12px}
+  .first-pill{padding:0 8px; font-size:13.5px}
+  .bkbtn{font-size:12.5px; padding:0 5px}
+}
+/* ---------- 동화책 8권: 1024~1119px 한 줄 유지 ---------- */
+@media (min-width:1024px) and (max-width:1119px){
+  .brand-txt{display:none}
+  .topbar{gap:6px}
   .top-tools{gap:6px}
-  .btab{padding:0 6px; font-size:12.5px}
+  .btab{padding:0 3px; font-size:12px}
   .first-pill{padding:0 8px; font-size:13.5px}
 }
-/* ---------- 동화책 7권: 핸드폰 가로(짧은 높이)에서 일곱 탭이 한 줄에 들어가도록 더 조인다 ---------- */
+/* ---------- 동화책 8권: 넓은 화면(1120px~)에서 여덟 탭 한 줄 유지 ---------- */
+@media (min-width:1120px){
+  .brand-txt{display:none}
+  .btab{padding:0 6px; font-size:13px}
+  .first-pill{padding:0 9px; font-size:13.5px}
+}
+/* ---------- 동화책 8권: 핸드폰 가로(짧은 높이)에서 여덟 탭이 한 줄에 들어가도록 더 조인다 ---------- */
 @media (orientation:landscape) and (max-height:560px) and (min-width:560px) and (max-width:900px){
-  .topbar{gap:5px}
-  .top-tools{gap:5px}
-  .btab{padding:0 4px; font-size:11px; gap:1px}
+  .topbar{gap:5px; flex-wrap:nowrap}
+  .top-tools{flex:0 0 auto; margin-left:auto; gap:5px}
+  .brand{display:none}
+  .btab{padding:0 2px; font-size:10px; gap:0; letter-spacing:-.2px}
   .first-pill{padding:0 7px; font-size:12.5px}
 }
 /* ---------- 동화책 7권: 좁은 화면 표지 — 고르기 버튼이 한 줄 늘어도 아래 버튼까지 한 화면에 들어오도록 표지 부분만 조인다 ---------- */
@@ -963,6 +977,7 @@ body.fs-lock{overflow:hidden}
         <button type="button" class="btab" data-book="fart" aria-pressed="false">💨 방귀 대결</button>
         <button type="button" class="btab" data-book="mermaid" aria-pressed="false">🧜‍♀️ 인어공주</button>
         <button type="button" class="btab" data-book="pigs" aria-pressed="false">🐷 아기돼지 삼형제</button>
+        <button type="button" class="btab" data-book="goat" aria-pressed="false">🐐 아기염소</button>
       </div>
     </div>
     <div class="pager" id="pager" aria-live="polite">1 / 12</div>
@@ -998,6 +1013,7 @@ body.fs-lock{overflow:hidden}
           <button type="button" class="bkbtn" data-book="fart" aria-pressed="false">💨 하리 방귀 대결</button>
           <button type="button" class="bkbtn" data-book="mermaid" aria-pressed="false">🧜‍♀️ 하리 인어공주</button>
           <button type="button" class="bkbtn" data-book="pigs" aria-pressed="false">🐷 아기돼지 삼형제</button>
+          <button type="button" class="bkbtn" data-book="goat" aria-pressed="false">🐐 아기염소</button>
         </div>
         <p class="cover-meta" id="coverMeta"></p>
         <p class="theend" id="theend" hidden>— 끝 —</p>
@@ -1554,6 +1570,73 @@ var PIGS_PAGES = [
   }
 ];
 
+/* ============================================================
+   동화책 8 — 아기염소 (늑대와 아기염소 세 가족 패러디) 12쪽
+   ============================================================ */
+var GOAT_PAGES = [
+  {
+    img:'img/pair_gt1.jpg', half:0, alt:'숲속 오두막 앞에서 염소 귀와 꼬마 뿔 머리띠를 쓰고 나란히 서서 손을 흔드는 까만 팔의 아빠염소, 하리염소, 엄마염소',
+    title:'아기염소',
+    body:'아기염소! 아빠염소, 엄마염소, 하리염소가 숲속 오두막 앞에서 반갑게 손을 흔들어요.',
+    voice:'audio/gt_all.mp3', vs:0.00, ve:8.35
+  },
+  {
+    img:'img/pair_gt1.jpg', half:1, alt:'학교에 가며 까만 팔을 높이 흔드는 아빠염소와 오두막 문 앞에서 손을 흔들며 배웅하는 엄마염소, 하리염소',
+    body:'아침 햇살이 반짝반짝! 아빠염소가 학교에 일하러 가며 까만 팔을 큼직하게 흔들었어요. “학교 잘 다녀올게! 늑대 조심해!” 엄마염소와 하리염소도 문 앞에서 손을 흔들며 배웅했어요.',
+    voice:'audio/gt_all.mp3', vs:9.07, ve:25.11
+  },
+  {
+    img:'img/pair_gt2.jpg', half:0, alt:'큰 나무 뒤에서 오두막을 살금살금 엿보는 회색 늑대',
+    body:'그때, 숲속 큰 나무 뒤에서 회색 늑대가 살금살금 엿보고 있었어요. “히히, 아빠가 없는 틈에 살짝 들어가 볼까?”',
+    voice:'audio/gt_all.mp3', vs:25.82, ve:35.10
+  },
+  {
+    img:'img/pair_gt2.jpg', half:1, alt:'오두막 문을 두드리는 회색 늑대와 방 안에서 엄마를 막아서며 손가락질하는 하리염소, 놀란 엄마염소',
+    body:'늑대가 오두막 문을 콩콩 두드리며 낮고 거친 목소리로 아빠 흉내를 냈어요. “똑똑! 아빠다, 문 열어라!” 똑똑한 하리염소가 귀를 쫑긋 세우고 엄마를 딱 막아섰어요. “아빠 목소리가 아니에요!”',
+    voice:'audio/gt_all.mp3', vs:35.82, ve:53.33
+  },
+  {
+    img:'img/pair_gt3.jpg', half:0, alt:'포도밭에서 보라색 포도를 한 송이 통째로 냠냠 먹고 있는 회색 늑대',
+    body:'문이 열리지 않자, 늑대는 포도밭으로 달려가 보라색 포도를 한 송이 통째로 냠냠냠 먹었어요. “아~ 달콤해!” 목을 큼큼 가다듬은 늑대의 목소리가 어느새 예쁘게 바뀌었어요.',
+    voice:'audio/gt_all.mp3', vs:54.07, ve:71.23
+  },
+  {
+    img:'img/pair_gt3.jpg', half:1, alt:'문 앞에서 앞발을 모으고 달콤한 표정을 짓는 회색 늑대와 문을 열려는 엄마염소, 손가락질하며 막는 하리염소',
+    body:'늑대가 다시 돌아와 달콤하고 예쁜 목소리로 문을 똑똑 두드렸어요. “똑똑! 아빠야~ 문 열어 줄래?” 엄마염소는 깜짝 반가워하며 문을 열려 했어요. “어머, 아빠다!” 그때 하리염소가 외쳤어요. “잠깐! 아빠가 맞다면 팔을 보여 주세요!”',
+    voice:'audio/gt_all.mp3', vs:71.96, ve:91.88
+  },
+  {
+    img:'img/pair_gt4.jpg', half:0, alt:'문틈으로 하얀 털팔을 쑥 내미는 회색 늑대와 그것을 가리키며 놀라는 하리염소, 엄마염소',
+    body:'문틈으로 하얀 털팔이 쑥 내밀어졌어요. 하리염소가 단호하게 소리쳤어요. “우리 아빠 팔은 까만 팔인데, 아니에요!” 똑똑한 하리염소가 다시 한번 딱 잡아냈어요.',
+    voice:'audio/gt_all.mp3', vs:92.69, ve:104.35
+  },
+  {
+    img:'img/pair_gt4.jpg', half:1, alt:'숯 양동이에 앞발을 담가 까맣게 칠한 회색 늑대와 활짝 열린 문 앞에서 손가락질하는 하리염소, 웃으며 맞이하는 엄마염소',
+    body:'늑대는 숯 양동이에 팔을 푹 담가 까맣게 칠하고 다시 문을 두드렸어요. “똑똑! 아빠야~ 까만 팔 보여 줄게!” 문틈으로 까만 팔이 쑥 내밀자, 엄마염소는 진짜 아빠인 줄 알고 문을 활짝 열어 버렸어요. “아빠구나! 어서 들어와요!”',
+    voice:'audio/gt_all.mp3', vs:105.07, ve:126.06
+  },
+  {
+    img:'img/pair_gt5.jpg', half:0, alt:'배가 볼록해진 회색 늑대와 큰 괘종시계 속에 쏙 숨어 엿보는 하리염소',
+    body:'그러자 늑대가 엄마염소를 꿀꺽 삼켜 버렸어요. 어머나, 늑대의 배가 볼록해졌어요! 재빠른 하리염소는 큰 벽시계 속에 쏙 숨어 조그맣게 말했어요. “쉿!”',
+    voice:'audio/gt_all.mp3', vs:126.89, ve:140.02
+  },
+  {
+    img:'img/pair_gt5.jpg', half:1, alt:'텅 빈 집 안에서 벽시계에서 나온 하리염소와 까만 손을 맞잡고 놀란 아빠염소',
+    body:'한편, 학교에서 돌아온 아빠염소가 텅 빈 집을 보고 깜짝 놀랐어요. “어라? 엄마도 하리도 어디 갔지?” 그때 벽시계에서 하리염소가 쏙 나와 아빠의 까만 손을 꼭 잡았어요. “아빠, 늑대가 엄마를 삼켰어요!” 아빠염소는 하리염소와 손을 잡고 구하러 출발했어요.',
+    voice:'audio/gt_all.mp3', vs:140.75, ve:165.09
+  },
+  {
+    img:'img/pair_gt6.jpg', half:0, alt:'풀밭에 쿨쿨 자는 회색 늑대의 배에 반짝이는 황금빛 마법 지퍼가 열리고 따뜻한 빛과 함께 환하게 웃는 엄마염소, 반가워하는 아빠염소와 하리염소',
+    body:'아빠와 하리는 풀밭에서 쿨쿨 자고 있는 늑대를 찾았어요. 늑대의 배에는 반짝반짝 황금빛 마법 지퍼가 달려 있었어요. 지퍼를 스르르 열자, 멀쩡한 엄마염소가 따뜻한 빛과 함께 환하게 웃으며 걸어 나왔어요. “얘들아, 만나서 반가워!”',
+    voice:'audio/gt_all.mp3', vs:165.82, ve:189.39
+  },
+  {
+    img:'img/pair_gt6.jpg', half:1, alt:'숲속에서 꼭 껴안고 활짝 웃는 아빠염소, 하리염소, 엄마염소와 뒤쪽으로 볼록한 배를 감싸며 도망가는 회색 늑대',
+    body:'세 가족은 꼭 껴안고 활짝 웃었어요. 뒤에서는 늑대가 볼록한 배를 감싸며 숲으로 엉금엉금 도망갔답니다. “아이쿠, 내 배~!” 그날부터 아기염소 세 가족은 숲속 오두막에서 오래오래 행복하게 살았어요!',
+    voice:'audio/gt_all.mp3', vs:190.18, ve:209.82
+  }
+];
+
 var BOOKS = {
   snow:       { label:'백설공주', icon:'🍎', pages:SNOW_PAGES },
   rapunzel:   { label:'라푼젤',   icon:'🏰', pages:RAP_PAGES },
@@ -1561,7 +1644,8 @@ var BOOKS = {
   sleeping:   { label:'잠자는 하리 공주', icon:'🌹', pages:SB_PAGES },
   fart:       { label:'하리 방귀 대결', icon:'💨', pages:FART_PAGES },
   mermaid:    { label:'하리 인어공주', icon:'🧜‍♀️', pages:MERMAID_PAGES },
-  pigs:       { label:'아기돼지 삼형제', icon:'🐷', pages:PIGS_PAGES }
+  pigs:       { label:'아기돼지 삼형제', icon:'🐷', pages:PIGS_PAGES },
+  goat:       { label:'아기염소', icon:'🐐', pages:GOAT_PAGES }
 };
 var LAST = SNOW_PAGES.length - 1;
 function curPages(){ return BOOKS[bookId].pages; }
@@ -1601,7 +1685,7 @@ function preloadBook(id){
 
 var AUTO_DELAY = 1000;       // 한 쪽 낭송이 끝나고 다음 쪽으로 넘어가기까지 쉬는 시간(1초)
 var NEXT_BOOK_DELAY = 3000;  // 12쪽(마지막 쪽) 낭송이 끝나고 다음 동화 표지로 넘어가기까지(3초)
-var BOOK_ORDER = ['snow','rapunzel','cinderella','sleeping','fart','mermaid','pigs'];  // 다음 동화 순서 — 마지막 다음은 다시 백설공주
+var BOOK_ORDER = ['snow','rapunzel','cinderella','sleeping','fart','mermaid','pigs','goat'];  // 다음 동화 순서 — 마지막 다음은 다시 백설공주
 var autoReading = false; // 이야기 쪽을 넘기면 이어 읽기가 끝쪽까지 이어지는 중인지
 var autoTimer = null;    // 1초 뒤 다음 쪽(또는 3초 뒤 다음 동화)으로 넘어가는 예약
 
