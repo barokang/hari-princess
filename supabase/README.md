@@ -39,3 +39,8 @@ GitHub 저장소 **Settings → Secrets and variables → Actions** 에
 `SUPABASE_URL`, `SUPABASE_ANON_KEY` 두 개의 Repository secret 을 추가하면
 `.github/workflows/supabase-keepalive.yml` 이 수요일·일요일(UTC 03:00)에 가볍게 핑을 보낸다.
 Secret 을 넣지 않으면 워크플로는 조용히 건너뛴다(실패 알림 없음).
+
+> 워크플로 파일 내용은 `supabase/supabase-keepalive.yml` 에도 같은 것으로 들어 있다.
+> GitHub App 권한(Workflows)이 없어 `.github/workflows/` 에 바로 올리지 못한 경우,
+> GitHub 웹에서 **Add file → Create new file** → 이름 `.github/workflows/supabase-keepalive.yml` 으로
+> 이 내용을 붙여 넣어 저장하면 된다.
