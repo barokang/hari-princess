@@ -961,6 +961,401 @@ body.fs-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
 }
+
+/* ==========================================================================
+   관리자 모드 · 쪽별 녹음 · 가족 공유 저장소 (GitHub Pages 전용 1단계)
+   ========================================================================== */
+.topbar{
+  grid-template-columns:auto 1fr auto auto auto;
+  grid-template-areas:"brand pager sleep sound gear" "tools tools tools tools tools";
+}
+.gear-btn{
+  grid-area:gear;
+  position:relative;
+  width:34px; height:34px; flex:0 0 34px;
+  display:grid; place-items:center;
+  padding:0;
+  border-radius:50%;
+  border:1.5px solid transparent;
+  background:transparent; color:var(--ink-soft);
+  opacity:.5;
+  font-size:17px; line-height:1;
+  touch-action:none; -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+  transition:opacity .15s, transform .08s, background .15s, border-color .15s;
+}
+@media (hover:hover){ .gear-btn:hover{opacity:.8} }
+.gear-btn:active{transform:scale(.94)}
+.gear-btn:focus-visible{outline:2px solid var(--rose); outline-offset:2px}
+.gear-btn.is-admin{
+  opacity:1; color:var(--rose-deep);
+  background:var(--paper); border-color:var(--rose-line);
+  box-shadow:0 2px 0 var(--ledge);
+}
+.hold-ring{
+  position:absolute; inset:-4px; width:calc(100% + 8px); height:calc(100% + 8px);
+  pointer-events:none; overflow:visible;
+  transform:rotate(-90deg);
+  opacity:0; transition:opacity .15s;
+}
+.holding .hold-ring{opacity:1}
+.hold-ring circle{
+  fill:none; stroke:var(--rose); stroke-width:2.8; stroke-linecap:round;
+  stroke-dasharray:100; stroke-dashoffset:100;
+}
+
+/* 관리자 모드 배지 줄 */
+.admin-strip{
+  flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:5px 7px;
+  margin:0 0 6px;
+  padding:4px 8px;
+  border-radius:12px;
+  background:var(--rose-soft);
+  border:1.5px dashed var(--rose-line);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif;
+  font-size:12.5px; color:var(--rose-deep);
+  line-height:1.2;
+}
+.admin-strip[hidden]{display:none}
+.admin-tag{font-size:12.5px; font-weight:400; white-space:nowrap}
+.admin-strip-btn{
+  min-height:28px; padding:0 10px;
+  border-radius:999px; border:1.5px solid var(--rose-line);
+  background:var(--paper); color:var(--rose-deep);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:12px;
+  white-space:nowrap;
+}
+.admin-strip-btn:active{transform:translateY(1px)}
+.fs-admin-strip{
+  flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:4px 6px;
+  padding:3px 8px;
+  border-radius:12px;
+  background:var(--rose-soft);
+  border:1.5px dashed var(--rose-line);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif;
+  font-size:12px; color:var(--rose-deep);
+}
+.fs-admin-strip[hidden]{display:none}
+
+/* 관리자 오디오 바 — 지금 보고 있는 쪽의 녹음 편집 */
+.admin-audio-bar{
+  flex:0 0 auto;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:5px 8px;
+  margin:6px 2px 0;
+  padding:6px 8px;
+  border-radius:16px;
+  background:var(--paper);
+  border:1.5px solid var(--rose-line);
+  box-shadow:0 2px 0 var(--ledge);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif;
+  color:var(--ink);
+}
+.admin-audio-bar[hidden]{display:none}
+.admin-audio-bar.in-fs{margin:0; box-shadow:none}
+.aab-title{
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:12.5px; color:var(--rose-deep); white-space:nowrap;
+  max-width:100%; overflow:hidden; text-overflow:ellipsis;
+}
+.aab-seg{
+  display:inline-flex; align-items:center;
+  border:1.5px solid var(--rose-line); border-radius:999px;
+  background:var(--paper-2); overflow:hidden;
+}
+.aab-segbtn{
+  min-height:30px; padding:0 9px; border:0;
+  background:transparent; color:var(--ink-soft);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:12px;
+  white-space:nowrap;
+}
+.aab-segbtn + .aab-segbtn{border-left:1.5px solid var(--rose-line)}
+.aab-segbtn[aria-pressed="true"]{
+  background:linear-gradient(180deg,#f286a5,#e05d83); color:#fff;
+}
+.aab-segbtn:disabled{opacity:.4; cursor:not-allowed}
+@media (prefers-color-scheme: dark){
+  .aab-segbtn[aria-pressed="true"]{color:#2a1220}
+}
+.aab-status{
+  font-size:11.5px; color:var(--ink-soft); white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.aab-status.is-rec{color:#c62828}
+.aab-actions{display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:center}
+.aab-btn{
+  min-height:34px; padding:0 11px;
+  border-radius:999px; border:1.5px solid var(--rose-line);
+  background:var(--paper-2); color:var(--ink);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:12.5px;
+  white-space:nowrap;
+  display:inline-flex; align-items:center; gap:5px;
+  transition:transform .08s, background .15s;
+  font-variant-numeric:tabular-nums;
+}
+.aab-btn:active{transform:translateY(2px)}
+.aab-btn:disabled{opacity:.4; cursor:not-allowed; transform:none}
+.aab-btn.aab-rec{
+  background:linear-gradient(180deg,#f286a5,#e05d83); border-color:#cf4b70; color:#fff;
+  box-shadow:0 2px 0 #c24368;
+}
+.aab-rec-dot{
+  width:8px; height:8px; border-radius:50%; background:#fff; flex:0 0 8px;
+}
+.aab-btn.aab-rec.is-rec{
+  background:linear-gradient(180deg,#e04b4b,#c62828); border-color:#a71d1d; box-shadow:0 2px 0 #8e1515;
+}
+.aab-btn.aab-rec.is-rec .aab-rec-dot{
+  border-radius:2px; animation:aabPulse .9s ease-in-out infinite;
+}
+@keyframes aabPulse{0%,100%{opacity:1} 50%{opacity:.25}}
+.aab-btn.aab-del{color:#a33b4e}
+.aab-btn.aab-del:disabled{color:var(--ink-soft)}
+@media (prefers-color-scheme: dark){
+  .aab-btn.aab-rec{color:#2a1220}
+  .aab-btn.aab-rec .aab-rec-dot{background:#2a1220}
+}
+@media (max-width:400px){
+  .gear-btn{width:31px; height:31px; flex-basis:31px; font-size:15.5px}
+  .topbar{gap:4px}
+  .aab-btn{min-height:32px; padding:0 9px; font-size:12px}
+}
+
+/* 숨김 이야기 — 관리자 모드에서만 흐리게 보이고 열어서 편집할 수 있다 */
+.btab.is-hidden, .bkbtn.is-hidden{
+  opacity:.42; border-style:dashed;
+  text-decoration:line-through;
+}
+
+/* 관리자 패널(드로어) */
+.admin-back{
+  position:fixed; inset:0; z-index:350;
+  background:rgba(60,30,45,.46);
+  -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+}
+.admin-back[hidden]{display:none}
+.admin-drawer{
+  position:fixed; top:0; right:0; bottom:0; z-index:351;
+  width:min(440px, 100vw);
+  display:flex; flex-direction:column;
+  background:var(--paper);
+  border-left:2px solid var(--rose-line);
+  box-shadow:-12px 0 32px rgba(90,40,70,.28);
+  padding:calc(12px + var(--safe-t)) calc(12px + var(--safe-r)) calc(12px + var(--safe-b)) 12px;
+  animation:admSlide .2s ease;
+}
+.admin-drawer[hidden]{display:none}
+@keyframes admSlide{from{transform:translateX(24px); opacity:.4} to{transform:translateX(0); opacity:1}}
+.admin-drawer-head{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:8px;
+  flex:0 0 auto;
+}
+.admin-drawer-head h2{
+  margin:0; font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-weight:400;
+  font-size:21px; color:var(--rose-deep);
+}
+.admin-sub{margin:3px 0 0; font-size:12px; color:var(--ink-soft); word-break:keep-all}
+.admin-x{
+  flex:0 0 auto; width:38px; height:38px; border-radius:50%;
+  border:1.5px solid var(--rose-line); background:var(--paper-2);
+  color:var(--rose-deep); font-size:16px; line-height:1;
+  display:grid; place-items:center;
+}
+.admin-cloud{
+  flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  margin:10px 0 0; padding:8px 10px;
+  border-radius:12px; border:1.5px solid var(--rose-line);
+  background:var(--paper-2);
+  font-size:12px; line-height:1.35; color:var(--ink-soft);
+  word-break:keep-all;
+}
+.admin-cloud.local{
+  background:linear-gradient(180deg,#fff4d8,#fbe8bb);
+  border-color:#e4c073; color:#7a5310;
+}
+@media (prefers-color-scheme: dark){
+  .admin-cloud.local{background:linear-gradient(180deg,#4f3d22,#3d2e19); border-color:#a8894a; color:#ffe2a6}
+}
+.admin-cloud.cloud{background:var(--rose-soft); color:var(--rose-deep)}
+.admin-cloud[hidden]{display:none}
+.admin-logout{
+  flex:0 0 auto; min-height:28px; padding:0 9px;
+  border-radius:999px; border:1.5px solid currentColor;
+  background:transparent; color:inherit; font-size:11.5px; white-space:nowrap;
+}
+.admin-body{
+  flex:1 1 auto; min-height:0; overflow-y:auto;
+  margin-top:8px; padding:0 2px 8px;
+  -webkit-overflow-scrolling:touch;
+}
+.admin-body[hidden]{display:none}
+.admin-note{
+  font-size:12px; line-height:1.45; color:var(--ink-soft);
+  margin:0 2px 8px; word-break:keep-all;
+}
+.admin-list{display:flex; flex-direction:column; gap:6px}
+.adm-row{
+  display:grid;
+  grid-template-columns:26px 22px minmax(0,1fr) auto auto;
+  align-items:center; gap:4px;
+  padding:6px 6px;
+  border-radius:14px;
+  border:1.5px solid var(--rose-line);
+  background:var(--paper-2);
+  transition:opacity .15s, box-shadow .15s;
+}
+.adm-row.is-hidden{opacity:.58; border-style:dashed}
+.adm-row.dragging{
+  opacity:.92; box-shadow:0 8px 20px rgba(120,50,80,.25);
+  border-color:var(--rose); position:relative; z-index:2;
+}
+.adm-handle{
+  width:26px; height:36px; padding:0;
+  border:0; border-radius:8px; background:transparent;
+  color:var(--ink-soft); font-size:15px; line-height:1;
+  display:grid; place-items:center;
+  touch-action:none; cursor:grab; -webkit-user-select:none; user-select:none;
+}
+.adm-handle:active{cursor:grabbing}
+.adm-ico{font-size:18px; line-height:1; text-align:center}
+.adm-info{
+  min-width:0; text-align:left; border:0; background:transparent;
+  padding:2px 4px; border-radius:8px;
+  display:flex; flex-direction:column; gap:1px;
+}
+.adm-info:active{background:var(--rose-soft)}
+.adm-name{
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:14px; color:var(--ink);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  display:flex; align-items:center; gap:4px;
+}
+.adm-hidden-tag{
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:10px;
+  padding:1px 5px; border-radius:999px;
+  background:var(--ink-soft); color:var(--paper); opacity:.85;
+  flex:0 0 auto;
+}
+.adm-meta{
+  font-size:11px; color:var(--ink-soft); white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+  font-variant-numeric:tabular-nums;
+}
+.adm-moves{display:inline-flex; gap:3px}
+.adm-up,.adm-down{
+  width:32px; height:36px; padding:0;
+  border-radius:10px; border:1.5px solid var(--rose-line);
+  background:var(--paper); color:var(--rose-deep);
+  font-size:13px; line-height:1; display:grid; place-items:center;
+}
+.adm-up:disabled,.adm-down:disabled{opacity:.3}
+.adm-up:active,.adm-down:active{transform:translateY(1px)}
+.adm-vis{
+  min-width:48px; height:36px; padding:0 8px;
+  border-radius:999px; border:1.5px solid var(--rose-line);
+  background:var(--paper); color:var(--ink-soft);
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:12px;
+  white-space:nowrap;
+}
+.adm-vis[aria-pressed="true"]{
+  background:linear-gradient(180deg,#f286a5,#e05d83); border-color:#cf4b70; color:#fff;
+}
+@media (prefers-color-scheme: dark){
+  .adm-vis[aria-pressed="true"]{color:#2a1220}
+}
+.admin-foot{
+  margin:10px 2px 0; font-size:11.5px; color:var(--ink-soft);
+  text-align:center; word-break:keep-all; line-height:1.5;
+}
+
+/* 클라우드 로그인 폼 */
+.admin-login{margin-top:6px}
+.admin-login[hidden]{display:none}
+.adm-login-form{display:flex; flex-direction:column; gap:8px}
+.adm-login-form label{font-size:12px; color:var(--ink-soft); display:flex; flex-direction:column; gap:4px}
+.adm-login-form input{
+  width:100%; min-height:42px; padding:0 12px;
+  border-radius:12px; border:1.5px solid var(--rose-line);
+  background:var(--paper-2); color:var(--ink); font:inherit; font-size:14px;
+}
+.adm-login-form input:focus{outline:2px solid var(--rose); outline-offset:1px}
+.adm-login-btn{
+  min-height:44px; border-radius:14px; border:2px solid #cf4b70;
+  background:linear-gradient(180deg,#f286a5,#e05d83); color:#fff;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:15px;
+  box-shadow:0 3px 0 #c24368;
+}
+.adm-login-btn:disabled{opacity:.6}
+@media (prefers-color-scheme: dark){ .adm-login-btn{color:#2a1220} }
+.adm-login-msg{min-height:16px; margin:2px 2px 0; font-size:12px; color:#a33b4e; white-space:pre-line}
+.adm-login-note{
+  margin:0 0 4px; padding:9px 11px; border-radius:12px;
+  background:var(--rose-soft); font-size:12.5px; line-height:1.45; color:var(--rose-deep);
+  word-break:keep-all;
+}
+
+/* 인앱 확인 창 */
+.modal-back{
+  position:fixed; inset:0; z-index:500;
+  background:rgba(60,30,45,.48);
+  -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+  animation:sleepFadeIn .15s ease;
+}
+.modal-back[hidden]{display:none}
+.modal{
+  position:fixed; left:50%; top:50%; z-index:501;
+  transform:translate(-50%,-50%);
+  width:min(330px, calc(100vw - 28px));
+  padding:18px 16px 14px;
+  border-radius:24px;
+  background:var(--paper);
+  border:2px solid var(--rose-line);
+  box-shadow:0 20px 44px rgba(90,40,70,.34), 0 2px 0 #fff inset;
+  text-align:center;
+  animation:sleepPop .2s cubic-bezier(.2,1.2,.4,1);
+}
+.modal[hidden]{display:none}
+.modal h2{
+  margin:0 0 6px; font-family:Jua,"Apple SD Gothic Neo",sans-serif;
+  font-weight:400; font-size:20px; color:var(--rose-deep); word-break:keep-all;
+}
+.modal p{
+  margin:0 0 14px; font-size:13.5px; line-height:1.55; color:var(--ink-soft);
+  word-break:keep-all;
+}
+.modal-btns{display:flex; gap:8px}
+.modal-btns button{
+  flex:1 1 0; min-height:44px; border-radius:14px;
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-size:15px;
+  border:2px solid var(--rose-line); background:var(--paper-2); color:var(--ink-soft);
+}
+.modal-btns button:active{transform:translateY(2px)}
+.modal-btns #modalOk{
+  border-color:#cf4b70; background:linear-gradient(180deg,#f286a5,#e05d83); color:#fff;
+  box-shadow:0 3px 0 #c24368;
+}
+.modal-btns #modalOk.danger{
+  background:linear-gradient(180deg,#e04b4b,#c62828); border-color:#a71d1d; box-shadow:0 3px 0 #8e1515;
+}
+@media (prefers-color-scheme: dark){ .modal-btns #modalOk{color:#2a1220} }
+
+/* 전체화면 관리자 ⚙️ */
+.fs-btn.fs-gear{
+  position:relative;
+  width:34px; height:34px; border:0; background:transparent; box-shadow:none;
+  color:var(--ink-soft); opacity:.5; font-size:16px;
+  touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+.fs-btn.fs-gear.is-admin{opacity:1; color:var(--rose-deep)}
+.fs-btn.fs-gear:active{transform:scale(.94); box-shadow:none}
+
+/* 토스트는 전체화면·패널·확인창 위에 뜬다 */
+.toast{z-index:600; max-width:calc(100vw - 24px); white-space:normal; text-align:center}
+
 </style>
 </head>
 <body>
@@ -988,7 +1383,17 @@ body.fs-lock{overflow:hidden}
       <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6.2a8.3 8.3 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </button>
+    <button type="button" class="gear-btn" id="btnAdmin" aria-label="관리자 모드 (2초간 길게 누르기)" title="관리자 모드">
+      <span aria-hidden="true">⚙️</span>
+      <svg class="hold-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="100"></circle></svg>
+    </button>
   </header>
+
+  <div class="admin-strip" id="adminStrip" hidden>
+    <span class="admin-tag">🔧 관리자 모드</span>
+    <button type="button" class="admin-strip-btn" id="btnAdminPanel">관리 패널</button>
+    <button type="button" class="admin-strip-btn" id="btnAdminExit">나가기</button>
+  </div>
 
   <main class="stage-wrap">
     <article class="book" id="book">
@@ -1021,6 +1426,22 @@ body.fs-lock{overflow:hidden}
     </article>
   </main>
 
+  <div class="admin-audio-bar" id="adminAudioBar" hidden role="group" aria-label="관리자 녹음 편집">
+    <span class="aab-title">🎙 <span id="aabPageLabel">1쪽</span> 녹음</span>
+    <div class="aab-seg" role="group" aria-label="이 쪽 목소리 선택">
+      <button type="button" class="aab-segbtn" id="aabModeOrig" aria-pressed="true">원본(AI)</button>
+      <button type="button" class="aab-segbtn" id="aabModeRec" aria-pressed="false" disabled>녹음본</button>
+    </div>
+    <span class="aab-status" id="aabStatus">녹음 없음</span>
+    <div class="aab-actions">
+      <button type="button" class="aab-btn aab-rec" id="aabRec" aria-label="녹음 시작"><span class="aab-rec-dot" aria-hidden="true"></span><span id="aabRecLabel">녹음</span></button>
+      <button type="button" class="aab-btn" id="aabUpload" aria-label="오디오 파일 올리기">⬆ 파일</button>
+      <button type="button" class="aab-btn" id="aabPlay" aria-label="녹음 미리듣기" disabled>▶ 듣기</button>
+      <button type="button" class="aab-btn aab-del" id="aabDel" aria-label="녹음 삭제" disabled>삭제</button>
+      <input type="file" id="aabFile" accept="audio/*" hidden>
+    </div>
+  </div>
+
   <nav class="navbar" aria-label="쪽 넘기기">
     <button type="button" class="nav prev" id="btnPrev">◀ 이전</button>
     <button type="button" class="nav next" id="btnNext">다음 ▶</button>
@@ -1043,8 +1464,17 @@ body.fs-lock{overflow:hidden}
           <span class="sl-ico" aria-hidden="true">🌙</span><span class="sl-txt" id="fsSleepTxt">취침</span>
         </button>
         <span class="fs-pager" id="fsPager">1 / 12</span>
+        <button type="button" class="fs-btn fs-gear" id="fsAdmin" aria-label="관리자 모드 (2초간 길게 누르기)" title="관리자 모드">
+          <span aria-hidden="true">⚙️</span>
+          <svg class="hold-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="100"></circle></svg>
+        </button>
         <button type="button" class="fs-btn" id="fsClose" aria-label="전체화면 닫기">✕</button>
       </div>
+    </div>
+    <div class="fs-admin-strip" id="fsAdminStrip" hidden>
+      <span class="admin-tag">🔧 관리자 모드</span>
+      <button type="button" class="admin-strip-btn" id="fsAdminPanel">관리 패널</button>
+      <button type="button" class="admin-strip-btn" id="fsAdminExit">나가기</button>
     </div>
     <div class="fs-view">
       <article class="fs-book" id="fsBook">
@@ -1088,6 +1518,46 @@ body.fs-lock{overflow:hidden}
   <button type="button" class="sleep-close" id="sleepClose">닫기</button>
 </div>
 
+<div class="admin-back" id="adminBack" hidden></div>
+<aside class="admin-drawer" id="adminDrawer" role="dialog" aria-modal="true" aria-labelledby="adminTitle" hidden>
+  <div class="admin-drawer-head">
+    <div>
+      <h2 id="adminTitle">관리자 패널</h2>
+      <p class="admin-sub">이야기 순서·공개 설정과 쪽별 녹음 관리</p>
+    </div>
+    <button type="button" class="admin-x" id="adminClose" aria-label="패널 닫기">✕</button>
+  </div>
+  <div class="admin-cloud" id="adminCloudBadge">
+    <span id="adminCloudText"></span>
+    <button type="button" class="admin-logout" id="adminLogout" hidden>로그아웃</button>
+  </div>
+  <div class="admin-login" id="adminLogin" hidden>
+    <form class="adm-login-form" id="adminLoginForm">
+      <p class="adm-login-note">이메일 로그인 후 순서·공개 변경과 녹음 업로드가 가족 모두에게 저장됩니다.</p>
+      <label>이메일<input type="email" id="adminEmail" autocomplete="username" inputmode="email" placeholder="관리자 이메일"></label>
+      <label>비밀번호<input type="password" id="adminPassword" autocomplete="current-password" placeholder="비밀번호"></label>
+      <button type="submit" class="adm-login-btn" id="adminLoginBtn">로그인</button>
+      <p class="adm-login-msg" id="adminLoginMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="admin-body" id="adminBody">
+    <p class="admin-note">▲▼ 버튼이나 ☰ 손잡이를 끌어 순서를 바꾸고, 공개/숨김을 고르세요. 바꾸면 바로 저장돼요.</p>
+    <div class="admin-list" id="adminList"></div>
+    <p class="admin-foot" id="adminFoot"></p>
+  </div>
+</aside>
+
+<div class="modal-back" id="modalBack" hidden></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <h2 id="modalTitle"></h2>
+  <p id="modalMsg"></p>
+  <div class="modal-btns">
+    <button type="button" id="modalCancel">취소</button>
+    <button type="button" id="modalOk">확인</button>
+  </div>
+</div>
+
+<script src="supabase-config.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1638,14 +2108,14 @@ var GOAT_PAGES = [
 ];
 
 var BOOKS = {
-  snow:       { label:'백설공주', icon:'🍎', pages:SNOW_PAGES },
-  rapunzel:   { label:'라푼젤',   icon:'🏰', pages:RAP_PAGES },
-  cinderella: { label:'신데렐라', icon:'👠', pages:CIN_PAGES },
-  sleeping:   { label:'잠자는 하리 공주', icon:'🌹', pages:SB_PAGES },
-  fart:       { label:'하리 방귀 대결', icon:'💨', pages:FART_PAGES },
-  mermaid:    { label:'하리 인어공주', icon:'🧜‍♀️', pages:MERMAID_PAGES },
-  pigs:       { label:'아기돼지 삼형제', icon:'🐷', pages:PIGS_PAGES },
-  goat:       { label:'아기염소', icon:'🐐', pages:GOAT_PAGES }
+  snow:       { label:'백설공주', tab:'백설공주', icon:'🍎', pages:SNOW_PAGES },
+  rapunzel:   { label:'라푼젤', tab:'라푼젤', icon:'🏰', pages:RAP_PAGES },
+  cinderella: { label:'신데렐라', tab:'신데렐라', icon:'👠', pages:CIN_PAGES },
+  sleeping:   { label:'잠자는 하리 공주', tab:'잠자는 공주', icon:'🌹', pages:SB_PAGES },
+  fart:       { label:'하리 방귀 대결', tab:'방귀 대결', icon:'💨', pages:FART_PAGES },
+  mermaid:    { label:'하리 인어공주', tab:'인어공주', icon:'🧜‍♀️', pages:MERMAID_PAGES },
+  pigs:       { label:'아기돼지 삼형제', tab:'아기돼지 삼형제', icon:'🐷', pages:PIGS_PAGES },
+  goat:       { label:'아기염소', tab:'아기염소', icon:'🐐', pages:GOAT_PAGES }
 };
 var LAST = SNOW_PAGES.length - 1;
 function curPages(){ return BOOKS[bookId].pages; }
@@ -1660,6 +2130,9 @@ voiceEl.preload = 'auto';
 var voiceKey = null; // 어떤 책의 몇 쪽 소리인지 — 책을 바꾸면 새 낭송을 불러온다
 var voiceSrc = '';   // 지금 voiceEl 에 얹힌 오디오 파일 경로
 var preloaded = {};
+var audioMeta = {};      // 'book:page' -> { mime, durationMs, mode:'original'|'recording', src }
+var fallbackTried = {};  // 녹음본 재생 오류 시 같은 쪽에서 원본으로 한 번만 되돌리기
+var voiceKind = 'original'; // 지금 voiceEl 에 얹힌 소리 종류 — 'original' | 'recording'
 /* 편마다 낭송 12쪽을 한 파일(audio/*_all.mp3)로 이어 붙이고, 쪽마다 시작(vs)·끝(ve) 초를 둔다.
    재생을 시작할 때 vs 로 옮기고, ve 에 닿으면 멈춘 뒤 기존 '낭송 끝' 흐름(onVoiceEnded)을 그대로 탄다. */
 var SPRITE_TICK = 40;   // ms — 쪽 끝을 살피는 간격
@@ -1685,7 +2158,8 @@ function preloadBook(id){
 
 var AUTO_DELAY = 1000;       // 한 쪽 낭송이 끝나고 다음 쪽으로 넘어가기까지 쉬는 시간(1초)
 var NEXT_BOOK_DELAY = 3000;  // 12쪽(마지막 쪽) 낭송이 끝나고 다음 동화 표지로 넘어가기까지(3초)
-var BOOK_ORDER = ['snow','rapunzel','cinderella','sleeping','fart','mermaid','pigs','goat'];  // 모든 동화 id — 다음 동화는 이 목록에서 셔플 백으로 무작위로 고른다
+var DEFAULT_ORDER = ['snow','rapunzel','cinderella','sleeping','fart','mermaid','pigs','goat'];  // 기본 동화 순서 — 관리자 패널에서 바꾸면 settings.order 를 따른다
+var settings = normalizeSettings(null); // { order:[8편], visible:{id:bool} } — initAdmin()에서 로컬/클라우드 값으로 채운다
 var autoReading = false; // 이야기 쪽을 넘기면 이어 읽기가 끝쪽까지 이어지는 중인지
 var autoTimer = null;    // 1초 뒤 다음 쪽(또는 3초 뒤 다음 동화)으로 넘어가는 예약
 var bookBag = [];        // 셔플 백 — 이번 바퀴에 아직 나오지 않은 다음 동화 id들(비면 방금 들은 동화만 빼고 다시 섞어 채운다)
@@ -1740,19 +2214,19 @@ function shuffleBookIds(arr){
    - 남은 후보가 없으면 방금 들은 동화만 빼고 나머지를 섞어 채운다 → 8편이 한 바퀴에 한 번씩 고루 나온다.
    - 동화가 1편뿐이면 그 1편을 그대로 돌려준다(예외 없이). */
 function pickNextBook(){
-  bookBag = bookBag.filter(function(id){ return id !== bookId && BOOKS[id]; });
+  bookBag = bookBag.filter(function(id){ return id !== bookId && BOOKS[id] && isPublicBook(id); });
   if(!bookBag.length){
-    var pool = BOOK_ORDER.filter(function(id){ return id !== bookId && BOOKS[id]; });
-    if(!pool.length) pool = BOOK_ORDER.filter(function(id){ return !!BOOKS[id]; });
+    var pool = publicBookIds().filter(function(id){ return id !== bookId; });
+    if(!pool.length) pool = publicBookIds();
     if(!pool.length) return bookId;
     bookBag = shuffleBookIds(pool);
   }
   return bookBag.pop();
 }
 /* 12쪽에 닿았을 때 미리 불러오기와 실제 전환이 같은 동화를 쓰도록 골라 둔 값을 재사용한다.
-   사용자가 그 동화로 직접 바꿨거나 값이 없으면 새로 뽑는다. */
+   사용자가 그 동화로 직접 바꿨거나 값이 없거나 공개가 아니게 바뀌었으면 새로 뽑는다. */
 function peekNextBook(){
-  if(!nextBookPick || nextBookPick === bookId || !BOOKS[nextBookPick]) nextBookPick = pickNextBook();
+  if(!nextBookPick || nextBookPick === bookId || !BOOKS[nextBookPick] || !isPublicBook(nextBookPick)) nextBookPick = pickNextBook();
   return nextBookPick;
 }
 function nextBookId(){
@@ -1780,6 +2254,14 @@ function advanceToNextBook(){
 }
 function onVoiceError(){
   try{ if(voiceEl.error && voiceEl.error.code === 1) return; }catch(e){} // 중간에 끊은 로딩은 오류가 아니다
+  var key = bookId + ':' + page;
+  if(voiceKind === 'recording' && !fallbackTried[key]){
+    fallbackTried[key] = true;
+    showToast('녹음본을 재생하지 못해 원본으로 들려줄게요');
+    voiceKey = null;
+    playVoice();
+    return;
+  }
   if(autoReading){
     autoReading = false;
     clearAutoTimer();
@@ -1788,15 +2270,18 @@ function onVoiceError(){
 function playVoice(){
   if(!soundOn) return;
   var p = curPage();
-  if(!p || !p.voice) return;
+  if(!p) return;
+  var key = bookId + ':' + page;
+  var s = voiceSource(p);
+  if(!s.src) return;
   try{
-    var key = bookId + ':' + page;
-    var start = (typeof p.vs === 'number') ? p.vs : 0;
-    if(voiceSrc !== p.voice){
-      voiceEl.src = p.voice;
-      voiceSrc = p.voice;
+    if(voiceSrc !== s.src){
+      voiceEl.src = s.src;
+      voiceSrc = s.src;
     }
     voiceKey = key;
+    voiceKind = s.kind;
+    var start = s.kind === 'recording' ? 0 : s.vs;
     // 어느 쪽으로 오든 그 쪽 낭송의 시작 지점(vs)으로 옮겨 처음부터 다시 시작한다
     try{ voiceEl.currentTime = start; voiceEl.volume = 1; }catch(e){}
     voiceEl.onended = onVoiceEnded;
@@ -1805,17 +2290,27 @@ function playVoice(){
     // 준비가 끝나는 순간 한 번 더 그 쪽 시작 지점으로 옮긴다.
     voiceEl.onloadedmetadata = function(){
       voiceEl.onloadedmetadata = null;
-      try{ if(Math.abs(voiceEl.currentTime - start) > 0.05) voiceEl.currentTime = start; }catch(e){}
+      try{
+        if(s.kind !== 'recording' && Math.abs(voiceEl.currentTime - start) > 0.05) voiceEl.currentTime = start;
+      }catch(e){}
     };
     clearSpriteTimer();
     var r = voiceEl.play();
     if(r && r.then){
       r.catch(function(err){
         if(err && err.name === 'AbortError') return;
+        if(s.kind === 'recording' && !fallbackTried[key]){
+          fallbackTried[key] = true;
+          voiceKey = null;
+          playVoice();
+          return;
+        }
         if(autoReading){ autoReading = false; clearAutoTimer(); }
       });
     }
-    spriteTimer = setInterval(spriteTick, SPRITE_TICK);
+    // 녹음본은 쪽별 파일 하나를 끝까지 재생(onended → onVoiceEnded)하고,
+    // 원본(AI)은 편별 스프라이트 파일에서 ve 에 닿으면 멈춘다.
+    if(s.kind !== 'recording') spriteTimer = setInterval(spriteTick, SPRITE_TICK);
   }catch(e){}
 }
 function countLastRead(){
@@ -1867,8 +2362,6 @@ var book = $('book'), art = $('art'), artImg = $('artImg'), pageNum = $('pageNum
     btnFirst = $('btnFirst'),
     bookTabs = $('bookTabs'),
     bookPicker = $('bookPicker'),
-    bkbtns = Array.prototype.slice.call(document.querySelectorAll('.bkbtn')),
-    btabs = Array.prototype.slice.call(document.querySelectorAll('.btab')),
     btnFs = $('btnFs'), fs = $('fs'), fsStage = $('fsStage'), fsImg = $('fsImg'),
     fsBook = $('fsBook'), fsDots = $('fsDots'), fsPageNum = $('fsPageNum'),
     fsCap = $('fsCap'), fsTitle = $('fsTitle'), fsPager = $('fsPager'),
@@ -1894,6 +2387,7 @@ function showToast(msg){
    그리기
    ============================================================ */
 function render(){
+  var isEmpty = !adminMode && publicBookIds().length === 0;
   var p = curPage();
   artImg.src = p.img;
   artImg.alt = p.alt;
@@ -1941,14 +2435,36 @@ function render(){
   prepareVoice();
   updateSoundBtn();
   updateBookUi();
+  if(isEmpty){
+    book.classList.add('is-empty');
+    titleEl.textContent = '공개된 동화가 아직 없어요';
+    titleEl.hidden = false;
+    bodyEl.textContent = '관리자 모드에서 동화를 공개로 바꾸면 다시 볼 수 있어요.';
+    theend.hidden = true;
+    btnPrev.hidden = true; btnNext.hidden = true; btnSkip.hidden = true;
+  } else {
+    book.classList.remove('is-empty');
+  }
   renderFs();
+  updateAdminAudioBar();
 }
-/* 화면에 있는 쪽의 낭송 파일을 미리 voiceEl 에 얹어 둔다 — 재생은 하지 않는다. */
+/* 화면에 있는 쪽의 낭송 파일을 미리 voiceEl 에 얹어 둔다 — 재생은 하지 않는다.
+   녹음본이 있고 '녹음본'이 선택된 쪽은 AI 스프라이트 대신 녹음본을 얹는다. */
+function voiceSource(p){
+  var key = bookId + ':' + page;
+  var m = audioMeta[key];
+  if(m && m.src && m.mode === 'recording' && !fallbackTried[key]){
+    return { kind: 'recording', src: m.src, vs: 0, ve: null };
+  }
+  return { kind: 'original', src: p.voice, vs: (typeof p.vs === 'number' ? p.vs : 0), ve: p.ve };
+}
 function prepareVoice(){
   var p = curPage();
-  if(!p || !p.voice) return;
-  if(voiceSrc !== p.voice){
-    try{ voiceEl.src = p.voice; voiceSrc = p.voice; }catch(e){}
+  if(!p) return;
+  var s = voiceSource(p);
+  if(!s.src) return;
+  if(voiceSrc !== s.src){
+    try{ voiceEl.src = s.src; voiceSrc = s.src; }catch(e){}
   }
 }
 
@@ -1960,16 +2476,24 @@ function applyHalf(el, p){
   el.classList.toggle('half-right', h === 1);
 }
 
-/* 동화책 고르기 — 표지와 윗줄 탭에 지금 책을 표시한다 */
+/* 동화책 고르기 — 표지와 윗줄 탭에 지금 책을 표시한다 (관리자 모드면 숨김 동화도 흐리게 보인다) */
 function updateBookUi(){
-  bookPicker.hidden = page !== 0;
+  var isEmpty = !adminMode && publicBookIds().length === 0;
+  bookPicker.hidden = page !== 0 || isEmpty;
   /* 표지(1쪽)에서는 카드 안 버튼만 보이게 윗줄 탭은 숨긴다 */
-  bookTabs.hidden = page === 0;
-  for(var i=0;i<bkbtns.length;i++){
-    bkbtns[i].setAttribute('aria-pressed', bkbtns[i].getAttribute('data-book') === bookId ? 'true' : 'false');
-  }
-  for(var j=0;j<btabs.length;j++){
-    btabs[j].setAttribute('aria-pressed', btabs[j].getAttribute('data-book') === bookId ? 'true' : 'false');
+  bookTabs.hidden = page === 0 || isEmpty;
+  var items = document.querySelectorAll('#bookPicker .bkbtn, #bookTabs .btab');
+  for(var i = 0; i < items.length; i++){
+    var el = items[i];
+    var id = el.getAttribute('data-book');
+    var hid = !isPublicBook(id);
+    var isTab = el.classList.contains('btab');
+    var base = el.getAttribute('data-base-label');
+    if(!base){ base = el.textContent; el.setAttribute('data-base-label', base); }
+    el.setAttribute('aria-pressed', id === bookId ? 'true' : 'false');
+    el.classList.toggle('is-hidden', hid);
+    el.textContent = (!isTab && hid) ? (base + ' · 숨김') : base;
+    el.setAttribute('aria-label', base + (hid ? ' (숨김 — 관리자 모드에서만 보여요)' : ''));
   }
 }
 
@@ -1979,6 +2503,7 @@ function updateBookUi(){
 function setBook(id, opts){
   opts = opts || {};
   if(!BOOKS[id] || id === bookId) return;
+  if(!adminMode && !isPublicBook(id)) return;
   clearAutoTimer();
   stopVoice();
   autoReading = false;
@@ -2056,6 +2581,7 @@ function openFs(){
   setFsRot(false);
   fs.hidden = false;
   document.body.classList.add('fs-lock');
+  if(adminMode) moveAdminBarToFs(true);
   renderFs();
   try{ fsClose.focus(); }catch(e){}
 }
@@ -2065,6 +2591,7 @@ function closeFs(){
   fsOpen = false;
   fs.hidden = true;
   document.body.classList.remove('fs-lock');
+  if(adminMode) moveAdminBarToFs(false);
   try{ btnFs.focus(); }catch(e){}
   exitBrowserFullscreen(); // 브라우저 전체화면 중이면 함께 빠져나온다
 }
@@ -2150,6 +2677,9 @@ function sleepWatchTick(){
     /* 이번 동화 12쪽 낭송의 마지막 2초 동안 볼륨을 1 → 0 으로 잦아들인다 */
     if(page >= LAST){
       var cp = curPage(), d = (cp && typeof cp.ve === 'number') ? cp.ve : 0, t = 0;
+      if(voiceKind === 'recording'){
+        try{ if(isFinite(voiceEl.duration) && voiceEl.duration > 0) d = voiceEl.duration; }catch(e){}
+      }
       try{ t = voiceEl.currentTime; }catch(e){}
       if(d && isFinite(d) && !isNaN(d)){
         var remS = d - t;
@@ -2297,17 +2827,15 @@ window.addEventListener('resize', function(){
 });
 updateFsRotUi();
 
-// 동화책 고르기 버튼들 (표지 · 윗줄 탭)
-for(var bi=0; bi<bkbtns.length; bi++){
-  bkbtns[bi].addEventListener('click', function(){
-    setBook(this.getAttribute('data-book'));
-  });
-}
-for(var ti=0; ti<btabs.length; ti++){
-  btabs[ti].addEventListener('click', function(){
-    setBook(this.getAttribute('data-book'));
-  });
-}
+// 동화책 고르기 버튼들 (표지 · 윗줄 탭) — 관리자 패널에서 순서/공개가 바뀌면 다시 그리므로 위임으로 받는다
+bookTabs.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.btab') : null;
+  if(b) setBook(b.getAttribute('data-book'));
+});
+bookPicker.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.bkbtn') : null;
+  if(b) setBook(b.getAttribute('data-book'));
+});
 
 /* ============================================================
    버튼들
@@ -2355,6 +2883,14 @@ for(var si = 0; si < sleepOptBtns.length; si++){
 
 /* 키보드 좌우 화살표 */
 document.addEventListener('keydown', function(e){
+  if(confirmOpen()){
+    if(e.key === 'Escape') closeConfirm(false);
+    return;
+  }
+  if(adminPanelOpen){
+    if(e.key === 'Escape') closeAdminPanel();
+    return;
+  }
   if(sleepSheetOpen){
     if(e.key === 'Escape') closeSleepSheet();
     return;
@@ -2365,8 +2901,1263 @@ document.addEventListener('keydown', function(e){
 });
 
 /* ============================================================
+   관리자 모드 · 쪽별 녹음 · 가족 공유 저장소 (GitHub Pages 전용 1단계)
+   ------------------------------------------------------------
+   · 진입: ⚙️ (상단 오른쪽) 2초 길게 누르기 → 인앱 확인
+   · 순서·공개: settings { order:[8편], visible:{id:bool} }
+       로컬 모드  → localStorage(hari_princess_admin_settings_v1)
+       클라우드   → Supabase REST public.book_settings
+   · 쪽 녹음: audioMeta['book:page'] = { mime, durationMs, mode, src, ... }
+       로컬 모드  → localStorage(메타) + IndexedDB(오디오 Blob)
+       클라우드   → Supabase Storage(story-recordings) + public.page_audio
+   · supabase-config.js 의 url/anonKey 가 비어 있으면 자동으로 로컬 모드
+   ============================================================ */
+var btnAdmin = $('btnAdmin'), fsAdmin = $('fsAdmin');
+var appEl = document.querySelector('.app');
+var adminEls = {
+  strip:$('adminStrip'), stripPanel:$('btnAdminPanel'), stripExit:$('btnAdminExit'),
+  fsStrip:$('fsAdminStrip'), fsPanel:$('fsAdminPanel'), fsExit:$('fsAdminExit'),
+  back:$('adminBack'), drawer:$('adminDrawer'), close:$('adminClose'),
+  cloudBadge:$('adminCloudBadge'), cloudText:$('adminCloudText'), logout:$('adminLogout'),
+  login:$('adminLogin'), loginForm:$('adminLoginForm'), loginBtn:$('adminLoginBtn'),
+  email:$('adminEmail'), password:$('adminPassword'), loginMsg:$('adminLoginMsg'),
+  body:$('adminBody'), list:$('adminList'), foot:$('adminFoot'),
+  audioBar:$('adminAudioBar'), pageLabel:$('aabPageLabel'), status:$('aabStatus'),
+  modeOrig:$('aabModeOrig'), modeRec:$('aabModeRec'),
+  recBtn:$('aabRec'), recLabel:$('aabRecLabel'), uploadBtn:$('aabUpload'),
+  playBtn:$('aabPlay'), delBtn:$('aabDel'), fileInput:$('aabFile'),
+  modalBack:$('modalBack'), modal:$('modal'), modalTitle:$('modalTitle'), modalMsg:$('modalMsg'),
+  modalOk:$('modalOk'), modalCancel:$('modalCancel'),
+  navbar:document.querySelector('.navbar')
+};
+
+var adminMode = false;
+var adminPanelOpen = false;
+var lastBarKey = '';
+
+/* ---------- 설정 도우미 ---------- */
+function normalizeSettings(s){
+  var order = [];
+  if(s && Object.prototype.toString.call(s.order) === '[object Array]'){
+    s.order.forEach(function(id){ if(BOOKS[id] && order.indexOf(id) === -1) order.push(id); });
+  }
+  DEFAULT_ORDER.forEach(function(id){ if(order.indexOf(id) === -1) order.push(id); });
+  var visible = {};
+  DEFAULT_ORDER.forEach(function(id){ visible[id] = true; });
+  if(s && s.visible){
+    DEFAULT_ORDER.forEach(function(id){ if(typeof s.visible[id] === 'boolean') visible[id] = s.visible[id]; });
+  }
+  return { order:order, visible:visible };
+}
+function orderedBookIds(){ return settings.order.slice(); }
+function isPublicBook(id){ return settings.visible[id] !== false; }
+function publicBookIds(){ return settings.order.filter(isPublicBook); }
+function countRecorded(bookId){
+  var n = 0;
+  for(var i = 0; i < 12; i++){
+    var m = audioMeta[bookId + ':' + i];
+    if(m && m.src) n++;
+  }
+  return n;
+}
+
+/* ---------- 인앱 확인 창 (confirm() 금지) ---------- */
+var confirmResolve = null;
+function confirmOpen(){ return !!confirmResolve; }
+function openConfirm(opts){
+  opts = opts || {};
+  return new Promise(function(resolve){
+    confirmResolve = resolve;
+    adminEls.modalTitle.textContent = opts.title || '확인';
+    adminEls.modalMsg.textContent = opts.message || '';
+    adminEls.modalOk.textContent = opts.ok || '확인';
+    adminEls.modalCancel.textContent = opts.cancel || '취소';
+    adminEls.modalOk.classList.toggle('danger', !!opts.danger);
+    adminEls.modalBack.hidden = false;
+    adminEls.modal.hidden = false;
+    try{ adminEls.modalOk.focus(); }catch(e){}
+  });
+}
+function closeConfirm(val){
+  if(!confirmResolve) return;
+  var r = confirmResolve; confirmResolve = null;
+  adminEls.modalBack.hidden = true;
+  adminEls.modal.hidden = true;
+  r(!!val);
+}
+adminEls.modalOk.addEventListener('click', function(){ closeConfirm(true); });
+adminEls.modalCancel.addEventListener('click', function(){ closeConfirm(false); });
+
+/* ---------- ⚙️ 2초 길게 누르기 ---------- */
+var HOLD_MS = 2000;
+function setHoldRing(btn, p){
+  var c = btn.querySelector('.hold-ring circle');
+  if(c){ p = Math.max(0, Math.min(1, p)); c.style.strokeDashoffset = String(100 * (1 - p)); }
+}
+function bindAdminGear(btn){
+  var holding = false, fired = false, startAt = 0, timer = null, raf = null, lastCancelAt = 0;
+  function stopAnim(){
+    if(timer){ clearTimeout(timer); timer = null; }
+    if(raf){ cancelAnimationFrame(raf); raf = null; }
+  }
+  function tick(){
+    if(!holding) return;
+    var p = (Date.now() - startAt) / HOLD_MS;
+    setHoldRing(btn, p);
+    if(p >= 1){ complete(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function complete(){
+    if(!holding) return;
+    holding = false; fired = true;
+    stopAnim();
+    btn.classList.remove('holding');
+    setHoldRing(btn, 0);
+    openConfirm({
+      title: '관리자 모드로 전환할까요?',
+      message: '이야기 순서·공개 설정과 쪽별 녹음을 편집할 수 있어요. 끝나면 상단의 “나가기”를 눌러 주세요.',
+      ok: '관리자 모드로 전환',
+      cancel: '취소'
+    }).then(function(ok){ if(ok) enterAdminMode(); });
+  }
+  function cancelHint(){
+    if(!holding) return;
+    holding = false;
+    stopAnim();
+    btn.classList.remove('holding');
+    setHoldRing(btn, 0);
+    lastCancelAt = Date.now();
+    showToast('2초간 길게 누르면 관리자 모드가 열려요');
+  }
+  btn.addEventListener('pointerdown', function(e){
+    if(adminMode) return;
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    stopAnim();
+    try{ btn.setPointerCapture(e.pointerId); }catch(err){}
+    holding = true; fired = false; startAt = Date.now();
+    btn.classList.add('holding');
+    setHoldRing(btn, 0);
+    timer = setTimeout(complete, HOLD_MS);
+    raf = requestAnimationFrame(tick);
+  });
+  btn.addEventListener('pointerup', function(){ if(holding) cancelHint(); });
+  btn.addEventListener('pointercancel', function(){
+    if(holding){ holding = false; stopAnim(); btn.classList.remove('holding'); setHoldRing(btn, 0); }
+  });
+  btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  btn.addEventListener('click', function(){
+    if(adminMode){ openAdminPanel(); return; }
+    if(fired){ fired = false; return; }
+    if(Date.now() - lastCancelAt < 600) return;
+    showToast('2초간 길게 누르면 관리자 모드가 열려요');
+  });
+}
+bindAdminGear(btnAdmin);
+bindAdminGear(fsAdmin);
+
+/* ---------- 관리자 모드 켜기 / 끄기 ---------- */
+function updateAdminButtons(){
+  btnAdmin.classList.toggle('is-admin', adminMode);
+  fsAdmin.classList.toggle('is-admin', adminMode);
+  btnAdmin.setAttribute('aria-label', adminMode ? '관리자 패널 열기' : '관리자 모드 (2초간 길게 누르기)');
+  fsAdmin.setAttribute('aria-label', adminMode ? '관리자 패널 열기' : '관리자 모드 (2초간 길게 누르기)');
+  adminEls.strip.hidden = !adminMode;
+  adminEls.fsStrip.hidden = !adminMode;
+  adminEls.audioBar.hidden = !adminMode;
+  document.body.classList.toggle('admin-mode', adminMode);
+}
+function enterAdminMode(){
+  adminMode = true;
+  updateAdminButtons();
+  if(fsOpen) moveAdminBarToFs(true);
+  buildBookMenus();
+  render();
+  showToast('관리자 모드로 들어왔어요 🔧');
+}
+function exitAdminMode(){
+  if(recState) cancelRecording();
+  stopPreview();
+  closeAdminPanel();
+  adminMode = false;
+  bookBag = []; nextBookPick = null;
+  moveAdminBarToFs(false);
+  updateAdminButtons();
+  ensureVisibleBook();
+  buildBookMenus();
+  render();
+  showToast('관리자 모드를 나왔어요');
+}
+function moveAdminBarToFs(inFs){
+  if(!adminEls.audioBar) return;
+  if(inFs){
+    if(adminEls.audioBar.parentNode !== fsStage) fsStage.appendChild(adminEls.audioBar);
+    adminEls.audioBar.classList.add('in-fs');
+  } else {
+    if(adminEls.audioBar.parentNode !== appEl) appEl.insertBefore(adminEls.audioBar, adminEls.navbar);
+    adminEls.audioBar.classList.remove('in-fs');
+  }
+}
+function ensureVisibleBook(){
+  if(adminMode) return;
+  var pub = publicBookIds();
+  if(!pub.length) return;
+  if(pub.indexOf(bookId) === -1){
+    clearAutoTimer(); stopVoice(); autoReading = false;
+    bookId = pub[0];
+    store.set('hari_princess_book', bookId);
+    page = 0;
+    store.set('hari_princess_page', page);
+    countedAtLast = (page === LAST);
+    voiceKey = null; voiceSrc = '';
+  }
+}
+
+/* ---------- 동화책 고르기 버튼(표지·윗줄 탭)을 설정 순서로 다시 그린다 ---------- */
+function buildBookMenus(){
+  var ids = orderedBookIds().filter(function(id){ return adminMode || isPublicBook(id); });
+  var i, id, b, btn;
+  bookTabs.textContent = '';
+  bookPicker.textContent = '';
+  for(i = 0; i < ids.length; i++){
+    id = ids[i]; b = BOOKS[id];
+    btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btab';
+    btn.setAttribute('data-book', id);
+    btn.setAttribute('aria-pressed', id === bookId ? 'true' : 'false');
+    btn.textContent = b.icon + ' ' + (b.tab || b.label);
+    bookTabs.appendChild(btn);
+  }
+  for(i = 0; i < ids.length; i++){
+    id = ids[i]; b = BOOKS[id];
+    btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'bkbtn';
+    btn.setAttribute('data-book', id);
+    btn.setAttribute('aria-pressed', id === bookId ? 'true' : 'false');
+    btn.textContent = b.icon + ' ' + b.label;
+    bookPicker.appendChild(btn);
+  }
+  updateBookUi();
+}
+
+/* ---------- 설정 저장(순서·공개) ---------- */
+function applySettingsUi(){
+  if(!adminMode) ensureVisibleBook();
+  buildBookMenus();
+  if(adminPanelOpen) renderAdminList();
+  render();
+  updateAdminAudioBar();
+}
+function commitSettings(next, toastMsg){
+  var prev = { order: settings.order.slice(), visible: JSON.parse(JSON.stringify(settings.visible)) };
+  settings = normalizeSettings(next);
+  bookBag = []; nextBookPick = null;
+  applySettingsUi();
+  AdminStore.saveSettings(settings).then(function(res){
+    if(res && res.ok === false){
+      settings = prev; bookBag = []; nextBookPick = null;
+      applySettingsUi();
+      showToast('저장하지 못했어요: ' + (res.error || '잠시 후 다시 시도해 주세요'));
+    } else if(toastMsg){
+      showToast(toastMsg);
+    }
+  });
+}
+function moveBook(id, delta){
+  var order = settings.order.slice();
+  var i = order.indexOf(id), j = i + delta;
+  if(i < 0 || j < 0 || j >= order.length) return;
+  order[i] = order[j]; order[j] = id;
+  commitSettings({ order: order, visible: settings.visible });
+}
+function applyOrderArray(newOrder){
+  if(!newOrder || newOrder.length !== settings.order.length) return;
+  if(newOrder.join(',') === settings.order.join(',')) return;
+  commitSettings({ order: newOrder, visible: settings.visible });
+}
+function toggleBookVisibility(id){
+  var hiding = isPublicBook(id);
+  if(hiding && publicBookIds().length <= 1){
+    showToast('최소 1편은 공개로 두어야 해요');
+    return;
+  }
+  var vis = JSON.parse(JSON.stringify(settings.visible));
+  vis[id] = !hiding;
+  commitSettings({ order: settings.order.slice(), visible: vis },
+    '“' + BOOKS[id].label + '” ' + (hiding ? '숨김으로 바꿨어요' : '공개로 바꿨어요'));
+}
+
+/* ---------- 관리자 패널 ---------- */
+function renderAdminList(){
+  if(!adminEls.list) return;
+  var ids = orderedBookIds();
+  var total = 0;
+  adminEls.list.textContent = '';
+  ids.forEach(function(id, idx){
+    var b = BOOKS[id];
+    var n = countRecorded(id); total += n;
+    var row = document.createElement('div');
+    row.className = 'adm-row' + (isPublicBook(id) ? '' : ' is-hidden');
+    row.setAttribute('data-book', id);
+
+    var handle = document.createElement('button');
+    handle.type = 'button'; handle.className = 'adm-handle';
+    handle.setAttribute('aria-label', b.label + ' 순서 손잡이 — 끌어서 옮기기');
+    handle.textContent = '☰';
+    row.appendChild(handle);
+
+    var ico = document.createElement('span');
+    ico.className = 'adm-ico'; ico.setAttribute('aria-hidden', 'true');
+    ico.textContent = b.icon;
+    row.appendChild(ico);
+
+    var info = document.createElement('button');
+    info.type = 'button'; info.className = 'adm-info';
+    info.setAttribute('aria-label', b.label + ' 열어서 편집');
+    var nm = document.createElement('span'); nm.className = 'adm-name';
+    nm.appendChild(document.createTextNode(b.label));
+    if(!isPublicBook(id)){
+      var tag = document.createElement('span'); tag.className = 'adm-hidden-tag'; tag.textContent = '숨김';
+      nm.appendChild(tag);
+    }
+    var meta = document.createElement('span'); meta.className = 'adm-meta';
+    meta.textContent = '녹음 ' + n + ' / 12 · 열기 ›';
+    info.appendChild(nm); info.appendChild(meta);
+    info.addEventListener('click', function(){ openBookFromPanel(id); });
+    row.appendChild(info);
+
+    var moves = document.createElement('span'); moves.className = 'adm-moves';
+    var up = document.createElement('button');
+    up.type = 'button'; up.className = 'adm-up';
+    up.setAttribute('aria-label', b.label + ' 위로'); up.textContent = '▲';
+    up.disabled = idx === 0;
+    up.addEventListener('click', function(){ moveBook(id, -1); });
+    var down = document.createElement('button');
+    down.type = 'button'; down.className = 'adm-down';
+    down.setAttribute('aria-label', b.label + ' 아래로'); down.textContent = '▼';
+    down.disabled = idx === ids.length - 1;
+    down.addEventListener('click', function(){ moveBook(id, 1); });
+    moves.appendChild(up); moves.appendChild(down);
+    row.appendChild(moves);
+
+    var vis = document.createElement('button');
+    vis.type = 'button'; vis.className = 'adm-vis';
+    vis.setAttribute('aria-pressed', isPublicBook(id) ? 'true' : 'false');
+    vis.setAttribute('aria-label', b.label + (isPublicBook(id) ? ' 숨기기' : ' 공개하기'));
+    vis.textContent = isPublicBook(id) ? '공개' : '숨김';
+    vis.addEventListener('click', function(){ toggleBookVisibility(id); });
+    row.appendChild(vis);
+
+    adminEls.list.appendChild(row);
+  });
+  adminEls.foot.textContent = '총 녹음 ' + total + ' / ' + (ids.length * 12) + '쪽 · 순서와 공개 설정은 바꾸는 즉시 저장돼요.';
+}
+function openBookFromPanel(id){
+  if(!BOOKS[id]) return;
+  closeAdminPanel();
+  if(bookId !== id){
+    setBook(id, { silent: true });
+  } else if(page !== 0){
+    go(0);
+  }
+  showToast(BOOKS[id].icon + ' ' + BOOKS[id].label + (isPublicBook(id) ? '' : ' — 숨김 동화 편집 중'));
+}
+
+/* 드래그 정렬 — ☰ 손잡이를 마우스·손가락으로 끌어 옮긴다 */
+(function(){
+  var drag = null;
+  adminEls.list.addEventListener('pointerdown', function(e){
+    var t = e.target;
+    var handle = t && t.closest ? t.closest('.adm-handle') : null;
+    if(!handle) return;
+    var row = handle.closest('.adm-row');
+    if(!row) return;
+    e.preventDefault();
+    try{ handle.setPointerCapture(e.pointerId); }catch(err){}
+    drag = { row: row, handle: handle, pointerId: e.pointerId, startY: e.clientY, started: false };
+  });
+  adminEls.list.addEventListener('pointermove', function(e){
+    if(!drag || e.pointerId !== drag.pointerId) return;
+    if(!drag.started){
+      if(Math.abs(e.clientY - drag.startY) < 6) return;
+      drag.started = true;
+      drag.row.classList.add('dragging');
+    }
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    var over = el && el.closest ? el.closest('.adm-row') : null;
+    if(over && over !== drag.row && over.parentNode === adminEls.list){
+      var rect = over.getBoundingClientRect();
+      if(e.clientY < rect.top + rect.height / 2) adminEls.list.insertBefore(drag.row, over);
+      else adminEls.list.insertBefore(drag.row, over.nextSibling);
+    }
+  });
+  function endDrag(e){
+    if(!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.pointerId)) return;
+    var st = drag; drag = null;
+    st.row.classList.remove('dragging');
+    if(!st.started) return;
+    var newOrder = Array.prototype.map.call(adminEls.list.querySelectorAll('.adm-row'), function(r){
+      return r.getAttribute('data-book');
+    });
+    applyOrderArray(newOrder);
+  }
+  adminEls.list.addEventListener('pointerup', endDrag);
+  adminEls.list.addEventListener('pointercancel', endDrag);
+})();
+
+function renderAdminPanel(){
+  var st = AdminStore.state();
+  if(!st.cloud){
+    adminEls.cloudBadge.className = 'admin-cloud local';
+    adminEls.cloudText.textContent = '클라우드 미연결 — 현재 이 기기에만 저장됩니다';
+    adminEls.logout.hidden = true;
+    adminEls.login.hidden = true;
+    adminEls.body.hidden = false;
+    renderAdminList();
+  } else if(!st.user){
+    adminEls.cloudBadge.className = 'admin-cloud cloud';
+    adminEls.cloudText.textContent = '☁️ 클라우드 연결됨 — 관리자 이메일로 로그인하세요';
+    adminEls.logout.hidden = true;
+    adminEls.login.hidden = false;
+    adminEls.body.hidden = true;
+  } else {
+    adminEls.cloudBadge.className = 'admin-cloud cloud';
+    adminEls.cloudText.textContent = '☁️ 클라우드 연결됨 · ' + st.user.email;
+    adminEls.logout.hidden = false;
+    adminEls.login.hidden = true;
+    adminEls.body.hidden = false;
+    renderAdminList();
+  }
+}
+function openAdminPanel(){
+  renderAdminPanel();
+  adminPanelOpen = true;
+  adminEls.back.hidden = false;
+  adminEls.drawer.hidden = false;
+  try{ adminEls.close.focus(); }catch(e){}
+}
+function closeAdminPanel(){
+  if(!adminPanelOpen) return;
+  adminPanelOpen = false;
+  adminEls.back.hidden = true;
+  adminEls.drawer.hidden = true;
+}
+adminEls.close.addEventListener('click', closeAdminPanel);
+adminEls.back.addEventListener('click', closeAdminPanel);
+adminEls.stripPanel.addEventListener('click', openAdminPanel);
+adminEls.fsPanel.addEventListener('click', openAdminPanel);
+adminEls.stripExit.addEventListener('click', exitAdminMode);
+adminEls.fsExit.addEventListener('click', exitAdminMode);
+
+/* ---------- 클라우드 로그인 ---------- */
+adminEls.loginForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = adminEls.email.value.trim();
+  var pw = adminEls.password.value;
+  if(!email || !pw){
+    adminEls.loginMsg.textContent = '이메일과 비밀번호를 입력해 주세요.';
+    return;
+  }
+  adminEls.loginMsg.textContent = '로그인 중…';
+  adminEls.loginBtn.disabled = true;
+  AdminStore.signIn(email, pw).then(function(r){
+    adminEls.loginBtn.disabled = false;
+    if(!r || !r.ok){
+      adminEls.loginMsg.textContent = (r && r.error) || '로그인에 실패했어요.';
+      return;
+    }
+    adminEls.password.value = '';
+    adminEls.loginMsg.textContent = '';
+    return AdminStore.initCloud().then(function(res){
+      if(res && res.ok){
+        if(res.settings) settings = normalizeSettings(res.settings);
+        audioMeta = res.audioMeta || {};
+        fallbackTried = {};
+        bookBag = []; nextBookPick = null;
+        if(!adminMode) ensureVisibleBook();
+        buildBookMenus();
+        render();
+      }
+      renderAdminPanel();
+      showToast('로그인했어요. 이제 변경 내용이 가족 모두에게 저장됩니다 ☁️');
+    });
+  });
+});
+adminEls.logout.addEventListener('click', function(){
+  AdminStore.signOut().then(function(){
+    renderAdminPanel();
+    showToast('로그아웃했어요');
+  });
+});
+
+/* ============================================================
+   쪽별 녹음 · 미리듣기 · 원본/녹음본 선택
+   ============================================================ */
+var recState = null;        // { recorder, stream, chunks, startAt, timer, cancelled, key, mime }
+var previewEl = null, previewKey = null;
+
+function fmtDur(ms){
+  var s = Math.max(0, Math.round((ms || 0) / 1000));
+  var m = Math.floor(s / 60); s = s % 60;
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+function currentKey(){ return bookId + ':' + page; }
+
+function updateAdminAudioBar(){
+  var bar = adminEls.audioBar;
+  if(!bar) return;
+  if(!adminMode){ bar.hidden = true; return; }
+  bar.hidden = false;
+  var key = currentKey();
+  if(lastBarKey !== key){
+    lastBarKey = key;
+    if(previewEl && previewKey !== key) stopPreview();
+    if(recState && recState.key !== key) cancelRecording();
+  }
+  var m = audioMeta[key];
+  var hasRec = !!(m && m.src);
+  var recording = !!recState && recState.key === key;
+  adminEls.pageLabel.textContent = (page + 1) + '쪽 · ' + (BOOKS[bookId] ? BOOKS[bookId].label : '');
+
+  var useRec = hasRec && m.mode === 'recording';
+  adminEls.modeOrig.setAttribute('aria-pressed', useRec ? 'false' : 'true');
+  adminEls.modeRec.setAttribute('aria-pressed', useRec ? 'true' : 'false');
+  adminEls.modeRec.disabled = !hasRec || recording;
+  adminEls.modeOrig.disabled = recording;
+
+  adminEls.status.classList.toggle('is-rec', recording);
+  if(recording){
+    adminEls.status.textContent = '● 녹음 중 ' + fmtDur(Date.now() - recState.startAt);
+  } else if(hasRec){
+    adminEls.status.textContent = '녹음 있음 · ' + fmtDur(m.durationMs) + (useRec ? ' · 녹음본 재생' : ' · 원본 재생');
+  } else {
+    adminEls.status.textContent = '녹음 없음';
+  }
+
+  adminEls.recBtn.classList.toggle('is-rec', recording);
+  adminEls.recLabel.textContent = recording ? ('정지 ' + fmtDur(Date.now() - recState.startAt)) : (hasRec ? '재녹음' : '녹음');
+  adminEls.recBtn.setAttribute('aria-label', recording ? '녹음 정지' : (hasRec ? '다시 녹음' : '녹음 시작'));
+  adminEls.uploadBtn.disabled = recording;
+  adminEls.playBtn.disabled = recording || !hasRec;
+  adminEls.delBtn.disabled = recording || !hasRec;
+
+  var playing = !!(previewEl && previewKey === key && !previewEl.paused && !previewEl.ended);
+  adminEls.playBtn.textContent = playing ? '■ 멈춤' : '▶ 듣기';
+}
+
+function stopPreview(){
+  if(previewEl){
+    try{ previewEl.onended = null; previewEl.onerror = null; previewEl.pause(); }catch(e){}
+    previewEl = null;
+  }
+  previewKey = null;
+  if(typeof updateAdminAudioBar === 'function') updateAdminAudioBar();
+}
+
+function pickRecMime(){
+  if(!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+  var cands = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+  for(var i = 0; i < cands.length; i++){
+    try{ if(MediaRecorder.isTypeSupported(cands[i])) return cands[i]; }catch(e){}
+  }
+  return '';
+}
+function startRecording(){
+  if(recState) return;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+    showToast('이 브라우저에서는 직접 녹음을 쓸 수 없어요. “파일” 업로드를 이용해 주세요');
+    return;
+  }
+  var key = currentKey();
+  stopPreview();
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+    if(recState){
+      try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      return;
+    }
+    var mime = pickRecMime();
+    var mr = null;
+    try{ mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+    catch(e){
+      try{ mr = new MediaRecorder(stream); }
+      catch(e2){
+        try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e3){}
+        showToast('녹음을 시작하지 못했어요. “파일” 업로드를 이용해 주세요');
+        return;
+      }
+    }
+    var st = { recorder: mr, stream: stream, chunks: [], startAt: Date.now(), timer: null, cancelled: false, key: key, mime: mime };
+    recState = st;
+    mr.ondataavailable = function(ev){ if(ev.data && ev.data.size > 0) st.chunks.push(ev.data); };
+    mr.onerror = function(){
+      if(st.timer){ clearInterval(st.timer); st.timer = null; }
+      try{ st.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      if(recState === st) recState = null;
+      showToast('녹음 중 문제가 생겼어요. 다시 시도해 주세요');
+      updateAdminAudioBar();
+    };
+    mr.onstop = function(){
+      if(st.timer){ clearInterval(st.timer); st.timer = null; }
+      try{ st.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      if(recState === st) recState = null;
+      var durMs = Date.now() - st.startAt;
+      if(st.cancelled){ updateAdminAudioBar(); return; }
+      var type = (mr && mr.mimeType) || st.mime || (st.chunks[0] && st.chunks[0].type) || 'audio/webm';
+      if(!st.chunks.length || durMs < 400){
+        showToast('녹음이 너무 짧아요. 다시 해 주세요');
+        updateAdminAudioBar();
+        return;
+      }
+      var blob = new Blob(st.chunks, { type: type });
+      savePageRecording(st.key, blob, { mime: type, durationMs: durMs });
+    };
+    try{ mr.start(); }
+    catch(e){
+      recState = null;
+      try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e2){}
+      showToast('녹음을 시작하지 못했어요');
+      return;
+    }
+    st.timer = setInterval(function(){
+      if(!recState || recState !== st) return;
+      var t = fmtDur(Date.now() - st.startAt);
+      adminEls.status.textContent = '● 녹음 중 ' + t;
+      adminEls.recLabel.textContent = '정지 ' + t;
+    }, 200);
+    updateAdminAudioBar();
+  }).catch(function(err){
+    var msg = '마이크 권한이 필요해요. 허용하거나 “파일” 업로드를 이용해 주세요';
+    if(err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError')){
+      msg = '마이크를 찾지 못했어요. “파일” 업로드를 이용해 주세요';
+    }
+    showToast(msg);
+  });
+}
+function stopRecording(){
+  if(!recState) return;
+  try{ recState.recorder.stop(); }
+  catch(e){ recState = null; updateAdminAudioBar(); }
+}
+function cancelRecording(){
+  if(!recState) return;
+  recState.cancelled = true;
+  try{ recState.recorder.stop(); }
+  catch(e){ recState = null; }
+}
+function onRecPress(){
+  if(!adminMode) return;
+  if(recState){ stopRecording(); return; }
+  var key = currentKey();
+  if(audioMeta[key] && audioMeta[key].src){
+    openConfirm({
+      title: '다시 녹음할까요?',
+      message: '이 쪽의 기존 녹음은 새 녹음으로 바뀌어요.',
+      ok: '다시 녹음', cancel: '취소'
+    }).then(function(ok){ if(ok) startRecording(); });
+  } else {
+    startRecording();
+  }
+}
+
+function savePageRecording(key, blob, meta){
+  var old = audioMeta[key];
+  return AdminStore.saveAudio(key, blob, meta).then(function(res){
+    if(!res || res.ok === false){
+      showToast('녹음을 저장하지 못했어요: ' + ((res && res.error) || '다시 시도해 주세요'));
+      updateAdminAudioBar();
+      return;
+    }
+    if(old && old.src && old.src.indexOf('blob:') === 0 && old.src !== res.src){
+      try{ URL.revokeObjectURL(old.src); }catch(e){}
+    }
+    audioMeta[key] = {
+      mime: res.mime || meta.mime || 'audio/webm',
+      durationMs: res.durationMs || meta.durationMs || 0,
+      mode: 'recording',
+      src: res.src || '',
+      storagePath: res.storagePath || '',
+      updatedAt: res.updatedAt || new Date().toISOString()
+    };
+    delete fallbackTried[key];
+    updateAdminAudioBar();
+    if(adminPanelOpen) renderAdminList();
+    var parts = key.split(':');
+    if(parts[0] === bookId && parseInt(parts[1], 10) === page){
+      prepareVoice();
+      if(autoReading && !voiceEl.paused){
+        stopVoice();
+        playVoice();
+      }
+    }
+    var pno = (parseInt(parts[1], 10) || 0) + 1;
+    showToast(pno + '쪽 녹음을 저장했어요' + (AdminStore.state().cloud ? ' ☁️' : ' (이 기기에 저장)'));
+  });
+}
+
+function guessMimeFromName(name){
+  if(/\.mp3$/.test(name)) return 'audio/mpeg';
+  if(/\.m4a$|\.mp4$/.test(name)) return 'audio/mp4';
+  if(/\.aac$/.test(name)) return 'audio/aac';
+  if(/\.wav$/.test(name)) return 'audio/wav';
+  if(/\.ogg$|\.oga$/.test(name)) return 'audio/ogg';
+  if(/\.flac$/.test(name)) return 'audio/flac';
+  return 'audio/webm';
+}
+
+/* 파일 업로드 보조 */
+function handleUploadFile(f){
+  if(!f || recState) return;
+  var type = f.type || '';
+  var name = (f.name || '').toLowerCase();
+  var isAudio = type.indexOf('audio/') === 0 || /\.(mp3|m4a|mp4|aac|wav|webm|ogg|oga|flac)$/.test(name);
+  if(!isAudio){ showToast('오디오 파일만 넣을 수 있어요'); return; }
+  if(f.size > 50 * 1024 * 1024){ showToast('파일이 너무 커요 (50MB 이하)'); return; }
+  var key = currentKey();
+  var mime = type || guessMimeFromName(name);
+  var tmpUrl = '';
+  try{ tmpUrl = URL.createObjectURL(f); }catch(e){}
+  var probe = new Audio();
+  var done = false;
+  function finish(durMs){
+    if(done) return; done = true;
+    try{ probe.onloadedmetadata = null; probe.onerror = null; probe.src = ''; }catch(e){}
+    if(tmpUrl){ try{ URL.revokeObjectURL(tmpUrl); }catch(e){} }
+    savePageRecording(key, f, { mime: mime, durationMs: durMs || 0, fileName: f.name });
+  }
+  probe.preload = 'metadata';
+  probe.onloadedmetadata = function(){
+    var d = (isFinite(probe.duration) && probe.duration > 0) ? Math.round(probe.duration * 1000) : 0;
+    finish(d);
+  };
+  probe.onerror = function(){ finish(0); };
+  if(tmpUrl) probe.src = tmpUrl; else finish(0);
+  setTimeout(function(){ if(!done) finish(0); }, 2500);
+}
+
+function onPlayPress(){
+  var key = currentKey();
+  if(previewEl && previewKey === key && !previewEl.paused){ stopPreview(); return; }
+  var m = audioMeta[key];
+  if(!m || !m.src) return;
+  stopPreview();
+  var a = new Audio(m.src);
+  previewEl = a; previewKey = key;
+  a.onended = function(){
+    if(previewEl === a){ previewEl = null; previewKey = null; updateAdminAudioBar(); }
+  };
+  a.onerror = function(){
+    if(previewEl === a){ previewEl = null; previewKey = null; showToast('미리듣기를 재생하지 못했어요'); updateAdminAudioBar(); }
+  };
+  try{
+    var r = a.play();
+    if(r && r.catch) r.catch(function(){
+      if(previewEl === a){ previewEl = null; previewKey = null; showToast('미리듣기를 재생하지 못했어요'); updateAdminAudioBar(); }
+    });
+  }catch(e){
+    previewEl = null; previewKey = null; showToast('미리듣기를 재생하지 못했어요');
+  }
+  updateAdminAudioBar();
+}
+
+function onDeletePress(){
+  var key = currentKey();
+  var m = audioMeta[key];
+  if(!m || !m.src) return;
+  stopPreview();
+  var pno = page + 1;
+  openConfirm({
+    title: pno + '쪽 녹음을 삭제할까요?',
+    message: '삭제하면 녹음이 없어지고 원래 목소리(원본)로 돌아가요.',
+    ok: '삭제', cancel: '취소', danger: true
+  }).then(function(ok){
+    if(!ok) return;
+    return AdminStore.deleteAudio(key).then(function(res){
+      if(res && res.ok === false){
+        showToast('삭제하지 못했어요: ' + (res.error || '다시 시도해 주세요'));
+        return;
+      }
+      var old = audioMeta[key];
+      if(old && old.src && old.src.indexOf('blob:') === 0){ try{ URL.revokeObjectURL(old.src); }catch(e){} }
+      delete audioMeta[key];
+      delete fallbackTried[key];
+      if(voiceKind === 'recording' && voiceKey === key) stopVoice();
+      if(key === currentKey()) prepareVoice();
+      updateAdminAudioBar();
+      if(adminPanelOpen) renderAdminList();
+      showToast(pno + '쪽 녹음을 삭제했어요');
+    });
+  });
+}
+
+function setPageVoiceMode(mode){
+  var key = currentKey();
+  var m = audioMeta[key];
+  if(!m || !m.src) return;
+  var cur = m.mode === 'recording' ? 'recording' : 'original';
+  if(cur === mode) return;
+  m.mode = mode;
+  delete fallbackTried[key];
+  updateAdminAudioBar();
+  prepareVoice();
+  if(autoReading && !voiceEl.paused){ stopVoice(); playVoice(); }
+  AdminStore.setAudioMode(key, mode).then(function(res){
+    if(res && res.ok === false){
+      m.mode = cur;
+      updateAdminAudioBar();
+      showToast('선택을 저장하지 못했어요: ' + (res.error || '다시 시도해 주세요'));
+    }
+  });
+}
+
+adminEls.recBtn.addEventListener('click', onRecPress);
+adminEls.playBtn.addEventListener('click', onPlayPress);
+adminEls.delBtn.addEventListener('click', onDeletePress);
+adminEls.modeOrig.addEventListener('click', function(){ setPageVoiceMode('original'); });
+adminEls.modeRec.addEventListener('click', function(){ setPageVoiceMode('recording'); });
+adminEls.uploadBtn.addEventListener('click', function(){
+  if(recState) return;
+  try{ adminEls.fileInput.value = ''; }catch(e){}
+  adminEls.fileInput.click();
+});
+adminEls.fileInput.addEventListener('change', function(){
+  var f = adminEls.fileInput.files && adminEls.fileInput.files[0];
+  if(f) handleUploadFile(f);
+});
+
+/* ============================================================
+   저장소 — 로컬(localStorage + IndexedDB) / 클라우드(Supabase REST)
+   ============================================================ */
+var AdminStore = (function(){
+  var CFG = window.HARI_SUPABASE_CONFIG || {};
+  var url = String(CFG.url || '').replace(/\/+$/, '');
+  var anonKey = String(CFG.anonKey || '');
+  var bucket = CFG.bucket || 'story-recordings';
+  var isCloud = !!(url && anonKey);
+  var SESSION_KEY = 'hari_princess_admin_session_v1';
+  var LOCAL_META_KEY = 'hari_princess_admin_audio_v1';
+  var LOCAL_SETTINGS_KEY = 'hari_princess_admin_settings_v1';
+  var CLOUD_CACHE_KEY = 'hari_princess_cloud_cache_v1';
+  var IDB_NAME = 'hari_princess_admin_audio';
+  var IDB_STORE = 'recordings';
+  var dbP = null;
+  var session = null;
+  if(isCloud){
+    try{ session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }catch(e){ session = null; }
+    if(session && !session.access_token) session = null;
+  }
+
+  function nowIso(){ return new Date().toISOString(); }
+  function readJson(k, d){ try{ var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } }
+  function writeJson(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function netErr(e){ return '네트워크 오류: ' + ((e && e.message) || '연결을 확인해 주세요'); }
+  function publicUrl(path){ return url + '/storage/v1/object/public/' + bucket + '/' + path; }
+  function extFromMime(mime){
+    var m = String(mime || '').toLowerCase();
+    if(m.indexOf('mp4') !== -1 || m.indexOf('m4a') !== -1) return 'm4a';
+    if(m.indexOf('webm') !== -1) return 'webm';
+    if(m.indexOf('ogg') !== -1) return 'ogg';
+    if(m.indexOf('mpeg') !== -1 || m.indexOf('mp3') !== -1) return 'mp3';
+    if(m.indexOf('wav') !== -1) return 'wav';
+    if(m.indexOf('aac') !== -1) return 'aac';
+    if(m.indexOf('flac') !== -1) return 'flac';
+    return 'webm';
+  }
+
+  /* ----- IndexedDB (로컬 오디오 Blob) ----- */
+  function idbOpen(){
+    if(dbP) return dbP;
+    dbP = new Promise(function(resolve, reject){
+      if(!window.indexedDB){ reject(new Error('IndexedDB를 쓸 수 없어요')); return; }
+      var req;
+      try{ req = indexedDB.open(IDB_NAME, 1); }catch(e){ reject(e); return; }
+      req.onupgradeneeded = function(){
+        var db = req.result;
+        if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ reject(req.error || new Error('IndexedDB 오류')); };
+    });
+    return dbP;
+  }
+  function idbGet(key){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(IDB_STORE, 'readonly');
+        var req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = function(){ resolve(req.result || null); };
+        req.onerror = function(){ reject(req.error); };
+      });
+    });
+  }
+  function idbPut(key, blob){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(blob, key);
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ reject(tx.error || new Error('저장 실패')); };
+        tx.onabort = function(){ reject(tx.error || new Error('저장 취소')); };
+      });
+    });
+  }
+  function idbDelete(key){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(key);
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ reject(tx.error); };
+      });
+    });
+  }
+
+  /* ----- 클라우드 인증 ----- */
+  function setSession(d){
+    if(!d || !d.access_token){
+      session = null;
+      try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+      return;
+    }
+    var prev = session || {};
+    session = {
+      access_token: d.access_token,
+      refresh_token: d.refresh_token || prev.refresh_token || '',
+      expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (d.expires_in || 3600)),
+      email: (d.user && d.user.email) || prev.email || ''
+    };
+    try{ localStorage.setItem(SESSION_KEY, JSON.stringify(session)); }catch(e){}
+  }
+  function refreshSession(){
+    if(!session || !session.refresh_token) return Promise.resolve(false);
+    return fetch(url + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { 'apikey': anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: session.refresh_token })
+    }).then(function(r){
+      if(!r.ok) return null;
+      return r.json();
+    }).then(function(d){
+      if(d && d.access_token){ setSession(d); return true; }
+      setSession(null);
+      return false;
+    }).catch(function(){ return false; });
+  }
+  function signIn(email, password){
+    return fetch(url + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { 'apikey': anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function(r){
+      return r.json().then(function(d){ return { ok: r.ok, status: r.status, data: d }; },
+        function(){ return { ok: r.ok, status: r.status, data: {} }; });
+    }).then(function(x){
+      if(!x.ok || !x.data || !x.data.access_token){
+        var raw = (x.data && (x.data.error_description || x.data.msg || x.data.message || x.data.error)) || '';
+        var msg = raw || '로그인에 실패했어요';
+        if(/invalid login credentials/i.test(raw)) msg = '이메일 또는 비밀번호가 올바르지 않아요.';
+        else if(/email not confirmed/i.test(raw)) msg = '이메일 인증이 안 됐어요. Supabase에서 Auto Confirm으로 사용자를 확인해 주세요.';
+        return { ok: false, error: msg };
+      }
+      setSession(x.data);
+      return { ok: true, email: session.email };
+    }).catch(function(e){ return { ok: false, error: netErr(e) }; });
+  }
+  function signOut(){
+    var t = session && session.access_token;
+    setSession(null);
+    if(!t) return Promise.resolve();
+    return fetch(url + '/auth/v1/logout', {
+      method: 'POST',
+      headers: { 'apikey': anonKey, 'Authorization': 'Bearer ' + t }
+    }).catch(function(){});
+  }
+  function authFetch(path, opts){
+    opts = opts || {};
+    function send(token){
+      var headers = {};
+      if(opts.headers){ for(var k in opts.headers) headers[k] = opts.headers[k]; }
+      headers['apikey'] = anonKey;
+      headers['Authorization'] = 'Bearer ' + (token || (session && session.access_token) || anonKey);
+      return fetch(url + path, { method: opts.method || 'GET', headers: headers, body: opts.body });
+    }
+    return send().then(function(res){
+      if(res.status === 401 && session && session.refresh_token){
+        return refreshSession().then(function(ok){
+          if(!ok) return res;
+          return send(session.access_token);
+        });
+      }
+      return res;
+    });
+  }
+  function readRes(res){
+    if(res.ok) return Promise.resolve({ ok: true });
+    return res.text().then(function(t){
+      var msg = '';
+      try{
+        var j = JSON.parse(t);
+        msg = j.message || j.msg || j.error_description || j.error || '';
+      }catch(e){ msg = t; }
+      return { ok: false, error: msg || ('HTTP ' + res.status) };
+    }, function(){ return { ok: false, error: 'HTTP ' + res.status }; });
+  }
+  function jsonOrNull(res){
+    if(!res.ok) return null;
+    return res.json().then(function(d){ return d; }, function(){ return null; });
+  }
+
+  /* ----- 로컬 모드 ----- */
+  function readLocalSettings(){ return readJson(LOCAL_SETTINGS_KEY, null); }
+  function loadLocalAudio(){
+    var meta = readJson(LOCAL_META_KEY, {}) || {};
+    var keys = Object.keys(meta);
+    if(!keys.length) return Promise.resolve({ meta: {} });
+    return Promise.all(keys.map(function(key){
+      return idbGet(key).then(function(blob){
+        if(!blob) return null;
+        var m = meta[key] || {};
+        var src = '';
+        try{ src = URL.createObjectURL(blob); }catch(e){}
+        if(!src) return null;
+        return [key, {
+          mime: m.mime || blob.type || 'audio/webm',
+          durationMs: m.durationMs || 0,
+          mode: m.mode === 'original' ? 'original' : 'recording',
+          src: src,
+          updatedAt: m.updatedAt || ''
+        }];
+      }).catch(function(){ return null; });
+    })).then(function(list){
+      var out = {}, dirty = false;
+      list.forEach(function(item){ if(item) out[item[0]] = item[1]; });
+      keys.forEach(function(k){ if(!out[k]){ delete meta[k]; dirty = true; } });
+      if(dirty) writeJson(LOCAL_META_KEY, meta);
+      return { meta: out };
+    });
+  }
+
+  /* ----- 클라우드 읽기 ----- */
+  function readCloudCache(){ var c = readJson(CLOUD_CACHE_KEY, null); return (c && typeof c === 'object') ? c : null; }
+  function audioMetaFromCache(cm){
+    var out = {};
+    Object.keys(cm || {}).forEach(function(k){
+      var m = cm[k] || {};
+      if(!m.storagePath) return;
+      out[k] = {
+        mime: m.mime || 'audio/mp4', durationMs: m.durationMs || 0,
+        mode: m.mode === 'original' ? 'original' : 'recording',
+        src: publicUrl(m.storagePath) + '?v=' + encodeURIComponent(m.updatedAt || ''),
+        storagePath: m.storagePath, updatedAt: m.updatedAt || ''
+      };
+    });
+    return out;
+  }
+  function initCloud(){
+    if(!isCloud) return Promise.resolve({ ok: true });
+    var ready;
+    if(session && session.expires_at && session.expires_at * 1000 < Date.now() + 30000 && session.refresh_token){
+      ready = refreshSession().then(function(){});
+    } else {
+      ready = Promise.resolve();
+    }
+    return ready.then(function(){
+      var headers = { 'apikey': anonKey, 'Authorization': 'Bearer ' + ((session && session.access_token) || anonKey) };
+      return Promise.all([
+        fetch(url + '/rest/v1/book_settings?select=book_id,sort_order,is_public', { headers: headers }).then(jsonOrNull),
+        fetch(url + '/rest/v1/page_audio?select=book_id,page_index,storage_path,mime,duration_ms,voice_mode,updated_at', { headers: headers }).then(jsonOrNull)
+      ]);
+    }).then(function(parts){
+      var rows = parts[0], audios = parts[1];
+      if(rows === null && audios === null) throw new Error('클라우드에 연결하지 못했어요');
+      var out = { ok: true, settings: null, audioMeta: {} };
+      if(Array.isArray(rows) && rows.length){
+        var sorted = rows.slice().sort(function(a, b){ return (a.sort_order || 0) - (b.sort_order || 0); });
+        var seen = {}, ord = [], vis = {};
+        sorted.forEach(function(r){
+          if(BOOKS[r.book_id] && !seen[r.book_id]){
+            seen[r.book_id] = 1; ord.push(r.book_id); vis[r.book_id] = (r.is_public !== false);
+          }
+        });
+        DEFAULT_ORDER.forEach(function(id){ if(!seen[id]) ord.push(id); });
+        out.settings = { order: ord, visible: vis };
+      }
+      if(Array.isArray(audios)){
+        audios.forEach(function(r){
+          if(!BOOKS[r.book_id] || !r.storage_path) return;
+          var key = r.book_id + ':' + (r.page_index | 0);
+          out.audioMeta[key] = {
+            mime: r.mime || 'audio/mp4', durationMs: r.duration_ms || 0,
+            mode: r.voice_mode === 'original' ? 'original' : 'recording',
+            src: publicUrl(r.storage_path) + '?v=' + encodeURIComponent(r.updated_at || ''),
+            storagePath: r.storage_path, updatedAt: r.updated_at || ''
+          };
+        });
+      }
+      var cacheMeta = {};
+      Object.keys(out.audioMeta).forEach(function(k){
+        var m = out.audioMeta[k];
+        cacheMeta[k] = { mime: m.mime, durationMs: m.durationMs, mode: m.mode, storagePath: m.storagePath, updatedAt: m.updatedAt };
+      });
+      writeJson(CLOUD_CACHE_KEY, { settings: out.settings, audioMeta: cacheMeta, savedAt: nowIso() });
+      return out;
+    });
+  }
+
+  /* ----- 쓰기 ----- */
+  function saveSettings(s){
+    if(!isCloud){
+      writeJson(LOCAL_SETTINGS_KEY, s);
+      return Promise.resolve({ ok: true });
+    }
+    if(!session || !session.access_token) return Promise.resolve({ ok: false, error: '관리자 로그인이 필요해요' });
+    var rows = s.order.map(function(id, i){
+      return { book_id: id, sort_order: i, is_public: s.visible[id] !== false };
+    });
+    return authFetch('/rest/v1/book_settings?on_conflict=book_id', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify(rows)
+    }).then(readRes).catch(function(e){ return { ok: false, error: netErr(e) }; });
+  }
+  function saveAudio(key, blob, meta){
+    var parts = key.split(':');
+    var bid = parts[0], pidx = parseInt(parts[1], 10) || 0;
+    var mime = (meta && meta.mime) || blob.type || 'audio/webm';
+    var dur = (meta && meta.durationMs) || 0;
+    if(!isCloud){
+      return idbPut(key, blob).then(function(){
+        var sm = readJson(LOCAL_META_KEY, {}) || {};
+        sm[key] = { mime: mime, durationMs: dur, mode: 'recording', updatedAt: nowIso() };
+        writeJson(LOCAL_META_KEY, sm);
+        var src = '';
+        try{ src = URL.createObjectURL(blob); }catch(e){}
+        return { ok: true, src: src, mime: mime, durationMs: dur, updatedAt: sm[key].updatedAt };
+      }).catch(function(e){ return { ok: false, error: (e && e.message) || '이 기기에 저장하지 못했어요' }; });
+    }
+    if(!session || !session.access_token) return Promise.resolve({ ok: false, error: '관리자 로그인이 필요해요' });
+    var ext = extFromMime(mime);
+    var path = bid + '/p' + (pidx + 1) + '.' + ext;
+    return authFetch('/storage/v1/object/' + bucket + '/' + path, {
+      method: 'POST',
+      headers: { 'Content-Type': mime, 'x-upsert': 'true' },
+      body: blob
+    }).then(function(res){
+      if(!res.ok){
+        return res.text().then(function(t){
+          var msg = ''; try{ var j = JSON.parse(t); msg = j.message || j.error || ''; }catch(e){ msg = t; }
+          return { ok: false, error: '업로드 실패: ' + (msg || ('HTTP ' + res.status)) };
+        });
+      }
+      var row = { book_id: bid, page_index: pidx, storage_path: path, mime: mime, duration_ms: dur || null, voice_mode: 'recording' };
+      return authFetch('/rest/v1/page_audio?on_conflict=book_id,page_index', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify([row])
+      }).then(function(r2){
+        if(!r2.ok){
+          return readRes(r2).then(function(x){ return { ok: false, error: '저장 실패: ' + (x.error || ('HTTP ' + r2.status)) }; });
+        }
+        var upd = nowIso();
+        return { ok: true, src: publicUrl(path) + '?v=' + encodeURIComponent(upd), mime: mime, durationMs: dur, updatedAt: upd, storagePath: path };
+      });
+    }).catch(function(e){ return { ok: false, error: netErr(e) }; });
+  }
+  function setAudioMode(key, mode){
+    var parts = key.split(':');
+    var bid = parts[0], pidx = parseInt(parts[1], 10) || 0;
+    var m = mode === 'original' ? 'original' : 'recording';
+    if(!isCloud){
+      var sm = readJson(LOCAL_META_KEY, {}) || {};
+      if(sm[key]){ sm[key].mode = m; writeJson(LOCAL_META_KEY, sm); }
+      return Promise.resolve({ ok: true });
+    }
+    if(!session || !session.access_token) return Promise.resolve({ ok: false, error: '관리자 로그인이 필요해요' });
+    return authFetch('/rest/v1/page_audio?book_id=eq.' + encodeURIComponent(bid) + '&page_index=eq.' + pidx, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ voice_mode: m })
+    }).then(readRes).catch(function(e){ return { ok: false, error: netErr(e) }; });
+  }
+  function deleteAudio(key){
+    var parts = key.split(':');
+    var bid = parts[0], pidx = parseInt(parts[1], 10) || 0;
+    if(!isCloud){
+      var sm = readJson(LOCAL_META_KEY, {}) || {};
+      delete sm[key];
+      writeJson(LOCAL_META_KEY, sm);
+      return idbDelete(key).then(function(){ return { ok: true }; }, function(){ return { ok: true }; });
+    }
+    if(!session || !session.access_token) return Promise.resolve({ ok: false, error: '관리자 로그인이 필요해요' });
+    return authFetch('/rest/v1/page_audio?book_id=eq.' + encodeURIComponent(bid) + '&page_index=eq.' + pidx, { method: 'DELETE' })
+      .then(function(res){
+        if(!res.ok){
+          return readRes(res).then(function(x){ return { ok: false, error: x.error || ('HTTP ' + res.status) }; });
+        }
+        var path = audioMeta[key] && audioMeta[key].storagePath;
+        if(!path) return { ok: true };
+        return authFetch('/storage/v1/object/' + bucket + '/' + path, { method: 'DELETE' })
+          .then(function(){ return { ok: true }; }, function(){ return { ok: true }; });
+      }).catch(function(e){ return { ok: false, error: netErr(e) }; });
+  }
+
+  return {
+    state: function(){
+      return { cloud: isCloud, user: (isCloud && session && session.access_token) ? { email: session.email || '' } : null };
+    },
+    readLocalSettings: readLocalSettings,
+    loadLocalAudio: loadLocalAudio,
+    readCloudCache: readCloudCache,
+    audioMetaFromCache: audioMetaFromCache,
+    initCloud: initCloud,
+    signIn: signIn,
+    signOut: signOut,
+    saveSettings: saveSettings,
+    saveAudio: saveAudio,
+    setAudioMode: setAudioMode,
+    deleteAudio: deleteAudio
+  };
+})();
+
+/* ---------- 시작 시 관리자 데이터 불러오기 ---------- */
+function initAdmin(){
+  updateAdminButtons();
+  if(!AdminStore.state().cloud){
+    settings = normalizeSettings(AdminStore.readLocalSettings());
+    ensureVisibleBook();
+    buildBookMenus();
+    AdminStore.loadLocalAudio().then(function(res){
+      audioMeta = (res && res.meta) || {};
+      fallbackTried = {};
+      if(!adminMode) ensureVisibleBook();
+      buildBookMenus();
+      render();
+      if(adminPanelOpen) renderAdminPanel();
+    }).catch(function(){});
+  } else {
+    var cache = AdminStore.readCloudCache();
+    if(cache && cache.settings) settings = normalizeSettings(cache.settings);
+    if(cache && cache.audioMeta) audioMeta = AdminStore.audioMetaFromCache(cache.audioMeta);
+    ensureVisibleBook();
+    buildBookMenus();
+    AdminStore.initCloud().then(function(res){
+      if(res && res.ok){
+        if(res.settings) settings = normalizeSettings(res.settings);
+        audioMeta = res.audioMeta || {};
+      }
+      fallbackTried = {};
+      bookBag = []; nextBookPick = null;
+      if(!adminMode) ensureVisibleBook();
+      buildBookMenus();
+      render();
+      if(adminPanelOpen) renderAdminPanel();
+    }).catch(function(){});
+  }
+}
+
+/* ============================================================
    시작
    ============================================================ */
+initAdmin();
 updateSleepUi();
 render();
 
