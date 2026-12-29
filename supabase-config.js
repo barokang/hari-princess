@@ -7,8 +7,8 @@
    · anonKey 는 공개되어도 되는 "anon public" 키다. (service_role 키는 절대 넣지 말 것)
    ========================================================================== */
 window.HARI_SUPABASE_CONFIG = {
-  url: '',                 // 예: 'https://abcdefghijklmnop.supabase.co'
-  anonKey: '',             // Supabase → Project Settings → API → anon public
+  url: 'https://twjvxqhlwlfuvepewbru.supabase.co',
+  anonKey: 'sb_publishable_mo2MgcKS7hPLMtcjpdbcSQ_9b8LdWdQ',
   adminEmails: [],         // 선택: 관리자 이메일 메모용 (실제 차단은 DB RLS가 한다)
   bucket: 'story-recordings'
 };
